@@ -81,6 +81,7 @@
       "datasource_ids": [
         "bower_json"
       ],
+      "license_clarity": [],
       "purl": "pkg:bower/blue-leaf"
     }
   ],

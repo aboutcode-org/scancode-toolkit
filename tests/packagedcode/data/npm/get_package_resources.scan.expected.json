@@ -69,6 +69,7 @@
       "datasource_ids": [
         "npm_package_json"
       ],
+      "license_clarity": [],
       "purl": "pkg:npm/test@0.1.0"
     }
   ],
