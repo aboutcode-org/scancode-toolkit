@@ -107,6 +107,7 @@
         "maven_pom",
         "java_jar_manifest"
       ],
+      "license_clarity": [],
       "purl": "pkg:maven/org.apache.johnzon/johnzon-jsonb@1.2.11"
     }
   ],

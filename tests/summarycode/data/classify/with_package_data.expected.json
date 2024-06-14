@@ -83,6 +83,7 @@
         "maven_pom",
         "java_jar_manifest"
       ],
+      "license_clarity": [],
       "purl": "pkg:maven/org.jboss.logging/jboss-logging@3.4.2.Final"
     }
   ],
