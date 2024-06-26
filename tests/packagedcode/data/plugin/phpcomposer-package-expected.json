@@ -84,7 +84,6 @@
       "datasource_ids": [
         "php_composer_json"
       ],
-      "license_clarity": [],
       "purl": "pkg:composer/jandreasn/a-timer"
     }
   ],
