@@ -4,6 +4,12 @@ Changelog
 Next release
 --------------
 
+- Consider POM XML comments when normalizing Maven declared licenses: a
+  license stated only in a top-level XML comment (such as the Apache license
+  header of log4j POMs) is now included in the package extracted license
+  statement and detected as a declared license.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/1525
+
 - Fix the optional ``licenses`` extra dependency typo to install
   ``licensedcode-data``.
   https://github.com/aboutcode-org/scancode-toolkit/pull/5056
