@@ -22,13 +22,36 @@
   "vcs_url": null,
   "copyright": null,
   "holder": null,
-  "declared_license_expression": null,
-  "declared_license_expression_spdx": null,
-  "license_detections": [],
+  "declared_license_expression": "apache-2.0",
+  "declared_license_expression_spdx": "Apache-2.0",
+  "license_detections": [
+    {
+      "license_expression": "apache-2.0",
+      "license_expression_spdx": "Apache-2.0",
+      "matches": [
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": null,
+          "start_line": 4,
+          "end_line": 14,
+          "matcher": "2-aho",
+          "score": 100.0,
+          "matched_length": 85,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "apache-2.0_7.RULE",
+          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_7.RULE",
+          "matched_text": "    ~ Licensed under the Apache License, Version 2.0 (the \"License\");\n    ~ you may not use this file except in compliance with the License.\n    ~ You may obtain a copy of the License at\n    ~\n    ~      http://www.apache.org/licenses/LICENSE-2.0\n    ~\n    ~ Unless required by applicable law or agreed to in writing, software\n    ~ distributed under the License is distributed on an \"AS IS\" BASIS,\n    ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n    ~ See the License for the specific language governing permissions and\n    ~ limitations under the License."
+        }
+      ],
+      "identifier": "apache_2_0-c4e30bcd-ccfd-bbc3-d2f1-196ab911e47d"
+    }
+  ],
   "other_license_expression": null,
   "other_license_expression_spdx": null,
   "other_license_detections": [],
-  "extracted_license_statement": null,
+  "extracted_license_statement": "- license:\n    comments: |\n      ~ Copyright 2005-2007 Vincent Massol.\n        ~\n        ~ Licensed under the Apache License, Version 2.0 (the \"License\");\n        ~ you may not use this file except in compliance with the License.\n        ~ You may obtain a copy of the License at\n        ~\n        ~      http://www.apache.org/licenses/LICENSE-2.0\n        ~\n        ~ Unless required by applicable law or agreed to in writing, software\n        ~ distributed under the License is distributed on an \"AS IS\" BASIS,\n        ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n        ~ See the License for the specific language governing permissions and\n        ~ limitations under the License.\n",
   "notice_text": null,
   "source_packages": [
     "pkg:maven/org.codehaus.cargo/cargo-maven2-plugin@1.0-SNAPSHOT?classifier=sources"
