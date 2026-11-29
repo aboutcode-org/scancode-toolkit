@@ -18,6 +18,9 @@ from commoncode.testcase import FileBasedTesting
 
 from scancode_config import REGEN_TEST_FIXTURES
 from textcode.analysis import as_unicode
+from textcode.analysis import is_binary_data
+from textcode.analysis import is_hex_or_number_data_file
+from textcode.analysis import is_intel_hex_file
 from textcode.analysis import numbered_text_lines
 from textcode.analysis import unicode_text_lines
 
@@ -163,3 +166,48 @@ class TestAnalysis(FileBasedTesting):
         from_string = list(numbered_text_lines(location=text.splitlines(True)))
         assert from_string == from_file
 
+
+
+class TestBinaryData(FileBasedTesting):
+    """
+    Tests for the `is_binary_data` contenttype flag, see:
+    https://github.com/aboutcode-org/scancode-toolkit/issues/602
+    Detection only: flagged files are still scanned.
+    """
+    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def test_is_intel_hex_file(self):
+        test_file = self.get_test_loc('analysis/binary_data/sample.ihex')
+        assert is_intel_hex_file(test_file) is True
+        assert is_binary_data(test_file) is True
+
+    def test_is_hex_or_number_data_file(self):
+        test_file = self.get_test_loc('analysis/binary_data/numbers.data')
+        assert is_intel_hex_file(test_file) is False
+        assert is_hex_or_number_data_file(test_file) is True
+        assert is_binary_data(test_file) is True
+
+    def test_is_binary_data_is_false_for_source_code(self):
+        test_file = self.get_test_loc('analysis/binary_data/sample.py')
+        assert is_binary_data(test_file) is False
+
+    def test_is_binary_data_is_false_for_prose(self):
+        # a license text is plain prose, not binary data
+        test_file = self.get_test_loc('analysis/bsd-new')
+        assert is_binary_data(test_file) is False
+
+    def test_is_intel_hex_file_is_false_with_bad_checksum(self):
+        # a single broken checksum disqualifies the whole file: this
+        # keeps the false-positive rate negligible
+        test_file = self.get_test_loc('analysis/binary_data/bad_checksum.ihex')
+        assert is_intel_hex_file(test_file) is False
+        assert is_binary_data(test_file) is False
+
+    def test_is_intel_hex_file_is_false_with_too_few_records(self):
+        test_file = self.get_test_loc('analysis/binary_data/two_records.ihex')
+        assert is_intel_hex_file(test_file) is False
+        assert is_binary_data(test_file) is False
+
+    def test_is_binary_data_is_false_for_missing_file(self):
+        assert is_binary_data('/nonexistent/file.ihex') is False
+        assert is_binary_data('') is False
