@@ -1,0 +1,11 @@
+name: minenv
+channels:
+  - conda-forge
+dependencies:
+  - _openmp_mutex=4.5=20_gnu
+  - bzip2=1.0.8=hda65f42_10
+  - conda-forge::libgcc=16.2.0=ha9f2e26_7
+  - libgomp=16.2.0=he0feb66_7
+  - libzlib=1.3.1=hb9d3cd8_2
+  - python=3.12.16=h0000000_0
+  - zlib=1.3.1=hb9d3cd8_2
