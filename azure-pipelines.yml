@@ -139,7 +139,7 @@ jobs:
     - template: etc/ci/azure-posix.yml
       parameters:
           job_name: macos14_cpython
-          image_name: macOS-14
+          image_name: macOS-15
           python_versions: ['3.10', '3.11', '3.12', '3.13', '3.14']
           python_architecture: x64
           test_suites:
@@ -220,8 +220,8 @@ jobs:
 
     - template: etc/ci/azure-posix.yml
       parameters:
-          job_name: macos14_cpython_latest_from_pip
-          image_name: macos-14
+          job_name: macos15_cpython_latest_from_pip
+          image_name: macos-15
           python_versions: ['3.10', '3.11', '3.12', '3.13', '3.14']
           test_suites:
               all: venv/bin/pip install --upgrade-strategy eager --force-reinstall --upgrade -e .[testing] && venv/bin/pytest -n 2 -vvs tests/scancode/test_cli.py
