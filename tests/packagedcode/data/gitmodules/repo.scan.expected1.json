@@ -2,7 +2,7 @@
   "packages": [],
   "dependencies": [
     {
-      "purl": "pkg:github/aboutcode-org/test1@main",
+      "purl": "pkg:github/aboutcode-org/test1",
       "extracted_requirement": "main",
       "scope": "submodule",
       "is_runtime": true,
@@ -11,9 +11,9 @@
       "is_direct": true,
       "resolved_package": {},
       "extra_data": {},
-      "dependency_uid": "pkg:github/aboutcode-org/test1@main?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "dependency_uid": "pkg:github/aboutcode-org/test1?uuid=fixed-uid-done-for-testing-5642512d1758",
       "for_package_uid": null,
-      "datafile_path": "gitmodules.zip/.gitmodules",
+      "datafile_path": "gitmodules1.zip/.gitmodules",
       "datasource_id": "git_submodules"
     },
     {
@@ -28,20 +28,20 @@
       "extra_data": {},
       "dependency_uid": "pkg:github/aboutcode-org/test2?uuid=fixed-uid-done-for-testing-5642512d1758",
       "for_package_uid": null,
-      "datafile_path": "gitmodules.zip/.gitmodules",
+      "datafile_path": "gitmodules1.zip/.gitmodules",
       "datasource_id": "git_submodules"
     }
   ],
   "files": [
     {
-      "path": "gitmodules.zip",
+      "path": "gitmodules1.zip",
       "type": "directory",
       "package_data": [],
       "for_packages": [],
       "scan_errors": []
     },
     {
-      "path": "gitmodules.zip/.gitmodules",
+      "path": "gitmodules1.zip/.gitmodules",
       "type": "file",
       "package_data": [
         {
@@ -83,7 +83,7 @@
           "extra_data": {},
           "dependencies": [
             {
-              "purl": "pkg:github/aboutcode-org/test1@main",
+              "purl": "pkg:github/aboutcode-org/test1",
               "extracted_requirement": "main",
               "scope": "submodule",
               "is_runtime": true,
