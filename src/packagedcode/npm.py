@@ -685,8 +685,24 @@ class BaseNpmLockHandler(BaseNpmHandler):
                 )
 
         dependencies = []
+        linked_names_by_path = {}
+        if lockfile_version != 1:
+            for dep, dep_data in deps_mapping.items():
+                if dep_data.get('link'):
+                    resolved_path = dep_data.get('resolved')
+                    if resolved_path:
+                        link_name = dep_data.get('name')
+                        if not link_name and 'node_modules/' in dep:
+                            _, _, link_name = dep.rpartition('node_modules/')
+                        if link_name:
+                            linked_names_by_path[resolved_path] = link_name
 
         for dep, dep_data in deps_mapping.items():
+            if dep_data.get('link'):
+                # Symlink entries under node_modules/ point to a workspace
+                # path in `packages` and carry no version.
+                continue
+
             is_dev = dep_data.get('dev', False)
             is_optional = dep_data.get('optional', False)
             is_devoptional = dep_data.get('devOptional', False)
@@ -712,6 +728,12 @@ class BaseNpmLockHandler(BaseNpmHandler):
                     # the name is the last segment as the dep can be:
                     # "node_modules/ansi-align/node_modules/ansi-regex"
                     _, _, name = dep.rpartition('node_modules/')
+                elif dep in linked_names_by_path:
+                    name = linked_names_by_path[dep]
+                elif lockfile_version != 1 and '/' in dep and not dep.startswith('@'):
+                    # Workspace folder path without a matching link entry:
+                    # avoid treating parent directories (e.g. "packages/") as a namespace.
+                    _, _, name = dep.rpartition('/')
                 else:
                     name = dep
             ns, _ , name = name.rpartition('/')
