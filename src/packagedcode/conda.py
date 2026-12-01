@@ -469,9 +469,8 @@ class CondaMetaYamlHandler(CondaBaseHandler):
 
                 is_pinned = False
                 if "=" in name:
-                    name, version = name.split("=")
-                    is_pinned = True
-                    requirement = f"={version}"
+                    name, version, requirement = split_conda_pin(name)
+                    is_pinned = bool(version)
 
                 if name in ('pip', 'python'):
                     if not scope in extra_data:
@@ -522,6 +521,17 @@ class CondaMetaYamlHandler(CondaBaseHandler):
         yield models.PackageData.from_data(package_data, package_only)
 
 
+def split_conda_pin(spec):
+    """
+    Split a conda ``name=version[=build]`` dependency spec into
+    ``(name, version, extracted_requirement)``.
+    """
+    name, _, version_spec = spec.partition("=")
+    version, _, _build = version_spec.partition("=")
+    version = version or None
+    return name, version, f"={version_spec}"
+
+
 def get_conda_yaml_dependencies(conda_data):
     """
     Return a list of DependentPackage mappins from conda and pypi
@@ -551,10 +561,10 @@ def get_conda_yaml_dependencies(conda_data):
                     is_pinned = True
                 purl = PackageURL(type='pypi', name=name, version=version)
             else:
+                version = None
                 if "=" in dep:
-                    dep, version = dep.split("=")
-                    is_pinned = True
-                    specs = f"={version}"
+                    dep, version, specs = split_conda_pin(dep)
+                    is_pinned = bool(version)
 
                 purl = PackageURL(
                     type='conda',
