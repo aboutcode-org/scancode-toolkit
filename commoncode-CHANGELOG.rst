@@ -1,6 +1,11 @@
 Release notes
 =============
 
+Version 33.0.1 - (2026-01-12)
+-----------------------------
+
+- Patch release with scancode-toolkit
+
 Version 33.0.0 - (2026-06-11)
 -----------------------------
 
