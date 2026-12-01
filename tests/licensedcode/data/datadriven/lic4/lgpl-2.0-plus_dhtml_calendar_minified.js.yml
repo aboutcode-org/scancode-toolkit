@@ -1,0 +1,8 @@
+license_expressions:
+  - lgpl-2.0-plus
+notes: |
+    Same DHTML Calendar license notice followed by a line of minified
+    JavaScript as reported in
+    https://github.com/aboutcode-org/scancode-toolkit/issues/5540
+    This used to be detected as lgpl-3.0 with a 50% partial match to
+    lgpl-3.0_47.RULE, while the notice alone was detected as lgpl-2.0-plus.
