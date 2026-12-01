@@ -503,6 +503,14 @@ Comparing different ``json`` output formats
 
     .. figure:: data/cli-output-spdx-tv-licenses.png
 
+    .. note::
+
+        For empty files, ScanCode's ``--info`` scan sets checksum attributes to
+        ``null`` (``None`` in Python), whereas SPDX output formats
+        (``--spdx-rdf`` and ``--spdx-tv``) populate ``FileChecksum`` with the
+        standard empty-file SHA-1 digest
+        (``da39a3ee5e6b4b0d3255bfef95601890afd80709``) as required by SPDX.
+
 ----
 
 .. _cli-html-option:

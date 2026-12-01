@@ -395,12 +395,22 @@ Quick reference
     It adds the following attributes to the file data:
 
     1. ``date``: last modified data of the file.
-    2. ``sha1``, ``md5`` and ``sha256``: file checksums of various algorithms.
+    2. ``sha1``, ``md5``, ``sha256``, and ``sha1_git``: file checksums of various algorithms.
     3. ``mime_type`` and ``file_type``: basic file type and mime type/subtype
        information obtained from libmagic.
     4. ``programming_language``: programming language based on extensions.
     5. ``is_binary``, ``is_text``, ``is_archive``, ``is_media``, ``is_source``,
        and ``is_script``: various boolean flags with misc. information about the file.
+
+    .. note::
+
+        For empty files (``size`` is ``0``), ScanCode intentionally returns ``null``
+        (``None`` in the Python API) for all file checksums (``sha1``, ``md5``,
+        ``sha256``, and ``sha1_git``) rather than computing empty-input digests.
+        When exporting to SPDX formats (``--spdx-rdf`` or ``--spdx-tv``), ScanCode
+        instead emits the standard empty-file SHA-1 digest
+        (``da39a3ee5e6b4b0d3255bfef95601890afd80709``) for ``FileChecksum`` to satisfy
+        the SPDX specification.
 
 ----
 
