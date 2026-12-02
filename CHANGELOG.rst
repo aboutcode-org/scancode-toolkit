@@ -11,6 +11,12 @@ v33.0.0 - 2026-10-30
   ``licensedcode-data``.
   https://github.com/aboutcode-org/scancode-toolkit/pull/5056
 
+- Add a new ``is_binary_data`` flag to the ``--info`` scan: text files
+  that are pure binary data, such as Intel HEX firmware files or long
+  lists of hex digits and numbers, are now detected and flagged. This
+  is detection only: flagged files are still scanned.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/602
+
 - Improve copyright detection for statements with parens or trailing "authors"
 
 - Add experimental option for using cached results during scan time. When the

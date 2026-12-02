@@ -424,3 +424,126 @@ def is_source(location):
         '.groovy',
         '.po',
     ))
+
+
+# Detection of binary data files in text form, see:
+# https://github.com/aboutcode-org/scancode-toolkit/issues/602
+# These are text files that contain only binary data, such as Intel HEX
+# firmware files or long lists of hex digits and numbers. They are unlikely
+# to contain license or copyright clues, yet they are expensive to scan
+# (notably for copyright dates). This is detection only: flagged files are
+# still scanned, as hex firmwares in particular are known to carry unusual
+# licenses. Skipping the scan of such files is left for later work.
+
+# How many non-empty lines are sampled from the start of a file. Only the
+# head of a file is read so that very large data files stay cheap to check.
+_BINARY_DATA_SAMPLE_LINES = 200
+
+# Minimum number of lines for a file to be considered an Intel HEX file.
+_MIN_INTEL_HEX_LINES = 3
+
+# Minimum number of lines for a file to be considered a hex/number data file.
+_MIN_HEX_NUMBER_DATA_LINES = 10
+
+# Intel HEX record, see https://en.wikipedia.org/wiki/Intel_HEX
+# ":" byte-count(2 hex) address(4 hex) record-type(2 hex) data
+# (2 * byte-count hex) checksum(2 hex). Record types are 00 to 05.
+_INTEL_HEX_LINE_RE = re.compile(
+    rb'^:([0-9A-Fa-f]{2})([0-9A-Fa-f]{4})([0-9A-Fa-f]{2})'
+    rb'((?:[0-9A-Fa-f]{2})*)([0-9A-Fa-f]{2})$'
+)
+
+# A line made only of hex digits, decimal digits, "X" and punctuation or
+# whitespace, as found in hex dumps and long lists of numbers. Letters
+# outside the hex range (g-z, except X) never match, so prose and source
+# code lines are excluded.
+_HEX_NUMBER_DATA_LINE_RE = re.compile(
+    rb'^[0-9A-Fa-fXx\s,;:.+\-*/=()\[\]{}|<>_#]+$'
+)
+
+_DIGIT_RE = re.compile(rb'[0-9]')
+
+
+def _sample_non_empty_lines(location, max_lines=_BINARY_DATA_SAMPLE_LINES):
+    """
+    Yield up to `max_lines` stripped non-empty lines (as bytes) from the
+    start of the file at `location`. Return an empty list if the file
+    cannot be read.
+    """
+    lines = []
+    try:
+        with open(location, 'rb') as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line:
+                    continue
+                lines.append(line)
+                if len(lines) >= max_lines:
+                    break
+    except OSError:
+        return []
+    return lines
+
+
+def _is_intel_hex_line(line):
+    """
+    Return True if `line` (bytes) is a well-formed Intel HEX record: the
+    byte count matches the data length, the record type is 00-05 and the
+    checksum is valid (the sum of all bytes modulo 256 is zero). The
+    checksum check keeps false positives negligible: an arbitrary hex
+    line passes it with probability 1/256.
+    """
+    match = _INTEL_HEX_LINE_RE.match(line)
+    if not match:
+        return False
+    byte_count_hex, _address_hex, record_type_hex, data_hex, _checksum_hex = match.groups()
+    byte_count = int(byte_count_hex, 16)
+    if len(data_hex) // 2 != byte_count:
+        return False
+    if int(record_type_hex, 16) > 5:
+        return False
+    # checksum: sum of every byte in the record, modulo 256, must be zero
+    record_bytes = bytes.fromhex(line[1:].decode('ascii'))
+    return sum(record_bytes) % 256 == 0
+
+
+def is_intel_hex_file(location):
+    """
+    Return True if the file at `location` is an Intel HEX file: at least
+    three non-empty lines, all of them valid Intel HEX records.
+    """
+    lines = _sample_non_empty_lines(location)
+    if len(lines) < _MIN_INTEL_HEX_LINES:
+        return False
+    return all(_is_intel_hex_line(line) for line in lines)
+
+
+def is_hex_or_number_data_file(location):
+    """
+    Return True if the file at `location` is a pure hex/number data file:
+    at least ten non-empty lines, each made only of hex digits, decimal
+    digits, "X", punctuation or whitespace, and each containing at least
+    one digit. This catches long lists of numbers and hex dumps while
+    excluding prose and source code.
+    """
+    lines = _sample_non_empty_lines(location)
+    if len(lines) < _MIN_HEX_NUMBER_DATA_LINES:
+        return False
+    for line in lines:
+        if not _HEX_NUMBER_DATA_LINE_RE.match(line):
+            return False
+        if not _DIGIT_RE.search(line):
+            return False
+    return True
+
+
+def is_binary_data(location):
+    """
+    Return True if the file at `location` is a binary data file in text
+    form, that is an Intel HEX file or a pure hex/number data file. See
+    https://github.com/aboutcode-org/scancode-toolkit/issues/602
+    This is an informational flag only: it does not skip scanning.
+    """
+    if not location:
+        return False
+    return is_intel_hex_file(location) or is_hex_or_number_data_file(location)
