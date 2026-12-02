@@ -287,6 +287,7 @@ def write_spdx(
         file_license_detections = file_data.get('license_detections')
         if file_license_detections:
             all_files_have_no_license = False
+            file_license_expressions = []
 
             for detection in file_license_detections:
                 license_expression = detection.get("license_expression")
@@ -384,13 +385,23 @@ def write_spdx(
                     licensing.parse(updated_license_expression_spdx)
                 )
 
-                file_entry.license_info_in_file.append(updated_detected_license_expr)
+                file_license_expressions.append(str(updated_detected_license_expr))
 
                 for symbol in licensing.license_symbols(
                     updated_detected_license_expr,
                     unique=True,
                 ):
                     package_license_ids.add(symbol.key)
+
+            if file_license_expressions:
+                combined_expression = ' AND '.join(
+                    f'({expression})'
+                    for expression in file_license_expressions
+                )
+
+                file_entry.license_info_in_file.append(
+                    licensing.parse(combined_expression)
+                )
 
         elif file_license_detections is None:
             all_files_have_no_license = False
