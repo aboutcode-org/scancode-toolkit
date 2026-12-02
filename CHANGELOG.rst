@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Add support for LuaRocks ``.rockspec`` manifests. ScanCode reports package
+  metadata and declared Lua dependencies with ``--package``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3526
+
 v33.0.0 - 2026-10-30
 ------------------------
 
