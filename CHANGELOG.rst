@@ -3,6 +3,7 @@ Changelog
 
 Next release
 --------------
+ - Fix python_version operator list in PyPI dependency marker parsing to include ``>``, ``!=``, and ``~=``.
 
 v33.0.0 - 2026-10-30
 ------------------------
