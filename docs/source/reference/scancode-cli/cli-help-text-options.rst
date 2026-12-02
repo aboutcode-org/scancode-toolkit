@@ -46,11 +46,19 @@ The following help text is displayed for ScanCode version 32.0.0:
   Options:
 
     primary scans:
-      -l, --license     Scan <input> for licenses.
-      -p, --package     Scan <input> for application package and dependency
-                        manifests, lockfiles and related data.
-      --system-package  Scan <input> for installed system package databases.
-      -c, --copyright   Scan <input> for copyrights.
+      -l, --license          Scan <input> for licenses.
+      -p, --package          Scan <input> for application package and dependency
+                            manifests, lockfiles and related data.
+      --system-package       Scan <input> for installed system package databases.
+      --package-in-compiled  Scan <input> for package and dependency related data
+                            in compiled binaries. Currently supported compiled
+                            binaries: Go, Rust.
+      --package-only         Scan for system and application package data and skip
+                            license/copyright detection and top-level package
+                            creation.
+      -c, --copyright        Scan <input> for copyrights.
+      --go-symbol            Collect Go symbols.
+      --rust-symbol          Collect Rust symbols from rust binaries.
 
     other scans:
       -i, --info   Scan <input> for file information (size, checksums, etc).
@@ -59,133 +67,142 @@ The following help text is displayed for ScanCode version 32.0.0:
       -u, --url    Scan <input> for urls.
 
     scan options:
-      --license-diagnostics       In license detections, include diagnostic details
-                                  to figure out the license detection post
-                                  processing steps applied.
-      --license-score INTEGER     Do not return license matches with a score lower
-                                  than this score. A number between 0 and 100.
-                                  [default: 0]
-      --license-text              Include the detected licenses matched text.
-      --license-text-diagnostics  In the matched license text, include diagnostic
+      --license-diagnostics        In license detections, include diagnostic
+                                  details to figure out the license detection
+                                  post processing steps applied.
+      --license-score INTEGER      Do not return license matches with a score
+                                  lower than this score. A number between 0 and
+                                  100.  [default: 0]
+      --license-text               Include the detected licenses matched text.
+      --license-text-diagnostics   In the matched license text, include diagnostic
                                   highlights surrounding with square brackets []
                                   words that are not matched.
-      --license-url-template URL  Set the template URL used for the license
-                                  reference URLs. Curly braces ({}) are replaced by
-                                  the license key.  [default: https://scancode-
-                                  licensedb.aboutcode.org/{}]
-      --max-email INT             Report only up to INT emails found in a file. Use
+      --license-url-template TEXT  Set the template URL used for the license
+                                  reference URLs. Curly braces ({}) are replaced
+                                  by the license key.  [default:
+                                  https://scancode-licensedb.aboutcode.org/{}]
+      --max-email INT              Report only up to INT emails found in a file.
+                                  Use 0 for no limit.  [default: 50]
+      --max-url INT                Report only up to INT urls found in a file. Use
                                   0 for no limit.  [default: 50]
-      --max-url INT               Report only up to INT urls found in a file. Use 0
-                                  for no limit.  [default: 50]
-      --unknown-licenses          [EXPERIMENTAL] Detect unknown licenses.
+      --unknown-licenses           [EXPERIMENTAL] Detect unknown licenses.
 
     output formats:
-      --json FILE             Write scan output as compact JSON to FILE.
+      --compact-json FILE     Write scan output as compact JSON to FILE.
+      --json FILE             Write scan output as JSON to FILE.
       --json-pp FILE          Write scan output as pretty-printed JSON to FILE.
       --json-lines FILE       Write scan output as JSON Lines to FILE.
       --yaml FILE             Write scan output as YAML to FILE.
       --csv FILE              [DEPRECATED] Write scan output as CSV to FILE. The
-                              --csv option is deprecated and will be replaced by new
-                              CSV and tabular output formats in the next ScanCode
-                              release. Visit https://github.com/aboutcode-org/scancode-
-                              toolkit/issues/3043 to provide inputs and feedback.
+                              --csv option is deprecated and will be replaced by
+                              new CSV and tabular output formats in the next
+                              ScanCode release. Visit
+                              https://github.com/nexB/scancode-toolkit/issues/3043
+                              to provide inputs and feedback.
       --html FILE             Write scan output as HTML to FILE.
       --custom-output FILE    Write scan output to FILE formatted with the custom
                               Jinja template file.
-      --debian FILE           Write scan output in machine-readable Debian copyright
-                              format to FILE.
+      --debian FILE           Write scan output in machine-readable Debian
+                              copyright format to FILE.
       --custom-template FILE  Use this Jinja template FILE as a custom template.
       --cyclonedx FILE        Write scan output in CycloneDX JSON format to FILE.
       --cyclonedx-xml FILE    Write scan output in CycloneDX XML format to FILE.
       --spdx-rdf FILE         Write scan output as SPDX RDF to FILE.
       --spdx-tv FILE          Write scan output as SPDX Tag/Value to FILE.
-      --html-app FILE         (DEPRECATED: use the ScanCode Workbench app instead)
-                              Write scan output as a mini HTML application to FILE.
 
     output filters:
-      --ignore-author <pattern>           Ignore a file (and all its findings) if an
-                                          author contains a match to the <pattern>
-                                          regular expression. Note that this will ignore
-                                          a file even if it has other findings such as a
-                                          license or errors.
-      --ignore-copyright-holder <pattern> Ignore a file (and all its findings) if a
-                                          copyright holder contains a match to the
-                                          <pattern> regular expression. Note that this
-                                          will ignore a file even if it has other
-                                          scanned data such as a license or errors.
-      --only-findings                     Only return files or directories with findings
-                                          for the requested scans. Files and directories
-                                          without findings are omitted (file information
-                                          is not treated as findings).
+      --ignore-author <pattern>       Ignore a file (and all its findings) if an
+                                      author contains a match to the <pattern>
+                                      regular expression. Note that this will
+                                      ignore a file even if it has other findings
+                                      such as a license or errors.
+      --ignore-copyright-holder <pattern>
+                                      Ignore a file (and all its findings) if a
+                                      copyright holder contains a match to the
+                                      <pattern> regular expression. Note that this
+                                      will ignore a file even if it has other
+                                      scanned data such as a license or errors.
+      --only-findings                 Only return files or directories with
+                                      findings for the requested scans. Files and
+                                      directories without findings are omitted
+                                      (file information is not treated as
+                                      findings).
 
     output control:
       --full-root   Report full, absolute paths.
-      --strip-root  Strip the root directory segment of all paths. The default is to
-                    always include the last directory segment of the scanned path
-                    such that all paths have a common root directory.
+      --strip-root  Strip the root directory segment of all paths. The default is
+                    to always include the last directory segment of the scanned
+                    path such that all paths have a common root directory.
 
     pre-scan:
-      --ignore <pattern>         Ignore files matching <pattern>.
-      --include <pattern>        Include files matching <pattern>.
-      --classify                 Classify files with flags indicating whether the file is a
-                                 legal, readme, test or similar file.
       --facet <facet>=<pattern>  Add the <facet> to files with a path matching
-                                 <pattern>.
+                                <pattern>.
 
     post-scan:
-      --consolidate            Group resources by Packages or license and copyright
-                               holder and return those groupings as a list of
-                               consolidated packages and a list of consolidated
-                               components. This requires the scan to have/be run
-                               with the copyright, license, and package options
-                               active
+      --classify               Classify files with flags telling if the file is a
+                              legal, or readme or test file, etc.
+      --consolidate            Group resources by Packages or license and
+                              copyright holder and return those groupings as a
+                              list of consolidated packages and a list of
+                              consolidated components. This requires the scan to
+                              have/be run with the copyright, license, and
+                              package options active
       --filter-clues           Filter redundant duplicated clues already contained
-                               in detected license and copyright texts and notices.
+                              in detected license and copyright texts and
+                              notices.
       --license-clarity-score  Compute a summary license clarity score at the
-                               codebase level.
+                              codebase level.
       --license-policy FILE    Load a License Policy file and apply it to the scan
-                               at the Resource level.
+                              at the Resource level.
       --license-references     Return reference data for all licenses and license
-                               rules present in detections.
+                              rules present in detections.
       --mark-source            Set the "is_source" to true for directories that
-                               contain over 90% of source files as children and
-                               descendants. Count the number of source files in a
-                               directory as a new source_file_counts attribute
+                              contain over 90% of source files as children and
+                              descendants. Count the number of source files in a
+                              directory as a new source_file_counts attribute
       --summary                Summarize scans by providing declared origin
-                               information and other detected origin info at the
-                               codebase attribute level.
+                              information and other detected origin info at the
+                              codebase attribute level.
       --tallies                Compute tallies for license, copyright and other
-                               scans at the codebase level.
+                              scans at the codebase level.
       --tallies-by-facet       Compute tallies for license, copyright and other
-                               scans and group the results by facet.
+                              scans and group the results by facet.
       --tallies-key-files      Compute tallies for license, copyright and other
-                               scans for key, top-level files. Key files are top-
-                               level codebase files such as COPYING, README and
-                               package manifests as reported by the --classify
-                               option "is_legal", "is_readme", "is_manifest" and
-                               "is_top_level" flags.
-      --tallies-with-details   Compute tallies of license, copyright and other scans
-                               at the codebase level, keeping intermediate details
-                               at the file and directory level.
+                              scans for key, top-level files. Key files are top-
+                              level codebase files such as COPYING, README and
+                              package manifests as reported by the --classify
+                              option "is_legal", "is_readme", "is_manifest" and
+                              "is_top_level" flags.
+      --tallies-with-details   Compute tallies of license, copyright and other
+                              scans at the codebase level, keeping intermediate
+                              details at the file and directory level.
+      --todo                   Summarize scans by providing all ambiguous
+                              detections which are todo items and needs manual
+                              review.
 
     core:
-      --timeout <seconds>     Stop an unfinished file scan after a timeout in
+      --ignore <pattern>       Ignore files matching <pattern>.
+      --timeout <seconds>      Stop an unfinished file scan after a timeout in
                               seconds. [default: 120 seconds]
-      -n, --processes INT     Set the number of parallel processes to use. Disable
-                              parallel processing if 0. Also disable threading if
-                              -1. [default: (number of CPUs)-1]
-      -q, --quiet             Do not print summary or progress.
-      -v, --verbose           Print progress as file-by-file path instead of a
+      -n, --processes INT      Set the number of parallel processes to use.
+                              Disable parallel processing if 0. Also disable
+                              threading if -1. [default: (number of CPUs)-1]
+      --config-file FILENAME   Path to the configuration file.
+      -q, --quiet              Do not print summary or progress.
+      -v, --verbose            Print progress as file-by-file path instead of a
                               progress bar. Print verbose scan counters.
-      --from-json             Load codebase from one or more <input> JSON scan
+      --from-json              Load codebase from one or more <input> JSON scan
                               file(s).
-      --max-in-memory INTEGER Maximum number of files and directories scan details
-                              kept in memory during a scan. Additional files and
-                              directories scan details above this number are cached
-                              on-disk rather than in memory. Use 0 to use unlimited
-                              memory and disable on-disk caching. Use -1 to use
-                              only on-disk caching.  [default: 10000]
-      --max-depth INTEGER     Maximum nesting depth of subdirectories to scan.
+      --use-cached-results     (EXPERIMENTAL) Enables the creation, update, and
+                              usage of cached results during scan time.
+      --max-in-memory INTEGER  Maximum number of files and directories scan
+                              details kept in memory during a scan. Additional
+                              files and directories scan details above this
+                              number are cached on-disk rather than in memory.
+                              Use 0 to use unlimited memory and disable on-disk
+                              caching. Use -1 to use only on-disk caching.
+                              [default: 10000]
+      --max-depth INTEGER      Maximum nesting depth of subdirectories to scan.
                               Descend at most INTEGER levels of directories below
                               and including the starting directory. Use 0 for no
                               scan depth limit.
@@ -195,7 +212,8 @@ The following help text is displayed for ScanCode version 32.0.0:
       -A, --about      Show information about ScanCode and licensing and exit.
       -V, --version    Show the version and exit.
       --examples       Show command examples and exit.
-      --list-packages  Show the list of supported package manifest parsers and exit.
+      --list-packages  Show the list of supported package manifest parsers and
+                      exit.
       --plugins        Show the list of available ScanCode plugins and exit.
       --print-options  Show the list of selected options and exit.
 
@@ -212,8 +230,9 @@ The following help text is displayed for ScanCode version 32.0.0:
 
         scancode --json-pp - --license --package  samples
 
-    Note: when you run ScanCode, a progress bar is displayed with a counter of the
-    number of files processed. Use --verbose to display file-by-file progress.
+    Note: when you run scancode, a progress bar is displayed with a counter of
+    the number of files processed. Use --verbose to display file-by-file
+    progress.
 
 .. _cli-examples-option:
 
@@ -402,7 +421,7 @@ for ScanCode Version 32.0.0.
 
 
   --------------------------------------------
-  Plugin: scancode_output:json  class: formattedcode.output_json:JsonCompactOutput
+  Plugin: scancode_output:json  class: formattedcode.output_json:JsonOutput
     codebase_attributes:
     resource_attributes:
     sort_order: 100
@@ -512,7 +531,7 @@ for ScanCode Version 32.0.0.
   --------------------------------------------
   Plugin: scancode_post_scan:classify  class: summarycode.classify_plugin:FileClassifier
     codebase_attributes:
-    resource_attributes: is_legal, is_manifest, is_readme, is_top_level, is_key_file
+    resource_attributes: is_legal, is_manifest, is_readme, is_top_level, is_key_file, is_community
     sort_order: 4
     required_plugins:
     options:
@@ -691,6 +710,19 @@ for ScanCode Version 32.0.0.
 
 
   --------------------------------------------
+  Plugin: scancode_post_scan:todo  class: summarycode.todo:AmbiguousDetectionsToDoPlugin
+    codebase_attributes: todo
+    resource_attributes: for_todo
+    sort_order: 3
+    required_plugins:
+    options:
+      help_group: post-scan, name: todo: --todo
+        help: Summarize scans by providing all ambiguous detections which are todo items and needs manual review.
+    doc:
+      Summarize a scan by compiling review items of ambiguous detections.
+
+
+  --------------------------------------------
   Plugin: scancode_pre_scan:facet  class: summarycode.facet:AddFacet
     codebase_attributes:
     resource_attributes: facets
@@ -703,21 +735,6 @@ for ScanCode Version 32.0.0.
       Assign one or more "facet" to each file (and NOT to directories). Facets are
       a way to qualify that some part of the scanned code may be core code vs.
       test vs. data, etc.
-
-
-  --------------------------------------------
-  Plugin: scancode_pre_scan:ignore  class: scancode.plugin_ignore:ProcessIgnore
-    codebase_attributes:
-    resource_attributes:
-    sort_order: 100
-    required_plugins:
-    options:
-      help_group: pre-scan, name: ignore: --ignore
-        help: Ignore files matching <pattern>.
-      help_group: pre-scan, name: include: --include
-        help: Include files matching <pattern>.
-    doc:
-      Include or ignore files matching patterns.
 
 
   --------------------------------------------
@@ -762,9 +779,22 @@ for ScanCode Version 32.0.0.
 
 
   --------------------------------------------
+  Plugin: scancode_scan:go_symbol  class: go_inspector.plugin:GoSymbolScannerPlugin
+    codebase_attributes:
+    resource_attributes: go_symbols
+    sort_order: 100
+    required_plugins:
+    options:
+      help_group: primary scans, name: go_symbol: --go-symbol
+        help: Collect Go symbols.
+    doc:
+      Scan a Go binary for symbols using GoReSym.
+
+
+  --------------------------------------------
   Plugin: scancode_scan:info  class: scancode.plugin_info:InfoScanner
     codebase_attributes:
-    resource_attributes: date, sha1, md5, sha256, mime_type, file_type, programming_language, is_binary, is_text, is_archive, is_media, is_source, is_script
+    resource_attributes: date, sha1, md5, sha256, sha1_git, mime_type, file_type, programming_language, is_binary, is_text, is_archive, is_media, is_source, is_script
     sort_order: 0
     required_plugins:
     options:
@@ -779,7 +809,7 @@ for ScanCode Version 32.0.0.
   Plugin: scancode_scan:licenses  class: licensedcode.plugin_license:LicenseScanner
     codebase_attributes: license_detections
     resource_attributes: detected_license_expression, detected_license_expression_spdx, license_detections, license_clues, percentage_of_license_text
-    sort_order: 4
+    sort_order: 5
     required_plugins:
     options:
       help_group: primary scans, name: license: -l, --license
@@ -804,13 +834,15 @@ for ScanCode Version 32.0.0.
   Plugin: scancode_scan:packages  class: packagedcode.plugin_package:PackageScanner
     codebase_attributes: packages, dependencies
     resource_attributes: package_data, for_packages
-    sort_order: 3
+    sort_order: 4
     required_plugins: scan:licenses
     options:
       help_group: primary scans, name: package: -p, --package
         help: Scan <input> for application package and dependency manifests, lockfiles and related data.
       help_group: primary scans, name: system_package: --system-package
         help: Scan <input> for installed system package databases.
+      help_group: primary scans, name: package_in_compiled: --package-in-compiled
+        help: Scan <input> for package and dependency related data in compiled binaries. Currently supported compiled binaries: Go, Rust.
       help_group: primary scans, name: package_only: --package-only
         help: Scan for system and application package data and skip license/copyright detection and top-level package creation.
       help_group: documentation, name: list_packages: --list-packages
@@ -819,6 +851,19 @@ for ScanCode Version 32.0.0.
       Scan a Resource for Package data and report these as "package_data" at the
       file level. Then create "packages" from these "package_data" at the top
       level.
+
+
+  --------------------------------------------
+  Plugin: scancode_scan:rust_symbol  class: rust_inspector.plugin:RustSymbolScannerPlugin
+    codebase_attributes:
+    resource_attributes: rust_symbols
+    sort_order: 100
+    required_plugins:
+    options:
+      help_group: primary scans, name: rust_symbol: --rust-symbol
+        help: Collect Rust symbols from rust binaries.
+    doc:
+      Scan a Rust binary for symbols using blint, lief and symbolic.
 
 
   --------------------------------------------

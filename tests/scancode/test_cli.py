@@ -12,6 +12,7 @@ import json
 import os
 
 import pytest
+from unittest import skipIf
 
 from commoncode import fileutils
 from commoncode.testcase import FileDrivenTesting
@@ -148,7 +149,7 @@ def test_scan_info_does_collect_info():
     args = ['--info', '--strip-root', test_dir, '--json', result_file]
     run_scan_click(args)
     expected = test_env.get_test_loc('info/basic.expected.json')
-    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_info_does_collect_info_with_root():
@@ -156,7 +157,7 @@ def test_scan_info_does_collect_info_with_root():
     result_file = test_env.get_temp_file('json')
     run_scan_click(['--info', test_dir, '--json', result_file])
     expected = test_env.get_test_loc('info/basic.rooted.expected.json')
-    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_info_returns_full_root():
@@ -168,7 +169,7 @@ def test_scan_info_returns_full_root():
     file_paths = [f['path'] for f in result_data['files']]
     assert len(file_paths) == 12
     # note that we strip paths from leading and trailing slashes
-    root = fileutils.as_posixpath(test_dir).strip('/')
+    root = fileutils.as_posixpath(test_dir)
     assert all(p.startswith(root) for p in file_paths)
 
 
@@ -182,9 +183,8 @@ def test_scan_info_returns_correct_full_root_with_single_file():
     # we have a single file
     assert len(files) == 1
     scanned_file = files[0]
-    # and we check that the path is the full path without repeating the file name
-    # note that the path never contain leading and trailing slashes
-    assert scanned_file['path'] == fileutils.as_posixpath(test_file).strip('/')
+    # and we check that the path is the full absolute path without repeating the file name
+    assert scanned_file['path'] == fileutils.as_posixpath(test_file)
 
 
 def test_scan_info_returns_does_not_strip_root_with_single_file():
@@ -193,7 +193,7 @@ def test_scan_info_returns_does_not_strip_root_with_single_file():
     args = ['--info', '--strip-root', test_file, '--json', result_file]
     run_scan_click(args)
     expected = test_env.get_test_loc('single/iproute.expected.json')
-    check_json_scan(expected, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(expected, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 @pytest.mark.scanslow
@@ -202,7 +202,7 @@ def test_scan_info_license_copyrights():
     result_file = test_env.get_temp_file('json')
     args = ['--info', '--license', '--copyright', '--strip-root', test_dir, '--json', result_file]
     run_scan_click(args)
-    check_json_scan(test_env.get_test_loc('info/all.expected.json'), result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(test_env.get_test_loc('info/all.expected.json'), result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_noinfo_license_copyrights_with_root():
@@ -220,7 +220,7 @@ def test_scan_email_url_info():
     args = ['--email', '--url', '--info', '--strip-root', test_dir, '--json', result_file]
     run_scan_click(args)
     expected = test_env.get_test_loc('info/email_url_info.expected.json')
-    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(expected, result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_should_not_fail_on_faulty_pdf_or_pdfminer_bug_but_instead_keep_trucking_with_json():
@@ -427,7 +427,7 @@ def check_scan_does_not_fail_when_scanning_unicode_files_and_paths(verbosity):
     elif on_windows:
         expected = 'unicodepath/unicodepath.expected-win.json' + verbosity
 
-    check_json_scan(test_env.get_test_loc(expected), result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(test_env.get_test_loc(expected), result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES, remove_types=True)
     return results
 
 
@@ -538,7 +538,7 @@ def test_scan_can_handle_weird_file_names():
     # Some info vary on each OS
     # See https://github.com/nexB/scancode-toolkit/issues/438 for details
     expected = 'weird_file_name/expected-posix.json'
-    check_json_scan(test_env.get_test_loc(expected), result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(test_env.get_test_loc(expected), result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 @pytest.mark.skipif(on_macos_14_or_higher or on_windows,
@@ -563,7 +563,7 @@ def test_scan_can_handle_non_utf8_file_names_on_posix():
     elif on_windows:
         expected = 'non_utf8/expected-win.json'
 
-    check_json_scan(test_env.get_test_loc(expected), result_file, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(test_env.get_test_loc(expected), result_file, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_can_run_from_other_directory():
@@ -573,7 +573,7 @@ def test_scan_can_run_from_other_directory():
     work_dir = os.path.dirname(result_file)
     args = ['-ci', '--strip-root', test_file, '--json', result_file]
     run_scan_plain(args, cwd=work_dir)
-    check_json_scan(test_env.get_test_loc(expected_file), result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+    check_json_scan(test_env.get_test_loc(expected_file), result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES, remove_types=True)
 
 
 def test_scan_logs_errors_messages_not_verbosely_on_stderr():
@@ -836,6 +836,17 @@ def test_scan_should_not_fail_with_low_max_in_memory_setting_when_ignoring_files
     args = ['--info', '-n', '-1', '--ignore', '*.gif', '--max-in-memory=1', test_file, '--json', result_file]
     run_scan_click(args, expected_rc=0)
 
+@skipIf(on_windows, "#FIXME: there is a bug in multiple windows input paths")
+def test_scan_supports_multiple_input_paths():
+    test_file_1 = test_env.get_test_loc('summaries/client', relative=True).strip("\\")
+    test_file_2 = test_env.get_test_loc('summaries/counts', relative=True).strip("\\")
+    result_file = test_env.get_temp_file('json')
+    args = ['--info', '-n', '1', test_file_1, test_file_2, '--json', result_file]
+    run_scan_click(args, expected_rc=0)
+    expected = test_env.get_test_loc('summaries/multiple-input-expected.json')
+    check_json_scan(expected_file=expected, result_file=result_file, regen=REGEN_TEST_FIXTURES, remove_file_date=True, remove_types=True)
+
+
 
 def test_get_displayable_summary():
     from scancode.cli import get_displayable_summary
@@ -1041,3 +1052,29 @@ def test_scan_does_validate_input_and_fails_on_faulty_json_input(test_file, expe
 def test_scan_does_validate_input_and_does_not_fail_on_valid_json_input():
     test_file = test_env.get_test_loc('various-inputs/true-scan-json.json')
     run_scan_click(['--from-json', test_file, '--json-pp', '-'], retry=False)
+
+
+@skipIf(on_windows, 'Test does not work on CI runners')
+def test_use_cached_results():
+    results_cache_location = test_env.get_test_loc(u'results_cache/results/')
+    test_file = test_env.get_test_loc(u'results_cache/package.json')
+    result_file = test_env.get_temp_file('json')
+    env = {
+        'SCANCODE_RESULTS_CACHE': results_cache_location
+    }
+    args = [
+        '--info',
+        '--license',
+        '--copyright',
+        '--package',
+        '--email',
+        '--url',
+        '--strip-root',
+        '--use-cached-results',
+        test_file ,
+        '--json',
+        result_file
+    ]
+    results = run_scan_plain(options=args, env=env)
+    expected = test_env.get_test_loc('results_cache/expected.json')
+    check_json_scan(expected, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES, remove_types=True)
