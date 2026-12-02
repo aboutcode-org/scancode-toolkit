@@ -9,12 +9,12 @@ from luaparser import ast
 from packagedcode import models
 
 # Debug configuration - set via environment variables
-SCANCODE_DEBUG_PACKAGE = os.environ.get('SCANCODE_DEBUG_PACKAGE', False)
+SCANCODE_DEBUG_PACKAGE = os.environ.get("SCANCODE_DEBUG_PACKAGE", False)
 TRACE = SCANCODE_DEBUG_PACKAGE
 
 
 def logger_debug(*args):
-    """Dummy function that does nothing by default."""
+    """Do nothing by default."""
     pass
 
 
@@ -27,18 +27,16 @@ if TRACE:
 
     def logger_debug(*args):
         """Redefine to actually log debug messages."""
-        return logger.debug(
-            ' '.join(isinstance(a, str) and a or repr(a) for a in args)
-        )
+        return logger.debug(" ".join(isinstance(a, str) and a or repr(a) for a in args))
 
 
 class RockspecHandler(models.DatafileHandler):
-    datasource_id = 'luarocks_rockspec'
-    path_patterns = ('*.rockspec',)
-    default_package_type = 'luarocks'
-    default_primary_language = 'Lua'
-    description = 'LuaRocks rockspec file'
-    documentation_url = 'https://github.com/luarocks/luarocks/blob/main/docs/rockspec_format.md'
+    datasource_id = "luarocks_rockspec"
+    path_patterns = ("*.rockspec",)
+    default_package_type = "luarocks"
+    default_primary_language = "Lua"
+    description = "LuaRocks rockspec file"
+    documentation_url = "https://github.com/luarocks/luarocks/blob/main/docs/rockspec_format.md"
 
     @classmethod
     def parse(cls, location, package_only=False):
@@ -47,16 +45,16 @@ class RockspecHandler(models.DatafileHandler):
         parsed_data = parser.parse()
 
         # mandatory fields in rockspec files
-        name = parsed_data.get('package')
-        version = parsed_data.get('version')
-        vcs_url = parsed_data.get('vcs_url')
+        name = parsed_data.get("package")
+        version = parsed_data.get("version")
+        vcs_url = parsed_data.get("vcs_url")
 
         # Extract optional fields
-        description = parsed_data.get('description')
-        homepage_url = parsed_data.get('homepage_url')
-        extracted_license_statement = parsed_data.get('license')
+        description = parsed_data.get("description")
+        homepage_url = parsed_data.get("homepage_url")
+        extracted_license_statement = parsed_data.get("license")
 
-        parsed_dependencies = parsed_data.get('dependencies') or []
+        parsed_dependencies = parsed_data.get("dependencies") or []
 
         if parsed_dependencies:
             dependencies = cls._build_dependent_packages(parsed_dependencies)
@@ -95,15 +93,15 @@ class RockspecHandler(models.DatafileHandler):
     @classmethod
     def _create_dependent_package(cls, dep_components):
         """Create DependentPackage from parsed dependency components dict."""
-        name = dep_components.get('name')
-        version_number = dep_components.get('version_number')
-        version_spec = dep_components.get('version_spec')
+        name = dep_components.get("name")
+        version_number = dep_components.get("version_number")
+        version_spec = dep_components.get("version_spec")
 
         # Determine if pinned (exact version with == operator or no operator)
         is_pinned = False
         if version_spec:
             v_spec_str = str(version_spec).strip()
-            if '==' in v_spec_str:
+            if "==" in v_spec_str:
                 is_pinned = True
             elif v_spec_str == version_number:
                 is_pinned = True
@@ -115,7 +113,7 @@ class RockspecHandler(models.DatafileHandler):
         return models.DependentPackage(
             purl=purl_str,
             extracted_requirement=version_spec,
-            scope='dependencies',
+            scope="dependencies",
             is_runtime=True,
             is_optional=False,
             is_pinned=is_pinned,
@@ -127,13 +125,13 @@ class RockspecHandler(models.DatafileHandler):
         """Extract optional rockspec metadata into extra_data dict."""
         extra_data = {}
 
-        rockspec_format = parsed_data.get('rockspec_format')
+        rockspec_format = parsed_data.get("rockspec_format")
         if rockspec_format:
-            extra_data['rockspec_format'] = rockspec_format
+            extra_data["rockspec_format"] = rockspec_format
 
-        platforms = parsed_data.get('supported_platforms')
+        platforms = parsed_data.get("supported_platforms")
         if platforms:
-            extra_data['supported_platforms'] = platforms
+            extra_data["supported_platforms"] = platforms
 
         # TODO: Extract build table fields and add to extra_data
         # - build.type: the build system type (e.g., "builtin", "cmake", "make")
@@ -146,23 +144,18 @@ class RockspecHandler(models.DatafileHandler):
     def _create_purl_string(cls, package_name, package_version):
         """Return PURL string for luarocks package. Raises ValueError if package_name is empty."""
         if not package_name:
-            raise ValueError('Package name is required for PURL creation')
+            raise ValueError("Package name is required for PURL creation")
 
-        purl = PackageURL(
-            type=cls.default_package_type,
-            name=package_name,
-            version=package_version
-        )
+        purl = PackageURL(type=cls.default_package_type, name=package_name, version=package_version)
         return purl.to_string()
-
 
 
 class ParseError:
     """Structured error representation."""
 
-    ERROR_MANDATORY_FIELD_MISSING = 'mandatory_field_missing'
-    ERROR_PARSE_FAILED = 'parse_failed'
-    ERROR_TABLE_EXTRACTION = 'table_extraction_failed'
+    ERROR_MANDATORY_FIELD_MISSING = "mandatory_field_missing"
+    ERROR_PARSE_FAILED = "parse_failed"
+    ERROR_TABLE_EXTRACTION = "table_extraction_failed"
 
     def __init__(self, error_type, field, message):
         self.error_type = error_type
@@ -192,26 +185,26 @@ class RockspecParser:
             self.ast_tree = self._parse_lua(code)
 
             data = {
-                'package': self._extract_package(),
-                'version': self._extract_version(),
-                'rockspec_format': self._extract_rockspec_format(),
-                'supported_platforms': self._extract_supported_platforms(),
-                'vcs_url': self._extract_source_url(),
-                'description': self._extract_description(),
-                'license': self._extract_license(),
-                'homepage_url': self._extract_homepage(),
-                'dependencies': self._extract_dependencies(),
+                "package": self._extract_package(),
+                "version": self._extract_version(),
+                "rockspec_format": self._extract_rockspec_format(),
+                "supported_platforms": self._extract_supported_platforms(),
+                "vcs_url": self._extract_source_url(),
+                "description": self._extract_description(),
+                "license": self._extract_license(),
+                "homepage_url": self._extract_homepage(),
+                "dependencies": self._extract_dependencies(),
             }
             return data
         except Exception as e:
-            self.errors.append(ParseError(ParseError.ERROR_PARSE_FAILED, 'parse', str(e)))
+            self.errors.append(ParseError(ParseError.ERROR_PARSE_FAILED, "parse", str(e)))
             traceback.print_exc()
             return {}
 
     def _read_file(self):
         """Read and return rockspec file content as string."""
         try:
-            with open(self.rockspec_path, 'r') as f:
+            with open(self.rockspec_path, "r") as f:
                 return f.read()
         except FileNotFoundError:
             raise FileNotFoundError(f"File not found: {self.rockspec_path}")
@@ -230,7 +223,7 @@ class RockspecParser:
         if self._description_table is not None:
             return self._description_table
 
-        assignment = self._find_assignment('description')
+        assignment = self._find_assignment("description")
         if not assignment:
             self._description_table = {}
         else:
@@ -246,7 +239,7 @@ class RockspecParser:
 
         for node in ast.walk(self.ast_tree):
             # Skip nodes that aren't assignments
-            if not hasattr(node, 'targets') or not hasattr(node, 'values'):  # type: ignore
+            if not hasattr(node, "targets") or not hasattr(node, "values"):  # type: ignore
                 continue
 
             # Skip if no targets in this assignment
@@ -256,36 +249,39 @@ class RockspecParser:
             # Check each target to find our variable
             for idx, target in enumerate(node.targets):  # type: ignore
                 # Skip if target doesn't have an id attribute
-                if not hasattr(target, 'id'):
+                if not hasattr(target, "id"):
                     continue
 
                 # Found the variable we're looking for
                 if target.id == var_name:  # type: ignore
                     # Get the corresponding value (or first value if not enough values)
-                    value = node.values[idx] if idx < len(node.values) else (node.values[0] if node.values else None)  # type: ignore
+                    value = (
+                        node.values[idx]
+                        if idx < len(node.values)
+                        else (node.values[0] if node.values else None)
+                    )  # type: ignore
                     return (target, value)
 
         return None
 
-
     def _extract_string_value(self, node):
         """Extract and return string value from String AST node."""
-        if not node or type(node).__name__ != 'String':
+        if not node or type(node).__name__ != "String":
             return None
 
-        s_val = node.s if hasattr(node, 's') else None
+        s_val = node.s if hasattr(node, "s") else None
         if isinstance(s_val, bytes):
-            return s_val.decode('utf-8')
+            return s_val.decode("utf-8")
         return str(s_val) if s_val else None
 
     def _extract_table_values(self, table_node):
         """Extract and return dict of key-value pairs from Table AST node."""
         result = {}
 
-        if not table_node or type(table_node).__name__ != 'Table':
+        if not table_node or type(table_node).__name__ != "Table":
             return result
 
-        if not hasattr(table_node, 'fields'):
+        if not hasattr(table_node, "fields"):
             return result
 
         try:
@@ -293,11 +289,11 @@ class RockspecParser:
                 field_type = type(field).__name__
 
                 # Only process Field type nodes because they represent key-value pairs or array entries
-                if field_type != 'Field':
+                if field_type != "Field":
                     continue
 
-                key_node = field.key if hasattr(field, 'key') else None
-                value_node = field.value if hasattr(field, 'value') else None
+                key_node = field.key if hasattr(field, "key") else None
+                value_node = field.value if hasattr(field, "value") else None
 
                 # Skip fields without values
                 if not value_node:
@@ -318,8 +314,8 @@ class RockspecParser:
                     result[len(result)] = extracted_value
 
         except Exception as e:
-            error_msg = f'Error extracting table values: {e}'
-            self.errors.append(ParseError(ParseError.ERROR_TABLE_EXTRACTION, 'table', error_msg))
+            error_msg = f"Error extracting table values: {e}"
+            self.errors.append(ParseError(ParseError.ERROR_TABLE_EXTRACTION, "table", error_msg))
 
         return result
 
@@ -330,12 +326,12 @@ class RockspecParser:
 
         node_type = type(key_node).__name__
 
-        if node_type == 'String':
+        if node_type == "String":
             return self._extract_string_value(key_node)
-        elif node_type == 'Name' or node_type == 'Id':
-            return key_node.id if hasattr(key_node, 'id') else None
-        elif node_type == 'Number':
-            n_val = key_node.n if hasattr(key_node, 'n') else None
+        elif node_type == "Name" or node_type == "Id":
+            return key_node.id if hasattr(key_node, "id") else None
+        elif node_type == "Number":
+            n_val = key_node.n if hasattr(key_node, "n") else None
             return str(n_val) if n_val is not None else None
 
         return None
@@ -348,25 +344,25 @@ class RockspecParser:
         node_type = type(node).__name__
 
         # Handle each node type
-        if node_type == 'String':
+        if node_type == "String":
             return self._extract_string_value(node)
 
-        elif node_type == 'Number':
-            number_value = node.n if hasattr(node, 'n') else None
+        elif node_type == "Number":
+            number_value = node.n if hasattr(node, "n") else None
             return number_value
 
-        elif node_type == 'Boolean':
-            bool_value = node.value if hasattr(node, 'value') else None
+        elif node_type == "Boolean":
+            bool_value = node.value if hasattr(node, "value") else None
             return bool_value
 
-        elif node_type == 'Table':
+        elif node_type == "Table":
             return self._extract_table_values(node)
         # special concat case found in the some rockspec files in the wild
-        elif node_type == 'Concat':
+        elif node_type == "Concat":
             return self._extract_concat(node)
 
-        elif node_type == 'Name':
-            var_name = node.id if hasattr(node, 'id') else None
+        elif node_type == "Name":
+            var_name = node.id if hasattr(node, "id") else None
             if var_name:
                 return self._get_variable_value(var_name)
 
@@ -384,11 +380,11 @@ class RockspecParser:
 
     def _extract_concat(self, concat_node):
         """Extract and return concatenated string from Concat AST node."""
-        if not concat_node or type(concat_node).__name__ != 'Concat':
+        if not concat_node or type(concat_node).__name__ != "Concat":
             return None
 
-        left_node = concat_node.left if hasattr(concat_node, 'left') else None
-        right_node = concat_node.right if hasattr(concat_node, 'right') else None
+        left_node = concat_node.left if hasattr(concat_node, "left") else None
+        right_node = concat_node.right if hasattr(concat_node, "right") else None
 
         # Recursively extract values from both sides
         left_value = self._extract_value(left_node)
@@ -409,9 +405,15 @@ class RockspecParser:
 
     def _extract_package(self):
         """Extract and return mandatory package name field."""
-        assignment = self._find_assignment('package')
+        assignment = self._find_assignment("package")
         if not assignment:
-            self.errors.append(ParseError(ParseError.ERROR_MANDATORY_FIELD_MISSING, 'package', 'Missing mandatory field: package'))
+            self.errors.append(
+                ParseError(
+                    ParseError.ERROR_MANDATORY_FIELD_MISSING,
+                    "package",
+                    "Missing mandatory field: package",
+                )
+            )
             return None
 
         _, value = assignment
@@ -420,9 +422,15 @@ class RockspecParser:
 
     def _extract_version(self):
         """Extract and return mandatory version field."""
-        assignment = self._find_assignment('version')
+        assignment = self._find_assignment("version")
         if not assignment:
-            self.errors.append(ParseError(ParseError.ERROR_MANDATORY_FIELD_MISSING, 'version', 'Missing mandatory field: version'))
+            self.errors.append(
+                ParseError(
+                    ParseError.ERROR_MANDATORY_FIELD_MISSING,
+                    "version",
+                    "Missing mandatory field: version",
+                )
+            )
             return None
 
         _, value = assignment
@@ -431,7 +439,7 @@ class RockspecParser:
 
     def _extract_rockspec_format(self):
         """Extract and return optional rockspec_format field."""
-        assignment = self._find_assignment('rockspec_format')
+        assignment = self._find_assignment("rockspec_format")
         if not assignment:
             return None
 
@@ -441,7 +449,7 @@ class RockspecParser:
 
     def _extract_supported_platforms(self):
         """Extract and return supported_platforms as sorted string list. (optional table)"""
-        assignment = self._find_assignment('supported_platforms')
+        assignment = self._find_assignment("supported_platforms")
         if not assignment:
             return []
 
@@ -453,17 +461,29 @@ class RockspecParser:
 
     def _extract_source_url(self):
         """Extract and return mandatory source.url field."""
-        assignment = self._find_assignment('source')
+        assignment = self._find_assignment("source")
         if not assignment:
-            self.errors.append(ParseError(ParseError.ERROR_MANDATORY_FIELD_MISSING, 'source', 'Missing mandatory field: source'))
+            self.errors.append(
+                ParseError(
+                    ParseError.ERROR_MANDATORY_FIELD_MISSING,
+                    "source",
+                    "Missing mandatory field: source",
+                )
+            )
             return None
 
         _, value = assignment
         source_table = self._extract_table_values(value)
 
-        source_url = source_table.get('url')
+        source_url = source_table.get("url")
         if not source_url:
-            self.errors.append(ParseError(ParseError.ERROR_MANDATORY_FIELD_MISSING, 'source.url', 'Missing mandatory field: source.url'))
+            self.errors.append(
+                ParseError(
+                    ParseError.ERROR_MANDATORY_FIELD_MISSING,
+                    "source.url",
+                    "Missing mandatory field: source.url",
+                )
+            )
             return None
 
         return str(source_url)
@@ -471,8 +491,8 @@ class RockspecParser:
     def _extract_description(self):
         """Extract and return combined optional description fields."""
         desc_table = self._get_description_table()
-        summary = desc_table.get('summary')
-        detailed = desc_table.get('detailed')
+        summary = desc_table.get("summary")
+        detailed = desc_table.get("detailed")
 
         parts = []
         if summary:
@@ -480,23 +500,23 @@ class RockspecParser:
         if detailed:
             parts.append(str(detailed).strip())
 
-        return '\n'.join(parts) if parts else None
+        return "\n".join(parts) if parts else None
 
     def _extract_license(self):
         """Extract and return optional license field from description table."""
         desc_table = self._get_description_table()
-        license_val = desc_table.get('license')
+        license_val = desc_table.get("license")
         return str(license_val) if license_val else None
 
     def _extract_homepage(self):
         """Extract and return optional homepage URL from description table."""
         desc_table = self._get_description_table()
-        homepage = desc_table.get('homepage')
+        homepage = desc_table.get("homepage")
         return str(homepage) if homepage else None
 
     def _extract_dependencies(self):
         """Extract dependencies and return list of parsed dependency dicts."""
-        assignment = self._find_assignment('dependencies')
+        assignment = self._find_assignment("dependencies")
         if not assignment:
             return []
 
@@ -518,10 +538,7 @@ class RockspecParser:
         """Return values from table dict sorted by numeric keys as string list."""
         try:
             # Sort by numeric key index
-            sorted_items = sorted(
-                table_dict.items(),
-                key=lambda x: self._numeric_key_value(x[0])
-            )
+            sorted_items = sorted(table_dict.items(), key=lambda x: self._numeric_key_value(x[0]))
             return [str(value) for _, value in sorted_items]
         except Exception:
             # Fallback: return values in dict order
@@ -533,7 +550,7 @@ class RockspecParser:
             return key
         if isinstance(key, str) and key.isdigit():
             return int(key)
-        return float('inf')  # Non-numeric keys sort to the end
+        return float("inf")  # Non-numeric keys sort to the end
 
     def parse_dependency(self, dep_string):
         """Parse dependency string and return dict with name, version_number, and version_spec. Returns None if parsing fails."""
@@ -541,7 +558,7 @@ class RockspecParser:
             return None
 
         dep_string = str(dep_string).strip()
-        pattern = r'([a-zA-Z0-9_-]+)\s*(?:([>=<~=]+)\s*)?(.+)?'
+        pattern = r"([a-zA-Z0-9_-]+)\s*(?:([>=<~=]+)\s*)?(.+)?"
         match = re.match(pattern, dep_string)
 
         if not match:
@@ -562,10 +579,7 @@ class RockspecParser:
                 version_spec = version_number
 
         return {
-            'name': name,
-            'version_number': version_number,
-            'version_spec': version_spec,
+            "name": name,
+            "version_number": version_number,
+            "version_spec": version_spec,
         }
-
-
-

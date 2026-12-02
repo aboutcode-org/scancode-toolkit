@@ -25,67 +25,71 @@ class TestRockspecHandler(PackageTester):
     any changes.
     """
 
-    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+    test_data_dir = os.path.join(os.path.dirname(__file__), "data")
 
     def test_parse_lua_cjson_rockspec(self):
         """Test parsing lua-cjson.rockspec."""
-        test_file = self.get_test_loc('rockspec/lua-cjson.rockspec')
+        test_file = self.get_test_loc("rockspec/lua-cjson.rockspec")
         packages = rockspec.RockspecHandler.parse(test_file)
-        expected_loc = self.get_test_loc('rockspec/lua-cjson.rockspec-expected.json')
+        expected_loc = self.get_test_loc("rockspec/lua-cjson.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
     def test_parse_kong_rockspec(self):
         """Test parsing kong.rockspec with mandatory and optional fields."""
-        test_file = self.get_test_loc('rockspec/kong.rockspec')
+        test_file = self.get_test_loc("rockspec/kong.rockspec")
         packages = rockspec.RockspecHandler.parse(test_file)
-        expected_loc = self.get_test_loc('rockspec/kong.rockspec-expected.json')
+        expected_loc = self.get_test_loc("rockspec/kong.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
     def test_parse_luasocket_rockspec(self):
         """Test parsing luasocket.rockspec."""
-        test_file = self.get_test_loc('rockspec/luasocket.rockspec')
+        test_file = self.get_test_loc("rockspec/luasocket.rockspec")
         packages = rockspec.RockspecHandler.parse(test_file)
-        expected_loc = self.get_test_loc('rockspec/luasocket.rockspec-expected.json')
+        expected_loc = self.get_test_loc("rockspec/luasocket.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
     def test_parse_vdsl_rockspec(self):
         """Test parsing vdsl.rockspec."""
-        test_file = self.get_test_loc('rockspec/vdsl.rockspec')
+        test_file = self.get_test_loc("rockspec/vdsl.rockspec")
         packages = rockspec.RockspecHandler.parse(test_file)
-        expected_loc = self.get_test_loc('rockspec/vdsl.rockspec-expected.json')
+        expected_loc = self.get_test_loc("rockspec/vdsl.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
     def test_parse_claude_nvim_rockspec(self):
         """Test parsing claude.nvim.rockspec with variable concatenation."""
-        test_file = self.get_test_loc('rockspec/claude.nvim.rockspec')
+        test_file = self.get_test_loc("rockspec/claude.nvim.rockspec")
         packages = rockspec.RockspecHandler.parse(test_file)
-        expected_loc = self.get_test_loc('rockspec/claude.nvim.rockspec-expected.json')
+        expected_loc = self.get_test_loc("rockspec/claude.nvim.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
     def test_handler_is_registered(self):
         """Test that RockspecHandler is registered in the application handlers."""
         from packagedcode import APPLICATION_PACKAGE_DATAFILE_HANDLERS
-        handlers = [h for h in APPLICATION_PACKAGE_DATAFILE_HANDLERS
-                   if h.datasource_id == 'luarocks_rockspec']
+
+        handlers = [
+            h
+            for h in APPLICATION_PACKAGE_DATAFILE_HANDLERS
+            if h.datasource_id == "luarocks_rockspec"
+        ]
         assert len(handlers) == 1, f"Expected 1 RockspecHandler, found {len(handlers)}"
         assert handlers[0] == rockspec.RockspecHandler
 
     def test_handler_attributes(self):
         """Test that handler has required attributes."""
-        assert rockspec.RockspecHandler.datasource_id == 'luarocks_rockspec'
-        assert rockspec.RockspecHandler.path_patterns == ('*.rockspec',)
-        assert rockspec.RockspecHandler.default_package_type == 'luarocks'
-        assert rockspec.RockspecHandler.default_primary_language == 'Lua'
+        assert rockspec.RockspecHandler.datasource_id == "luarocks_rockspec"
+        assert rockspec.RockspecHandler.path_patterns == ("*.rockspec",)
+        assert rockspec.RockspecHandler.default_package_type == "luarocks"
+        assert rockspec.RockspecHandler.default_primary_language == "Lua"
         assert rockspec.RockspecHandler.description is not None
 
     def test_is_datafile_rockspec(self):
         """Test that is_datafile recognizes .rockspec files."""
-        test_file = self.get_test_loc('rockspec/kong.rockspec')
+        test_file = self.get_test_loc("rockspec/kong.rockspec")
         assert rockspec.RockspecHandler.is_datafile(test_file)
 
     def test_is_datafile_non_rockspec(self):
         """Test that is_datafile rejects non-.rockspec files."""
-        with tempfile.NamedTemporaryFile(suffix='.txt', delete=False) as f:
+        with tempfile.NamedTemporaryFile(suffix=".txt", delete=False) as f:
             temp_file = f.name
         try:
             assert not rockspec.RockspecHandler.is_datafile(temp_file)
