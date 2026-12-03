@@ -6,6 +6,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Adrian Braemer @abraemer
 - Agni Bhattacharyya @PyAgni
 - Akanksha Garg @akugarg
+- Akshay Ujjwal @AKSHAYUJJWAL286
 - Alex Blekhman @a-tinsmith
 - Alexander Gschrei @agschrei
 - Armijn Hemmel @armijnhemel

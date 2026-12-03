@@ -602,46 +602,201 @@ _YEAR = (r'('
     '20[0-3][0-9]'  # 2000 to 2019
 ')')
 
-_YEAR_SHORT = (r'('
-    '[6-9][0-9]'  # 60 to 99
-    '|'
-    '[0-][0-9]'  # 00 to 29
-')')
-
-_YEAR_YEAR = (r'('
-              # fixme   v ....the underscore below is suspicious
-    '(19[6-9][0-9][\\.,\\-]_)+[6-9][0-9]'  # 1960-99
-    '|'
-    '(19[6-9][0-9][\\.,\\-])+[0-9]'  # 1998-9
-    '|'
-    '(20[0-3][0-9][\\.,\\-])+[0-2][0-9]'  # 2001-16 or 2012-04
-    '|'
-    '(20[0-3][0-9][\\.,\\-])+[0-9]'  # 2001-4 not 2012
-    '|'
-    '(20[0-3][0-9][\\.,\\-])+20[0-3][0-9]'  # 2001-2012
-    '|'
-    '(20[0-3][0-9][\\.,\\-])+20[0-3]x'  # 2001-201x
-    '|'
-    '(20[0-3][0-9][\\.,\\-])+20[0-3][0-9]a'  # 2001-2012a
-')')
-
-_PUNCT = (
-    r'('
-        r'['
-            fr'{re.escape(string.punctuation)}'  # standard punctuation (ASCII)
-            r'i'  # oddity
-        r']'
-        r'|'
-        r'\\&nbsp'  # html entity sometimes are double escaped
-    r')*'
-)  # repeated 0 or more times
-
-_YEAR_PUNCT = _YEAR + _PUNCT
-_YEAR_YEAR_PUNCT = _YEAR_YEAR + _PUNCT
-_YEAR_SHORT_PUNCT = _YEAR_SHORT + _PUNCT
-_YEAR_OR_YEAR_YEAR_WITH_PUNCT = fr'({_YEAR_PUNCT}|{_YEAR_YEAR_PUNCT})'
-_YEAR_THEN_YEAR_SHORT = fr'({_YEAR_OR_YEAR_YEAR_WITH_PUNCT}({_YEAR_SHORT_PUNCT})*)'
 _YEAR_DASH_PRESENT = _YEAR + r'[\-~]? ?[Pp]resent\.?,?'
+
+_YEAR_PUNCT_CHARS = frozenset(string.punctuation + 'i')
+_YEAR_RANGE_SEPS = frozenset('.,-')
+
+
+def _is_19xx_year(value, idx, length):
+    """Return True if ``value[idx:idx+4]`` matches ``19[6-9][0-9]``."""
+    return (
+        idx + 4 <= length
+        and value[idx] == '1'
+        and value[idx + 1] == '9'
+        and '6' <= value[idx + 2] <= '9'
+        and '0' <= value[idx + 3] <= '9'
+    )
+
+
+def _is_20xx_year(value, idx, length):
+    """Return True if ``value[idx:idx+4]`` matches ``20[0-3][0-9]``."""
+    return (
+        idx + 4 <= length
+        and value[idx] == '2'
+        and value[idx + 1] == '0'
+        and '0' <= value[idx + 2] <= '3'
+        and '0' <= value[idx + 3] <= '9'
+    )
+
+
+def _is_short_year(value, idx, length):
+    """Return True if ``value[idx:idx+2]`` matches ``([6-9][0-9]|[0-][0-9])``."""
+    if idx + 2 > length or not ('0' <= value[idx + 1] <= '9'):
+        return False
+    first = value[idx]
+    return '6' <= first <= '9' or first == '0' or first == '-'
+
+
+def _advance_year_punct(value, idx, length, states):
+    """Advance ``states`` across one ``_PUNCT`` unit starting at ``idx``."""
+    if idx < length and value[idx] in _YEAR_PUNCT_CHARS:
+        states[idx + 1] = True
+    # HTML entity sometimes double-escaped in extracted text
+    if idx + 6 <= length and value.startswith(r'\&nbsp', idx):
+        states[idx + 6] = True
+
+
+def _advance_year_or_range(value, idx, length, has_year):
+    """Advance ``has_year`` over ``_YEAR`` or single-prefix ``_YEAR_YEAR`` from ``idx``."""
+    if _is_19xx_year(value, idx, length):
+        has_year[idx + 4] = True
+        if idx + 5 < length and value[idx + 4] in _YEAR_RANGE_SEPS and '0' <= value[idx + 5] <= '9':
+            has_year[idx + 6] = True
+        return
+
+    if not _is_20xx_year(value, idx, length):
+        return
+
+    has_year[idx + 4] = True
+    if idx + 5 >= length or value[idx + 4] not in _YEAR_RANGE_SEPS:
+        return
+
+    if '0' <= value[idx + 5] <= '9':
+        has_year[idx + 6] = True
+    if idx + 7 <= length and '0' <= value[idx + 5] <= '2' and '0' <= value[idx + 6] <= '9':
+        has_year[idx + 7] = True
+    if idx + 9 <= length and value[idx + 5:idx + 7] == '20' and '0' <= value[idx + 7] <= '3':
+        if value[idx + 8] == 'x':
+            has_year[idx + 9] = True
+        elif idx + 10 <= length and '0' <= value[idx + 8] <= '9' and value[idx + 9] == 'a':
+            has_year[idx + 10] = True
+
+
+def is_year_or_year_range(value):
+    r"""
+    Return True if ``value`` matches a copyright year or year-range token in O(n) time.
+
+    This deterministic NFA-state DP replaces the backtracking ``YR`` regexes matching
+    ``^ _PUNCT A+ (A | B)* $``, where:
+
+    - ``_PUNCT`` is zero or more ``string.punctuation``, ``'i'``, or ``r'\\&nbsp'`` units.
+    - ``A`` is ``(_YEAR | _YEAR_YEAR) _PUNCT`` (with repeated ``_YEAR_YEAR`` prefixes
+      already absorbed by earlier ``A`` transitions, so only a single-prefix suffix is
+      checked at each position).
+    - ``B`` is ``_YEAR_SHORT _PUNCT``.
+    """
+    length = len(value)
+    if length < 4 or ('19' not in value and '20' not in value):
+        return False
+
+    before_year = [False] * (length + 1)
+    has_year = [False] * (length + 1)
+    before_year[0] = True
+
+    for idx in range(length):
+        if before_year[idx]:
+            _advance_year_punct(value, idx, length, before_year)
+
+        in_year = has_year[idx]
+        if in_year:
+            _advance_year_punct(value, idx, length, has_year)
+            if _is_short_year(value, idx, length):
+                has_year[idx + 2] = True
+
+        if before_year[idx] or in_year:
+            _advance_year_or_range(value, idx, length, has_year)
+
+    return has_year[length]
+
+
+_EMAIL_ALPHA_CHARS = frozenset('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ')
+_EMAIL_ALNUM_CHARS = frozenset(
+    'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+)
+_EMAIL_BODY_CHARS = frozenset(
+    'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+_.-%'
+)
+_EMAIL_CLOSE_CHARS = frozenset('>).,')
+
+
+def is_email(value):
+    """
+    Return True if ``value`` matches the EMAIL lexer token grammar.
+
+    This deterministically matches the exact token language in O(n) worst-case
+    time without overlapping-quantifier backtracking::
+
+        optional [A-Za-z]* prefix + optional '<' or '('
+        + [a-zA-Z0-9][a-zA-Z0-9+_.-%]* + ('@' | 'at')
+        + [a-zA-Z0-9][a-zA-Z0-9+_.-%]+ + '.' + [a-zA-Z]{2,3}
+        + optional [>).,]* suffix
+    """
+    if not value or len(value) < 7:
+        return False
+
+    end = len(value)
+    close_chars = _EMAIL_CLOSE_CHARS
+    while end > 0 and value[end - 1] in close_chars:
+        end -= 1
+
+    if end < 7:
+        return False
+
+    alpha = _EMAIL_ALPHA_CHARS
+    if value[end - 3] == '.' and value[end - 2] in alpha and value[end - 1] in alpha:
+        dot_idx = end - 3
+    elif (
+        value[end - 4] == '.'
+        and value[end - 3] in alpha
+        and value[end - 2] in alpha
+        and value[end - 1] in alpha
+    ):
+        dot_idx = end - 4
+    else:
+        return False
+
+    start = 0
+    while start < dot_idx and value[start] in alpha:
+        start += 1
+    if start < dot_idx and value[start] in '<(':
+        start += 1
+    else:
+        start = 0
+
+    if dot_idx - start < 4:
+        return False
+
+    alnum = _EMAIL_ALNUM_CHARS
+    if value[start] not in alnum:
+        return False
+
+    body_chars = _EMAIL_BODY_CHARS
+    at_pos = -1
+    for idx in range(start + 1, dot_idx):
+        ch = value[idx]
+        if ch == '@':
+            if at_pos != -1:
+                return False
+            at_pos = idx
+        elif ch not in body_chars:
+            return False
+
+    if at_pos != -1:
+        return dot_idx - at_pos >= 3 and value[at_pos + 1] in alnum
+
+    limit = dot_idx - 2
+    search_pos = start + 1
+    while search_pos < limit:
+        at_idx = value.find('at', search_pos, limit)
+        if at_idx == -1:
+            return False
+        if value[at_idx + 2] in alnum:
+            return True
+        search_pos = at_idx + 2
+
+    return False
+
 
 PATTERNS = [
     ############################################################################
@@ -2172,23 +2327,7 @@ PATTERNS = [
     # multi years
     # dual years with second part abbreviated
     # 1994/95. or 2002-04 or 1991-9
-    (r'^' + _PUNCT + _YEAR_OR_YEAR_YEAR_WITH_PUNCT + '+' +
-        '(' +
-            _YEAR_OR_YEAR_YEAR_WITH_PUNCT +
-        '|' +
-            _YEAR_THEN_YEAR_SHORT +
-        ')*' + '$', 'YR'),
-
-    (r'^' + _PUNCT + _YEAR_OR_YEAR_YEAR_WITH_PUNCT + '+' +
-        '(' +
-            _YEAR_OR_YEAR_YEAR_WITH_PUNCT +
-        '|' +
-            _YEAR_THEN_YEAR_SHORT +
-        '|' +
-            _YEAR_SHORT_PUNCT +
-        ')*' + '$', 'YR'),
-
-    (r'^(' + _YEAR_YEAR + ')+$', 'YR'),
+    (is_year_or_year_range, 'YR'),
 
     (r'^(' + _YEAR_DASH_PRESENT + ')+$', 'YR'),
 
@@ -2300,7 +2439,7 @@ PATTERNS = [
     # a .sh shell scripts is NOT an email.
     (r'^.*\.sh\.?$', 'JUNK'),
     # email eventually in parens or brackets with some trailing punct. Note the @ or "at "
-    (r'^(?:[A-Za-z])*[\<\(]?[a-zA-Z0-9]+[a-zA-Z0-9\+_\-\.\%]*(@|at)[a-zA-Z0-9][a-zA-Z0-9\+_\-\.\%]+\.[a-zA-Z]{2,3}[\>\)\.\,]*$', 'EMAIL'),
+    (is_email, 'EMAIL'),
 
     # mailto URLs
     (r'^mailto:.{2,}@.{2,}\.[a-z]{2,3}', 'EMAIL'),
