@@ -258,16 +258,16 @@ def write_spdx(
         # SPDX output (with explicit leading './').
         name = './' + file_data.get('path')
 
-        if file_data.get('file_type') == 'empty':
-            checksum = Checksum(ChecksumAlgorithm.SHA1, "da39a3ee5e6b4b0d3255bfef95601890afd80709")
-        else:
-            # FIXME: this sets the checksum of a file to the empty string hash if unknown; tracked in https://github.com/nexB/scancode-toolkit/issues/3453
-            checksum = Checksum(ChecksumAlgorithm.SHA1, file_data.get('sha1') or 'da39a3ee5e6b4b0d3255bfef95601890afd80709')
+        sha1 = file_data.get('sha1')
+        if not sha1 and file_data.get('file_type') == 'empty':
+            sha1 = 'da39a3ee5e6b4b0d3255bfef95601890afd80709'
+
+        checksums = [Checksum(ChecksumAlgorithm.SHA1, sha1)] if sha1 else []
 
         file_entry = File(
             spdx_id=f'SPDXRef-{sid}',
             name=name,
-            checksums=[checksum]
+            checksums=checksums,
         )
 
         file_license_detections = file_data.get('license_detections')
@@ -376,7 +376,11 @@ def write_spdx(
         # statements for the package.
         package.copyright_text = '\n'.join(sorted(package_copyright_texts)) + '\n'
 
-    package.verification_code = calculate_package_verification_code(doc.files)
+    if doc.files and all(
+        any(c.algorithm == ChecksumAlgorithm.SHA1 for c in file_entry.checksums)
+        for file_entry in doc.files
+    ):
+        package.verification_code = calculate_package_verification_code(doc.files)
     package.license_declared = SpdxNoAssertion()
     package.license_concluded = SpdxNoAssertion()
 
