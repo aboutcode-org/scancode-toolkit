@@ -362,3 +362,53 @@ def test_output_spdx_tv_sh1_of_empty_file():
     with io.open(result_file, encoding='utf-8') as res:
         results = res.read()
     assert 'FileChecksum: SHA1: da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_output_spdx_tv_without_info_does_not_set_empty_sha1():
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
+    result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
+    run_scan_click([test_file, '-cl', '--spdx-tv', result_file])
+    with io.open(result_file, encoding='utf-8') as res:
+        results = res.read()
+    assert 'FileName: ./test.txt' in results
+    assert 'FileChecksum:' not in results
+    assert 'PackageVerificationCode:' not in results
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' not in results
+
+
+def test_output_spdx_rdf_without_info_does_not_set_empty_sha1():
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
+    result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
+    run_scan_click([test_file, '-cl', '--spdx-rdf', result_file])
+    with io.open(result_file, encoding='utf-8') as res:
+        results = res.read()
+    assert './test.txt' in results
+    assert 'spdx:checksum' not in results
+    assert 'spdx:packageVerificationCode' not in results
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' not in results
+
+
+def test_write_spdx_mixed_known_and_unknown_sha1():
+    from formattedcode.output_spdx import write_spdx
+
+    known_sha1 = 'b8a793cce3c3a4cd3a4646ddbe86edd542ed0cd8'
+    files = [
+        {'path': 'known.txt', 'type': 'file', 'sha1': known_sha1},
+        {'path': 'unknown.txt', 'type': 'file', 'file_type': 'ASCII text'},
+    ]
+    output = io.StringIO()
+    write_spdx(
+        codebase=None,
+        output_file=output,
+        files=files,
+        tool_name='ScanCode',
+        tool_version='33.0.0',
+        notice='Test notice',
+        package_name='mixed',
+        as_tagvalue=True,
+    )
+    results = output.getvalue()
+    assert f'FileChecksum: SHA1: {known_sha1}' in results
+    assert 'FileName: ./unknown.txt' in results
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' not in results
+    assert 'PackageVerificationCode:' not in results
