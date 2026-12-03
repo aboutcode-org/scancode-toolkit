@@ -1,0 +1,77 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
+    "creationInfo": {
+        "created": "2026-12-09T13:50:25Z",
+        "creators": [
+            "Tool: scancode-toolkit 33.0.0"
+        ],
+        "licenseListVersion": "3.28"
+    },
+    "dataLicense": "CC0-1.0",
+    "name": "SPDX Document created by ScanCode Toolkit",
+    "spdxVersion": "SPDX-2.2",
+    "documentNamespace": "http://spdx.org/spdxdocs/scan-6b734e26-0ba8-4c45-8cd4-87f4e74a01e2",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-001",
+            "copyrightText": "NONE",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": true,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": [
+                "Apache-2.0",
+                "CC0-1.0"
+            ],
+            "name": "scan",
+            "packageVerificationCode": {
+                "packageVerificationCodeValue": "517c26f04b5a3edaaa0c17bf1a6571953209e209"
+            }
+        }
+    ],
+    "files": [
+        {
+            "SPDXID": "SPDXRef-2",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "2b8b815229aa8a61e483fb4ba0588b8b6c491890"
+                }
+            ],
+            "copyrightText": "NONE",
+            "fileName": "./scan/apache-2.0.LICENSE",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "Apache-2.0"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-3",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "172444e7c137eb5cd3cae530aca0879c90f7fada"
+                }
+            ],
+            "copyrightText": "NONE",
+            "fileName": "./scan/cc0-1.0.LICENSE",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "CC0-1.0"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-2",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-3",
+            "relationshipType": "CONTAINS"
+        }
+    ]
+}

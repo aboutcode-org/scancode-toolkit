@@ -1,0 +1,80 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
+    "creationInfo": {
+        "created": "2026-12-09T13:50:27Z",
+        "creators": [
+            "Tool: scancode-toolkit 33.0.0"
+        ],
+        "licenseListVersion": "3.28"
+    },
+    "dataLicense": "CC0-1.0",
+    "hasExtractedLicensingInfos": [
+        {
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+            "name": "ScanCode acknowledgment"
+        },
+        {
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+            "name": "Other Permissive Licenses"
+        },
+        {
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+            "name": "Other Copyleft Licenses"
+        }
+    ],
+    "name": "SPDX Document created by ScanCode Toolkit",
+    "spdxVersion": "SPDX-2.2",
+    "documentNamespace": "http://spdx.org/spdxdocs/scan-0db0b034-61a3-41a0-89d4-8b6931cab5ea",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-001",
+            "copyrightText": "Copyright (c) 2017 nexB Inc. and others\n",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": true,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": [
+                "Apache-2.0",
+                "CC0-1.0",
+                "LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+                "LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+                "LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+            ],
+            "name": "scan",
+            "packageVerificationCode": {
+                "packageVerificationCodeValue": "b49eeefd776fb76555378d07fd05d986a249a2b3"
+            }
+        }
+    ],
+    "files": [
+        {
+            "SPDXID": "SPDXRef-2",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "f9c28fa2714ad0c2e36d3e5561afb0031fa76831"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2017 nexB Inc. and others\n",
+            "fileName": "./scan/NOTICE",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "Apache-2.0 AND LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND CC0-1.0 AND LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-2",
+            "relationshipType": "CONTAINS"
+        }
+    ]
+}

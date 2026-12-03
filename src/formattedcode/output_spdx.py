@@ -20,6 +20,7 @@ from commoncode.cliutils import PluggableCommandLineOption
 from commoncode.fileutils import file_name
 from commoncode.fileutils import parent_directory
 from commoncode.text import python_safe_name
+from spdx_tools.spdx.formats import FileFormat
 from spdx_tools.spdx.model import SpdxNoAssertion
 from spdx_tools.spdx.model import Version
 from spdx_tools.spdx.model import CreationInfo
@@ -35,11 +36,24 @@ from spdx_tools.spdx.model import SpdxNone
 from spdx_tools.spdx.model import Relationship
 from spdx_tools.spdx.model import RelationshipType
 from spdx_tools.spdx.spdx_element_utils import calculate_package_verification_code
+from spdx_tools.spdx.writer.json.json_writer import write_document_to_stream as write_json
+from spdx_tools.spdx.writer.rdf.rdf_writer import write_document_to_stream as write_rdf
+from spdx_tools.spdx.writer.tagvalue.tagvalue_writer import write_document_to_stream as write_tagvalue
+from spdx_tools.spdx.writer.xml.xml_writer import write_document_to_stream as write_xml
+from spdx_tools.spdx.writer.yaml.yaml_writer import write_document_to_stream as write_yaml
 
 from formattedcode import FileOptionType
 from plugincode.output import output_impl
 from plugincode.output import OutputPlugin
 import scancode_config
+
+SPDX_WRITERS = {
+    FileFormat.TAG_VALUE: (write_tagvalue, StringIO),
+    FileFormat.RDF_XML: (write_rdf, BytesIO),
+    FileFormat.JSON: (write_json, StringIO),
+    FileFormat.XML: (write_xml, StringIO),
+    FileFormat.YAML: (write_yaml, StringIO),
+}
 
 # Tracing flags
 TRACE = False
@@ -89,7 +103,7 @@ class SpdxTvOutput(OutputPlugin):
             codebase=codebase,
             input_path=kwargs.get('input', ''),
             output_file=spdx_tv,
-            as_tagvalue=True,
+            output_format=FileFormat.TAG_VALUE,
             **kwargs
         )
 
@@ -117,7 +131,91 @@ class SpdxRdfOutput(OutputPlugin):
             codebase=codebase,
             input_path=kwargs.get('input', ''),
             output_file=spdx_rdf,
-            as_tagvalue=False,
+            output_format=FileFormat.RDF_XML,
+            **kwargs
+        )
+
+
+@output_impl
+class SpdxJsonOutput(OutputPlugin):
+
+    options = [
+        PluggableCommandLineOption(('--spdx-json',),
+            type=FileOptionType(mode='w', encoding='utf-8', lazy=True),
+            metavar='FILE',
+            default=None,
+            help='Write scan output as SPDX JSON to FILE.',
+            help_group=OUTPUT_GROUP,
+            sort_order=70,
+        )
+    ]
+
+    def is_enabled(self, spdx_json, **kwargs):
+        return spdx_json
+
+    def process_codebase(self, codebase, spdx_json, **kwargs):
+        _process_codebase(
+            spdx_plugin=self,
+            codebase=codebase,
+            input_path=kwargs.get('input', ''),
+            output_file=spdx_json,
+            output_format=FileFormat.JSON,
+            **kwargs
+        )
+
+
+@output_impl
+class SpdxXmlOutput(OutputPlugin):
+
+    options = [
+        PluggableCommandLineOption(('--spdx-xml',),
+            type=FileOptionType(mode='w', encoding='utf-8', lazy=True),
+            metavar='FILE',
+            default=None,
+            help='Write scan output as SPDX XML to FILE.',
+            help_group=OUTPUT_GROUP,
+            sort_order=70,
+        )
+    ]
+
+    def is_enabled(self, spdx_xml, **kwargs):
+        return spdx_xml
+
+    def process_codebase(self, codebase, spdx_xml, **kwargs):
+        _process_codebase(
+            spdx_plugin=self,
+            codebase=codebase,
+            input_path=kwargs.get('input', ''),
+            output_file=spdx_xml,
+            output_format=FileFormat.XML,
+            **kwargs
+        )
+
+
+@output_impl
+class SpdxYamlOutput(OutputPlugin):
+
+    options = [
+        PluggableCommandLineOption(('--spdx-yaml',),
+            type=FileOptionType(mode='w', encoding='utf-8', lazy=True),
+            metavar='FILE',
+            default=None,
+            help='Write scan output as SPDX YAML to FILE.',
+            help_group=OUTPUT_GROUP,
+            sort_order=70,
+        )
+    ]
+
+    def is_enabled(self, spdx_yaml, **kwargs):
+        return spdx_yaml
+
+    def process_codebase(self, codebase, spdx_yaml, **kwargs):
+        _process_codebase(
+            spdx_plugin=self,
+            codebase=codebase,
+            input_path=kwargs.get('input', ''),
+            output_file=spdx_yaml,
+            output_format=FileFormat.YAML,
             **kwargs
         )
 
@@ -127,7 +225,7 @@ def _process_codebase(
     codebase,
     input_path,
     output_file,
-    as_tagvalue=True,
+    output_format=FileFormat.TAG_VALUE,
     **kwargs,
 ):
     check_sha1(codebase)
@@ -146,7 +244,7 @@ def _process_codebase(
         tool_version=tool_version,
         notice=notice,
         package_name=package_name,
-        as_tagvalue=as_tagvalue,
+        output_format=output_format,
     )
 
 
@@ -198,14 +296,15 @@ def write_spdx(
     notice,
     package_name='',
     download_location=SpdxNoAssertion(),
-    as_tagvalue=True,
+    output_format=FileFormat.TAG_VALUE,
     spdx_version = (2, 2),
     with_notice_text=False,
 ):
     """
-    Write scan output as SPDX Tag/value to ``output_file`` file-like
+    Write scan output as SPDX to ``output_file`` file-like
     object using the ``files`` list of scanned file data.
-    Write as RDF XML if ``as_tagvalue`` is False.
+
+    Use ``output_format`` to select the SPDX output format.
 
     Use the ``notice`` string as a notice included in a document comment.
     Include the ``tool_name`` and ``tool_version`` to indicate which tool is
@@ -215,8 +314,6 @@ def write_spdx(
     from licensedcode import cache
     licenses = cache.get_licenses_db()
     licensing = Licensing()
-
-    as_rdf = not as_tagvalue
 
     ns_prefix = '_'.join(package_name.lower().split())
     comment = notice + f'\nSPDX License List: {scancode_config.spdx_license_list_version}'
@@ -456,19 +553,12 @@ def write_spdx(
 
         doc.extracted_licensing_info.append(extracted_license)
 
-    if not doc.files:
-        if as_tagvalue:
-            msg = "# No results for package '{}'.\n".format(package.name)
-        else:
-            # rdf
-            msg = "<!-- No results for package '{}'. -->\n".format(package.name)
-        output_file.write(msg)
-
     # List unique license identifiers found in the files.
     package.license_info_from_files = [
         licensing.parse(license_id)
         for license_id in sorted(package_license_ids)
     ]
+
     if not package.license_info_from_files:
         if all_files_have_no_license:
             package.license_info_from_files = [SpdxNone()]
@@ -492,28 +582,28 @@ def write_spdx(
     package.license_declared = SpdxNoAssertion()
     package.license_concluded = SpdxNoAssertion()
 
-    # The spdx-tools write_document returns either:
-    # - unicode for tag values
-    # - UTF8-encoded bytes for rdf because somehow the rdf and xml
-    #   libraries do the encoding and do not return text but bytes
-    # The file passed by ScanCode for output is opened in text mode Therefore in
-    # one case we do need to deal with bytes and decode before writing (rdf) and
-    # in the other case we deal with text all the way.
+    try:
+        writer, stream_class = SPDX_WRITERS[output_format]
+    except KeyError:
+        raise ValueError(
+            f'Unsupported SPDX output format: {output_format!r}'
+        ) from None
 
-    if doc.files:
-        if as_tagvalue:
-            from spdx_tools.spdx.writer.tagvalue.tagvalue_writer import write_document_to_stream  # NOQA
-            spdx_output = StringIO()
-        elif as_rdf:
-            from spdx_tools.spdx.writer.rdf.rdf_writer import write_document_to_stream  # NOQA
-            # rdf is utf-encoded bytes
-            spdx_output = BytesIO()
+    spdx_output = stream_class()
 
-        write_document_to_stream(doc, spdx_output, validate=False)
-        result = spdx_output.getvalue()
+    # The spdx-tools writer writes either:
+    # - unicode for Tag/Value, JSON, YAML, and XML
+    # - UTF8-encoded bytes for RDF because the RDF writer handles the
+    #   encoding and writes bytes instead of text
+    # The file passed by ScanCode for output is opened in text mode. Therefore,
+    # in one case we need to decode bytes before writing, and in the other
+    # cases we deal with text all the way.
 
-        if as_rdf:
-            # rdf is utf-encoded bytes
-            result = result.decode('utf-8')
+    writer(doc, spdx_output, validate=False)
+    result = spdx_output.getvalue()
 
-        output_file.write(result)
+    if isinstance(result, bytes):
+        # rdf is utf-encoded bytes
+        result = result.decode('utf-8')
+
+    output_file.write(result)
