@@ -32,6 +32,9 @@ v33.0.0 - 2026-10-30
 - Add a new CLI option for a compact JSON output with ``--compact-json``
   https://github.com/aboutcode-org/scancode-toolkit/issues/4555
 
+- Add new licenses, license rules and license data updates
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4885
+
 v33.0.0rc1 - 2026-05-14
 ------------------------
 
