@@ -13,6 +13,7 @@ import json
 import os
 import re
 import shutil
+import tempfile
 
 import pytest
 import xmltodict
@@ -30,6 +31,21 @@ from spdx_tools.spdx.formats import FileFormat
 
 test_env = FileDrivenTesting()
 test_env.test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+
+def _safe_test_path(location):
+    """
+    Return ``location`` as a resolved path after verifying it lives under a
+    known test directory (the fixture data dir or the system temp dir).
+    """
+    real = os.path.realpath(location)
+    test_data = os.path.realpath(test_env.test_data_dir)
+    if real == test_data or real.startswith(test_data + os.sep):
+        return real
+    temp_dir = os.path.realpath(tempfile.gettempdir())
+    if real == temp_dir or real.startswith(temp_dir + os.sep):
+        return real
+    raise ValueError(f'unexpected test path outside safe roots: {real}')
 
 
 def strip_variable_text(rdf_text):
@@ -177,7 +193,7 @@ def load_and_clean_rdf(location):
     tool and lxml do not seem to return a consistent ordering that is
     needed for tests.
     """
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         content = co.read()
     content = strip_variable_text(content)
     data = xmltodict.parse(content, dict_constructor=dict)
@@ -191,7 +207,7 @@ def load_and_clean_tv(location):
     comparison. The file content is cleaned from variable parts such as
     dates, generated UUIDs and versions
     """
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         content = co.read()
     lines = []
     lines_append = lines.append
@@ -217,21 +233,21 @@ def load_and_clean_tv(location):
 
 
 def load_and_clean_json(location):
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         data = json.load(co)
 
     return _clean_spdx_mapping(data)
 
 
 def load_and_clean_yaml(location):
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         data = yaml.safe_load(co)
 
     return _clean_spdx_mapping(data)
 
 
 def load_and_clean_xml(location):
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         content = co.read()
 
     data = xmltodict.parse(content, dict_constructor=dict)
@@ -252,7 +268,10 @@ def check_spdx_scan(
     result = loader(result_file)
 
     if regen:
-        shutil.copyfile(result_file, expected_file)
+        shutil.copyfile(
+            _safe_test_path(result_file),
+            _safe_test_path(expected_file),
+        )
         expected = result
     else:
         expected = loader(expected_file)
@@ -731,7 +750,7 @@ def test_output_spdx_rdf_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click(['--from-json', test_file, '--spdx-rdf', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'han/据.svg' in results
 
@@ -740,7 +759,7 @@ def test_output_spdx_tv_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click(['--from-json', test_file, '--spdx-tv', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'han/据.svg' in results
 
@@ -750,7 +769,7 @@ def test_output_spdx_json_can_handle_non_ascii_paths():
     result_file = test_env.get_temp_file(extension='json', file_name='test_spdx')
     run_scan_click(['--from-json', test_file, '--spdx-json', result_file])
 
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         data = json.load(res)
 
     assert any(
@@ -764,7 +783,7 @@ def test_output_spdx_yaml_can_handle_non_ascii_paths():
     result_file = test_env.get_temp_file('yaml')
     run_scan_click(['--from-json', test_file, '--spdx-yaml', result_file])
 
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         data = yaml.safe_load(res)
 
     assert any(
@@ -777,7 +796,7 @@ def test_output_spdx_xml_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file('xml')
     run_scan_click(['--from-json', test_file, '--spdx-xml', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'han/据.svg' in results
 
@@ -786,7 +805,7 @@ def test_output_spdx_tv_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'FileChecksum: SHA1: da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
 
@@ -1096,7 +1115,7 @@ def test_output_spdx_rdf_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file('rdf')
     run_scan_click([test_dir, '-clip', '--spdx-rdf', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
 
@@ -1105,7 +1124,7 @@ def test_output_spdx_json_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file('json')
     run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
 
@@ -1114,7 +1133,7 @@ def test_output_spdx_yaml_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file('yaml')
     run_scan_click([test_dir, '-clip', '--spdx-yaml', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
 
@@ -1123,6 +1142,6 @@ def test_output_spdx_xml_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file('xml')
     run_scan_click([test_dir, '-clip', '--spdx-xml', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file), encoding='utf-8') as res:
         results = res.read()
     assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
