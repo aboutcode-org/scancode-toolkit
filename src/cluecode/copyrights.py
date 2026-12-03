@@ -391,6 +391,46 @@ class CopyrightDetector(object):
                     yield author
 
 
+_COMPACT_AUTHOR_TAG = re.compile(r'(^|\s)(@?[Aa]uthors?):(?=\S)')
+_AUTHOR_TAG_WITH_BODY = re.compile(r'^(\s*(?:.*\s)?)(@?[Aa]uthors?:|@[Aa]uthors?)\s+(.+)$')
+_DOTTED_AUTHOR_NAME = re.compile(
+    r'(?<![\w.@/])((?:[A-Z][a-zA-Z]*(?:-[A-Z][a-zA-Z]*)*\.)+[A-Z][a-z]+(?:-[A-Z][a-z]+)*)(?=$|[\s,;.\)\]])'
+)
+
+
+def _expand_dotted_author_name(match):
+    """
+    Normalize a dotted author name such as ``Frankie.Chu`` to ``Frankie Chu``,
+    ``F.Chu`` to ``F. Chu``, and ``J.K.Rowling`` to ``J. K. Rowling``.
+    """
+    parts = match.group(1).split('.')
+    normalized = []
+    for part in parts[:-1]:
+        if len(part) == 1:
+            normalized.append(f'{part}. ')
+        else:
+            normalized.append(f'{part} ')
+    normalized.append(parts[-1])
+    return ''.join(normalized)
+
+
+def normalize_author_line(line):
+    """
+    Split compact author tag prefixes (e.g. ``Author:Frankie.Chu``) and
+    normalize dotted author names following an author tag.
+    """
+    line = _COMPACT_AUTHOR_TAG.sub(r'\1\2: ', line)
+    match = _AUTHOR_TAG_WITH_BODY.match(line)
+    if not match:
+        return line
+
+    prefix, tag, body = match.groups()
+    normalized_body = _DOTTED_AUTHOR_NAME.sub(_expand_dotted_author_name, body)
+    if normalized_body == body:
+        return line
+    return f'{prefix}{tag} {normalized_body}'
+
+
 def get_tokens(numbered_lines, splitter=re.compile(r'[\t =;]+').split):
     """
     Return an iterable of pygmars.Token built from a ``numbered_lines`` iterable
@@ -432,20 +472,7 @@ def get_tokens(numbered_lines, splitter=re.compile(r'[\t =;]+').split):
         # this allows to recover from words like KISA(Korean
         line = re.sub(pattern=r'(\([^rsc\-\d])', repl=r' \g<1>', string=line)
 
-        # Split compact author prefix such as Author:Frankie.Chu while
-        # preserving colons elsewhere (e.g. in URLs).
-        line = re.sub(
-            pattern=r'(^|\s)([Aa]uthors?):(?=\S)',
-            repl=r'\1\2: ',
-            string=line,
-        )
-
-        # Normalize dotted names only when they follow an Author tag.
-        line = re.sub(
-            pattern=r'(^|\s)([Aa]uthors?):\s+([A-Z][a-z]+)\.([A-Z][a-z]+)(?=\b|[,;])',
-            repl=r'\1\2 \3 \4',
-            string=line,
-        )
+        line = normalize_author_line(line)
         for tok in splitter(line):
             # strip trailing quotes+comma
             if tok.endswith("',"):

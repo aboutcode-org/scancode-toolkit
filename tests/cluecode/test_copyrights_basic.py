@@ -351,6 +351,33 @@ class TestCopyrightDetector(FileBasedTesting):
         ))
         assert results == expected
 
+    def test_detect_author_with_javadoc_and_dotted_initials_and_multiple_names(self):
+        numbered_lines = [
+            (1, '//  @author:Frankie.Chu'),
+            (2, '//  @author Frankie.Chu'),
+            (3, '//  Author:F.Chu'),
+            (4, '//  Author: J.K.Rowling'),
+            (5, '//  Author: Frankie.A.Chu'),
+            (6, '//  Authors: Frankie.Chu, Jane.Doe'),
+            (7, '//  Author: Jean-Luc.Picard'),
+        ]
+        expected = [
+            copyrights.AuthorDetection('Frankie Chu', 1, 1),
+            copyrights.AuthorDetection('Frankie Chu', 2, 2),
+            copyrights.AuthorDetection('F. Chu', 3, 3),
+            copyrights.AuthorDetection('J. K. Rowling', 4, 4),
+            copyrights.AuthorDetection('Frankie A. Chu', 5, 5),
+            copyrights.AuthorDetection('Frankie Chu, Jane Doe', 6, 6),
+            copyrights.AuthorDetection('Jean-Luc Picard', 7, 7),
+        ]
+        results = list(copyrights.detect_copyrights_from_lines(
+            numbered_lines,
+            include_copyrights=False,
+            include_holders=False,
+            include_authors=True,
+        ))
+        assert results == expected
+
 
 def check_full_detections(expected, test_file):
     """
