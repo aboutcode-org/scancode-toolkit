@@ -32,6 +32,8 @@ v33.0.0 - 2026-10-30
 - Add a new CLI option for a compact JSON output with ``--compact-json``
   https://github.com/aboutcode-org/scancode-toolkit/issues/4555
 
+- Bump spdx-tools to v0.8.5
+
 v33.0.0rc1 - 2026-05-14
 ------------------------
 
