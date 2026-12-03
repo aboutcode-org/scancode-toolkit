@@ -51,7 +51,7 @@ def test_can_call_json_output_from_regular_code_with_virtualcodebase():
     check_plugin(plug, 'reuse/vb.json')
 
 
-def test_can_call_json_output_from_regular_code_with_virtualcodebase():
+def test_can_call_json_compact_output_from_regular_code_with_virtualcodebase():
     from formattedcode.output_json import JsonCompactOutput as plug
     check_plugin(plug, 'reuse/vb.json')
 
@@ -73,6 +73,21 @@ def test_can_call_spdxtv_output_from_regular_code_with_virtualcodebase():
 
 def test_can_call_spdxrdf_output_from_regular_code_with_virtualcodebase():
     from formattedcode.output_spdx import SpdxRdfOutput as plug
+    check_plugin(plug, 'reuse/vb.json', force_text=True)
+
+
+def test_can_call_spdxjson_output_from_regular_code_with_virtualcodebase():
+    from formattedcode.output_spdx import SpdxJsonOutput as plug
+    check_plugin(plug, 'reuse/vb.json', force_text=True)
+
+
+def test_can_call_spdxyaml_output_from_regular_code_with_virtualcodebase():
+    from formattedcode.output_spdx import SpdxYamlOutput as plug
+    check_plugin(plug, 'reuse/vb.json', force_text=True)
+
+
+def test_can_call_spdxxml_output_from_regular_code_with_virtualcodebase():
+    from formattedcode.output_spdx import SpdxXmlOutput as plug
     check_plugin(plug, 'reuse/vb.json', force_text=True)
 
 

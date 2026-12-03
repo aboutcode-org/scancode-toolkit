@@ -46,9 +46,15 @@
 --debian FILE           Write scan output in machine-readable Debian copyright
                         format to FILE.
 
+--spdx-json FILE        Write scan output as SPDX JSON to FILE.
+
 --spdx-rdf FILE         Write scan output as SPDX RDF to FILE.
 
 --spdx-tv FILE          Write scan output as SPDX Tag/Value to FILE.
+
+--spdx-xml FILE         Write scan output as SPDX XML to FILE.
+
+--spdx-yaml FILE        Write scan output as SPDX YAML to FILE.
 
 --html-app FILE         [DEPRECATED] Use ``scancode-workbench``
                         instead. Write scan output as a mini HTML
