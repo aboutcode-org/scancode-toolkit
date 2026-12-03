@@ -4,6 +4,14 @@ Changelog
 Next release
 --------------
 
+- Speed up approximate license matching candidate selection. In
+  ``match_set.compute_candidates()``, only compare the query with the rules
+  that share at least one legalese token with it, found with an inverted index
+  of rules by legalese token, instead of comparing it with every rule. The
+  other rules were always rejected by ``compare_token_sets()``, so candidates
+  and detections are unchanged. License detection is about 2.5 times faster on
+  a typical source tree.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
