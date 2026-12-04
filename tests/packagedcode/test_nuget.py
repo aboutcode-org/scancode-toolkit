@@ -62,13 +62,42 @@ class TestNuget(PackageTester):
         package = nuget.NugetNuspecHandler.parse(location=test_file, package_only=True)
         expected_loc = self.get_test_loc('nuget/Castle.Core.nuspec-package-only.json.expected')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES, package_only=True)
-    
+
     def test_parse_nuget_package_lock_json(self):
         test_file = self.get_test_loc('nuget/packages.lock.json')
         package = nuget.NugetPackagesLockHandler.parse(location=test_file)
         expected_loc = self.get_test_loc('nuget/packages.lock.json.expected')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES, package_only=True)
-    
+
     def test_package_lock_json_is_package_data_file(self):
         test_file = self.get_test_loc('nuget/packages.lock.json')
         assert nuget.NugetPackagesLockHandler.is_datafile(test_file)
+
+    def test_packages_config_is_package_data_file(self):
+        test_file = self.get_test_loc('nuget/packages-config/packages.config')
+        assert nuget.NugetPackagesConfigHandler.is_datafile(test_file)
+
+    def test_parse_packages_config(self):
+        # See: https://learn.microsoft.com/en-us/nuget/reference/packages-config#examples
+        test_file = self.get_test_loc('nuget/packages-config/packages.config')
+        package = nuget.NugetPackagesConfigHandler.parse(test_file)
+        expected_loc = self.get_test_loc('nuget/packages-config/packages.config.expected')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_csproj_is_package_data_file(self):
+        test_file = self.get_test_loc('nuget/project-file/simple.csproj')
+        assert nuget.NugetProjectFileHandler.is_datafile(test_file)
+
+    def test_parse_csproj_package_references(self):
+        test_file = self.get_test_loc('nuget/project-file/simple.csproj')
+        package = nuget.NugetProjectFileHandler.parse(test_file)
+        expected_loc = self.get_test_loc('nuget/project-file/simple.csproj.expected')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_csproj_multiple_item_groups(self):
+        test_file = self.get_test_loc('nuget/project-file/multiple_groups.csproj')
+        package = nuget.NugetProjectFileHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'nuget/project-file/multiple_groups.csproj.expected'
+        )
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)

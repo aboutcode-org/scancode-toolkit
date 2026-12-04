@@ -59,6 +59,7 @@ The following organizations or individuals have contributed to ScanCode:
 - nexB Inc. @nexB
 - Nirmal Sarswat @vivonk
 - Nisha Kumar @nishakm
+- Nishanth Antony @Nish344
 - Nishchith Shetty @inishchith
 - Nitish Sharma @nitish81299
 - Paul Gier @pgier
