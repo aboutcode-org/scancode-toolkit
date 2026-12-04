@@ -8,6 +8,9 @@
 #
 
 
+import re
+from fnmatch import translate as fnmatch_translate
+
 from commoncode.fileutils import file_name
 from commoncode.fileutils import file_base_name
 
@@ -88,6 +91,80 @@ _MANIFEST_ENDS = {
 }
 
 MANIFEST_ENDS = tuple(_MANIFEST_ENDS)
+
+# Cache of the compiled package manifest path patterns, built lazily on
+# first use by get_manifest_path_patterns().
+_MANIFEST_PATH_PATTERNS = None
+
+# File extensions of binary package archives, installers and disk images.
+# Files with these extensions are package archives, not package manifests,
+# so patterns matching them are excluded from the manifest path patterns
+# below (see _is_archive_pattern()).
+ARCHIVE_EXTENSIONS = frozenset([
+    '.aar', '.apk', '.cab', '.com', '.crx', '.deb', '.dll', '.dmg', '.ear',
+    '.egg', '.exe', '.gem', '.img', '.ipa', '.iso', '.jar', '.mar', '.msi',
+    '.mui', '.mum', '.mun', '.mvl', '.nupkg', '.ocx', '.rpm', '.sar',
+    '.shar', '.sparseimage', '.sys', '.tar.bz2', '.tar.gz', '.tar.xz',
+    '.tgz', '.tlb', '.udf', '.vip', '.war', '.whl', '.winmd', '.xpi',
+    '.zip', '.src.rpm', '.srpm', '.debian.tar.gz', '.debian.tar.xz',
+    '.orig.tar.gz', '.orig.tar.xz',
+])
+
+
+def _is_archive_pattern(pattern):
+    """
+    Return True if the fnmatch ``pattern`` matches a binary package
+    archive, installer or disk image (such as a .whl, .jar, .apk, .deb
+    or .exe file). Such files are package archives, not package manifests.
+    """
+    basename = pattern.rsplit('/', 1)[-1].lower().rstrip('*_')
+    return any(basename.endswith(ext) for ext in ARCHIVE_EXTENSIONS)
+
+
+def get_manifest_path_patterns():
+    """
+    Return a tuple of compiled regexes built from the ``path_patterns`` of
+    all the DataFileHandler classes registered as application package
+    handlers in ``packagedcode``.
+
+    The hardcoded ``_MANIFEST_ENDS`` list above is a small and outdated
+    subset of the package manifests ScanCode can detect: new package
+    formats (such as go.mod, Cargo.lock, conanfile.py or pubspec.yaml)
+    are missing from it. Deriving the patterns from the handlers keeps
+    this list up to date automatically when a new handler is added.
+    Patterns matching binary package archives are excluded: an archive
+    is not a manifest.
+    See https://github.com/aboutcode-org/scancode-toolkit/issues/4225
+    """
+    global _MANIFEST_PATH_PATTERNS
+    if _MANIFEST_PATH_PATTERNS is None:
+        # Imported here rather than at module level to avoid a circular
+        # import: packagedcode.licensing imports helpers from this module.
+        from packagedcode import APPLICATION_PACKAGE_DATAFILE_HANDLERS
+
+        patterns = {
+            pattern.lower()
+            for handler in APPLICATION_PACKAGE_DATAFILE_HANDLERS
+            for pattern in handler.path_patterns
+            if not _is_archive_pattern(pattern)
+        }
+        _MANIFEST_PATH_PATTERNS = tuple(
+            re.compile(fnmatch_translate(pattern))
+            for pattern in sorted(patterns)
+        )
+    return _MANIFEST_PATH_PATTERNS
+
+
+def is_manifest_path(path):
+    """
+    Return True if the ``path`` matches the path pattern of a known package
+    manifest, lockfile or other package datafile, as detected by a
+    packagedcode DataFileHandler.
+    """
+    path = path.lower()
+    return any(
+        regex.match(path) for regex in get_manifest_path_patterns()
+    )
 
 README_STARTS_ENDS = (
     'readme',
@@ -180,6 +257,8 @@ def set_classification_flags(resource,
     resource.is_community = check_is_resource_community_file(resource)
     # FIXME: this will never be picked up as this is NOT available in a pre-scan plugin
     has_package_data = bool(getattr(resource, 'package_data', False))
-    resource.is_manifest = is_manifest = path.endswith(_MANIF) or has_package_data
+    resource.is_manifest = is_manifest = (
+        path.endswith(_MANIF) or has_package_data or is_manifest_path(path)
+    )
     resource.is_key_file = (resource.is_top_level and (is_readme or is_legal or is_manifest))
     return resource
