@@ -8,6 +8,8 @@
 #
 
 import json
+import os
+
 import xmltodict
 from packageurl import PackageURL
 
@@ -262,6 +264,226 @@ class NugetPackagesLockHandler(models.DatafileHandler):
             primary_language=cls.default_primary_language,
             extra_data=extra_data,
             dependencies=top_dependencies,
+        )
+        yield models.PackageData.from_data(package_data, package_only)
+
+
+def _as_list(value):
+    """
+    Return ``value`` as a list. xmltodict returns a mapping for a single XML
+    element and a list when the same element repeats.
+    """
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    return [value]
+
+
+def _is_pinned_nuget_version(version):
+    """
+    Return True if ``version`` looks like a pinned NuGet version rather than a
+    version range or floating version.
+    """
+    if not version or not isinstance(version, str):
+        return False
+    if any(char in version for char in '[](),'):
+        return False
+    if '*' in version:
+        return False
+    return True
+
+
+def _nuget_dependent_package(
+    name,
+    version,
+    datasource_id,
+    scope='dependency',
+    is_optional=False,
+    extra_data=None,
+    package_only=False,
+):
+    """
+    Return a DependentPackage for a NuGet dependency. When ``version`` is
+    pinned, attach a skinny resolved_package mapping.
+    """
+    is_pinned = _is_pinned_nuget_version(version)
+    purl = PackageURL(
+        type='nuget',
+        name=name,
+        version=version if is_pinned else None,
+    )
+    resolved_package = {}
+    if is_pinned:
+        resolved_package_mapping = dict(
+            datasource_id=datasource_id,
+            type='nuget',
+            name=name,
+            version=version,
+            is_virtual=True,
+        )
+        resolved_package = models.PackageData.from_data(
+            resolved_package_mapping,
+            package_only=True,
+        ).to_dict()
+
+    return models.DependentPackage(
+        purl=str(purl),
+        extracted_requirement=version,
+        scope=scope,
+        is_runtime=not is_optional,
+        is_optional=is_optional,
+        is_pinned=is_pinned,
+        is_direct=True,
+        resolved_package=resolved_package,
+        extra_data=extra_data or {},
+    )
+
+
+# Assembly order: project file first (provides package name), then packages.config.
+NUGET_ASSEMBLY_DATAFILE_PATTERNS = (
+    '*.csproj',
+    '*.vbproj',
+    '*.fsproj',
+    'packages.config',
+)
+
+
+class BaseNugetManifestHandler(models.DatafileHandler):
+    """
+    Shared assembly for NuGet project files and packages.config that live in the
+    same directory.
+    """
+
+    @classmethod
+    def assemble(cls, package_data, resource, codebase, package_adder):
+        if resource.has_parent():
+            directory = resource.parent(codebase)
+        else:
+            directory = resource
+
+        yield from cls.assemble_from_many_datafiles(
+            datafile_name_patterns=NUGET_ASSEMBLY_DATAFILE_PATTERNS,
+            directory=directory,
+            codebase=codebase,
+            package_adder=package_adder,
+        )
+
+
+class NugetPackagesConfigHandler(BaseNugetManifestHandler):
+    datasource_id = 'nuget_packages_config'
+    path_patterns = ('*packages.config',)
+    default_package_type = 'nuget'
+    description = 'NuGet packages.config dependencies'
+    documentation_url = 'https://learn.microsoft.com/en-us/nuget/reference/packages-config'
+
+    @classmethod
+    def parse(cls, location, package_only=False):
+        """
+        Yield one PackageData with dependencies from a packages.config file.
+        packages.config has no package identity fields of its own.
+        """
+        with open(location, 'rb') as loc:
+            parsed = xmltodict.parse(loc)
+
+        if not parsed:
+            return
+
+        dependencies = []
+        packages = _as_list((parsed.get('packages') or {}).get('package'))
+        for package in packages:
+            if not isinstance(package, dict):
+                continue
+            name = package.get('@id')
+            version = package.get('@version')
+            if not name:
+                continue
+
+            extra_data = {}
+            target_framework = package.get('@targetFramework')
+            if target_framework:
+                extra_data['target_framework'] = target_framework
+
+            is_optional = (
+                str(package.get('@developmentDependency') or '').lower() == 'true'
+            )
+
+            dependencies.append(
+                _nuget_dependent_package(
+                    name=name,
+                    version=version,
+                    datasource_id=cls.datasource_id,
+                    is_optional=is_optional,
+                    extra_data=extra_data,
+                    package_only=package_only,
+                )
+            )
+
+        package_data = dict(
+            datasource_id=cls.datasource_id,
+            type=cls.default_package_type,
+            dependencies=dependencies,
+        )
+        yield models.PackageData.from_data(package_data, package_only)
+
+
+class NugetProjectFileHandler(BaseNugetManifestHandler):
+    datasource_id = 'nuget_project_file'
+    path_patterns = ('*.csproj', '*.vbproj', '*.fsproj')
+    default_package_type = 'nuget'
+    description = 'NuGet PackageReference in a Visual Studio project file'
+    documentation_url = (
+        'https://learn.microsoft.com/en-us/nuget/consume-packages/'
+        'package-references-in-project-files'
+    )
+
+    @classmethod
+    def parse(cls, location, package_only=False):
+        """
+        Yield one PackageData named after the project file stem, with
+        dependencies from PackageReference elements.
+        """
+        with open(location, 'rb') as loc:
+            parsed = xmltodict.parse(loc)
+
+        if not parsed:
+            return
+
+        dependencies = []
+        item_groups = _as_list((parsed.get('Project') or {}).get('ItemGroup'))
+        for group in item_groups:
+            if not isinstance(group, dict):
+                continue
+            for package in _as_list(group.get('PackageReference')):
+                if not isinstance(package, dict):
+                    continue
+                name = package.get('@Include') or package.get('Include')
+                version = package.get('@Version') or package.get('Version')
+                if isinstance(version, dict):
+                    version = version.get('#text')
+                if not name:
+                    continue
+
+                private_assets = package.get('PrivateAssets') or package.get('@PrivateAssets')
+                is_optional = False
+                if isinstance(private_assets, str) and private_assets.lower() == 'all':
+                    is_optional = True
+
+                dependencies.append(
+                    _nuget_dependent_package(
+                        name=name,
+                        version=version,
+                        datasource_id=cls.datasource_id,
+                        is_optional=is_optional,
+                        package_only=package_only,
+                    )
+                )
+
+        package_data = dict(
+            datasource_id=cls.datasource_id,
+            type=cls.default_package_type,
+            name=os.path.splitext(os.path.basename(location))[0],
+            dependencies=dependencies,
         )
         yield models.PackageData.from_data(package_data, package_only)
 

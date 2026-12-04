@@ -4,6 +4,14 @@ Changelog
 Next release
 --------------
 
+- Add NuGet support for ``packages.config`` and ``PackageReference`` entries in
+  ``*.csproj``/``*.vbproj``/``*.fsproj`` project files. Each file yields a single
+  package (project name from the filename for project files; dependencies only
+  for ``packages.config``), with assembly when both are in the same directory.
+  Stop ignoring ``*.csproj`` by default so project package references can be
+  scanned.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/2392
+
 v33.0.0 - 2026-10-30
 ------------------------
 

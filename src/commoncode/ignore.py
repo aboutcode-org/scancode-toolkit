@@ -121,7 +121,6 @@ ignores_IDEs = {
     "*.pbxproj": "Default ignore: Apple Xcode artifact",
     "xcuserdata": "Default ignore: Apple Xcode artifact",
     "*.xcuserstate": "Default ignore: Apple Xcode artifact",
-    "*.csproj": "Default ignore: Microsoft VS project artifact",
     "*.unityproj": "Default ignore: Microsoft VS project artifact",
     "*.sln": "Default ignore: Microsoft VS project artifact",
     "*.sluo": "Default ignore: Microsoft VS project artifact",

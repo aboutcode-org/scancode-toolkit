@@ -714,6 +714,20 @@ parsers in scancode-toolkit during documentation builds.
      - ``nuget_packages_lock``
      - None
      - https://learn.microsoft.com/en-us/nuget/reference/cli-reference/cli-ref-restore
+   * - NuGet packages.config dependencies
+     - ``*packages.config``
+     - ``nuget``
+     - ``linux``, ``win``, ``mac``
+     - ``nuget_packages_config``
+     - None
+     - https://learn.microsoft.com/en-us/nuget/reference/packages-config
+   * - NuGet PackageReference in a Visual Studio project file
+     - ``*.csproj``, ``*.vbproj``, ``*.fsproj``
+     - ``nuget``
+     - ``linux``, ``win``, ``mac``
+     - ``nuget_project_file``
+     - None
+     - https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files
    * - Ocaml Opam file
      - ``*opam``
      - ``opam``
