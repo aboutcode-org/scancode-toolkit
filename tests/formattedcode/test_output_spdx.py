@@ -9,12 +9,16 @@
 #
 
 import io
+import json
 import os
 import re
+import shutil
 
 import pytest
 import xmltodict
+import yaml
 
+from commoncode import testcase as testcase_module
 from commoncode.testcase import FileDrivenTesting
 
 from scancode.cli_test_utils import run_scan_click
@@ -24,6 +28,35 @@ from scancode_config import REGEN_TEST_FIXTURES
 
 test_env = FileDrivenTesting()
 test_env.test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+
+def _safe_test_path(location, roots=('data', 'temp')):
+    """
+    Return `location` as a resolved path after verifying it lives under a
+    known test directory.
+    """
+    real = os.path.realpath(location)
+    normalized_real = os.path.normcase(real)
+
+    allowed = {
+        'data': os.path.realpath(test_env.test_data_dir),
+    }
+
+    if 'temp' in roots:
+        test_temp_root = testcase_module.test_run_temp_dir
+        if test_temp_root:
+            allowed['temp'] = os.path.realpath(test_temp_root)
+
+    for name in roots:
+        root = allowed.get(name)
+        if root:
+            normalized_root = os.path.normcase(root)
+            if (
+                normalized_real == normalized_root
+                or normalized_real.startswith(normalized_root + os.sep)
+            ):
+                return real
+    raise ValueError(f'unexpected test path outside safe roots: {real}')
 
 
 def strip_variable_text(rdf_text):
@@ -38,27 +71,10 @@ def strip_variable_text(rdf_text):
     replace_nid = re.compile('rdf:nodeID="[^\\"]*"').sub
     rdf_text = replace_nid('', rdf_text)
 
-    replace_creation = re.compile('<spdx:creationInfo>.*</spdx:creationInfo>', re.DOTALL).sub  # NOQA
+    replace_creation = re.compile(r'<spdx:creationInfo>.*?</spdx:creationInfo>', re.DOTALL).sub
     rdf_text = replace_creation('', rdf_text)
 
     return rdf_text
-
-
-def load_and_clean_rdf(location):
-    """
-    Return plain Python nested data for the SPDX RDF file at location
-    suitable for comparison. The file content is cleaned from variable
-    parts such as dates, generated UUIDs and versions
-
-    NOTE: we use plain dicts to avoid ordering issues in XML. the SPDX
-    tool and lxml do not seem to return a consistent ordering that is
-    needed for tests.
-    """
-    with io.open(location, encoding='utf-8') as co:
-        content = co.read()
-    content = strip_variable_text(content)
-    data = xmltodict.parse(content, dict_constructor=dict)
-    return sort_nested(data)
 
 
 def sort_nested(data):
@@ -110,27 +126,47 @@ def _sorter(data):
             if isinstance(v, coltypes):
                 v = _sorter(v)
             new_data.append(v)
-        return repr(tuple(sorted(new_data)))
+        return repr(tuple(new_data))
     else:
         return repr(data)
 
 
-def check_rdf_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
+def _clean_spdx_mapping(data, doc_root=None):
     """
-    Check that expected and result_file are equal.
-    Both are paths to SPDX RDF XML files, UTF-8 encoded.
+    Return plain Python nested data for an SPDX mapping with variable
+    document fields removed.
     """
-    import json
-    result = load_and_clean_rdf(result_file)
-    if regen:
-        expected = result
-        with io.open(expected_file, 'w', encoding='utf-8') as o:
-            json.dump(result, o, indent=2)
-    else:
-        with io.open(expected_file, encoding='utf-8') as i:
-            expected = json.load(i)
+    if not isinstance(data, dict):
+        raise ValueError('Expected an SPDX document mapping')
 
-    assert json.dumps(result, indent=2) == json.dumps(expected, indent=2)
+    target = data.get(doc_root) if doc_root else data
+
+    if not isinstance(target, dict):
+        raise ValueError(
+            f'Expected an SPDX document mapping under {doc_root!r}'
+        )
+
+    target.pop('creationInfo', None)
+    target.pop('documentNamespace', None)
+
+    return sort_nested(data)
+
+
+def load_and_clean_rdf(location):
+    """
+    Return plain Python nested data for the SPDX RDF file at location
+    suitable for comparison. The file content is cleaned from variable
+    parts such as dates, generated UUIDs and versions
+
+    NOTE: we use plain dicts to avoid ordering issues in XML. the SPDX
+    tool and lxml do not seem to return a consistent ordering that is
+    needed for tests.
+    """
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
+        content = co.read()
+    content = strip_variable_text(content)
+    data = xmltodict.parse(content, dict_constructor=dict)
+    return sort_nested(data)
 
 
 def load_and_clean_tv(location):
@@ -139,7 +175,7 @@ def load_and_clean_tv(location):
     comparison. The file content is cleaned from variable parts such as
     dates, generated UUIDs and versions
     """
-    with io.open(location, encoding='utf-8') as co:
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
         content = co.read()
     lines = []
     lines_append = lines.append
@@ -158,24 +194,97 @@ def load_and_clean_tv(location):
             # only keep the left side of
             # DocumentNamespace: http://spdx.org/spdxdocs/unicode-ea31be0f-16de-4eab-9fc7-4e3bafb753d3
             line, _, _ = line.partition('-')
-    
+
         lines_append(line)
 
     return '\n'.join(lines)
 
 
+def load_and_clean_json(location):
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
+        data = json.load(co)
+
+    return _clean_spdx_mapping(data)
+
+
+def load_and_clean_yaml(location):
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
+        data = yaml.safe_load(co)
+
+    return _clean_spdx_mapping(data)
+
+
+def load_and_clean_xml(location):
+    with io.open(_safe_test_path(location), encoding='utf-8') as co:
+        content = co.read()
+
+    data = xmltodict.parse(content, dict_constructor=dict)
+
+    return _clean_spdx_mapping(data, doc_root='Document')
+
+
+def check_spdx_scan(
+    expected_file,
+    result_file,
+    loader,
+    regen=REGEN_TEST_FIXTURES,
+):
+    """
+    Check that expected and result_file are equal.
+    Both are compared as normalized data.
+    """
+    result = loader(result_file)
+
+    if regen:
+        safe_result_file = _safe_test_path(result_file, roots=('temp',))
+        safe_expected_file = _safe_test_path(expected_file, roots=('data',))
+
+        shutil.copyfile(safe_result_file, safe_expected_file)
+        expected = result
+    else:
+        expected = loader(expected_file)
+
+    assert result == expected
+
+
+def check_rdf_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
+    """
+    Check that expected and result_file are equal.
+    Both are paths to SPDX RDF XML files, UTF-8 encoded.
+    """
+    check_spdx_scan(expected_file, result_file, load_and_clean_rdf, regen=regen)
+
+
 def check_tv_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
     """
     Check that expected and result_file are equal.
-    Both are paths to plain spdx tv text files, UTF-8 encoded.
+    Both are paths to plain SPDX TV text files, UTF-8 encoded.
     """
-    result = load_and_clean_tv(result_file)
-    if regen:
-        with io.open(expected_file, 'w', encoding='utf-8') as o:
-            o.write(result)
+    check_spdx_scan(expected_file, result_file, load_and_clean_tv, regen=regen)
 
-    expected = load_and_clean_tv(expected_file)
-    assert result == expected
+
+def check_json_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
+    """
+    Check that expected and result_file are equal.
+    Both are SPDX JSON files, compared as normalized Python dictionaries.
+    """
+    check_spdx_scan(expected_file, result_file, load_and_clean_json, regen=regen)
+
+
+def check_yaml_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
+    """
+    Check that expected and result_file are equal.
+    Both are SPDX YAML files, compared as normalized Python dictionaries.
+    """
+    check_spdx_scan(expected_file, result_file, load_and_clean_yaml, regen=regen)
+
+
+def check_xml_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
+    """
+    Check that expected and result_file are equal.
+    Both are SPDX XML files, compared as normalized Python dictionaries.
+    """
+    check_spdx_scan(expected_file, result_file, load_and_clean_xml, regen=regen)
 
 
 def test_spdx_rdf_basic():
@@ -187,9 +296,42 @@ def test_spdx_rdf_basic():
 
 
 def test_spdx_tv_basic():
-    test_dir = test_env.get_test_loc('spdx/simple/test.txt')
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
     result_file = test_env.get_temp_file('tv')
     expected_file = test_env.get_test_loc('spdx/simple/expected.tv')
+    run_scan_click([test_file, '-clip', '--spdx-tv', result_file])
+    check_tv_scan(expected_file, result_file)
+
+
+def test_spdx_json_basic():
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/simple/expected.json')
+    run_scan_click([test_file, '-clip', '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+def test_spdx_yaml_basic():
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/simple/expected.yaml')
+    run_scan_click([test_file, '-clip', '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+def test_spdx_xml_basic():
+    test_file = test_env.get_test_loc('spdx/simple/test.txt')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/simple/expected.xml')
+    run_scan_click([test_file, '-clip', '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_tv_with_known_licenses():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('tv')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected.tv')
     run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
     check_tv_scan(expected_file, result_file)
 
@@ -204,21 +346,30 @@ def test_spdx_rdf_with_known_licenses():
 
 
 @pytest.mark.scanslow
-def test_spdx_rdf_with_license_ref():
-    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
-    result_file = test_env.get_temp_file('rdf')
-    expected_file = test_env.get_test_loc('spdx/license_ref/expected.rdf')
-    run_scan_click([test_dir, '-clip', '--spdx-rdf', result_file])
-    check_rdf_scan(expected_file, result_file)
+def test_spdx_json_with_known_licenses():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected.json')
+    run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
-def test_spdx_tv_with_known_licenses():
+def test_spdx_yaml_with_known_licenses():
     test_dir = test_env.get_test_loc('spdx/license_known/scan')
-    result_file = test_env.get_temp_file('tv')
-    expected_file = test_env.get_test_loc('spdx/license_known/expected.tv')
-    run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
-    check_tv_scan(expected_file, result_file)
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected.yaml')
+    run_scan_click([test_dir, '-clip', '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_known_licenses():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected.xml')
+    run_scan_click([test_dir, '-clip', '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -231,21 +382,39 @@ def test_spdx_tv_with_license_ref():
 
 
 @pytest.mark.scanslow
-def test_spdx_rdf_with_known_licenses_with_text():
-    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+def test_spdx_rdf_with_license_ref():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
     result_file = test_env.get_temp_file('rdf')
-    expected_file = test_env.get_test_loc('spdx/license_known/expected_with_text.rdf')
-    run_scan_click([ '-clip', '--license-text', test_dir, '--spdx-rdf', result_file])
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected.rdf')
+    run_scan_click([test_dir, '-clip', '--spdx-rdf', result_file])
     check_rdf_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
-def test_spdx_rdf_with_license_ref_with_text():
+def test_spdx_json_with_license_ref():
     test_dir = test_env.get_test_loc('spdx/license_ref/scan')
-    result_file = test_env.get_temp_file('rdf')
-    expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.rdf')
-    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-rdf', result_file])
-    check_rdf_scan(expected_file, result_file)
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected.json')
+    run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_license_ref():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected.yaml')
+    run_scan_click([test_dir, '-clip', '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_license_ref():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected.xml')
+    run_scan_click([test_dir, '-clip', '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -258,12 +427,84 @@ def test_spdx_tv_with_known_licenses_with_text():
 
 
 @pytest.mark.scanslow
+def test_spdx_rdf_with_known_licenses_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('rdf')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected_with_text.rdf')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-rdf', result_file])
+    check_rdf_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_known_licenses_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected_with_text.json')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_known_licenses_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected_with_text.yaml')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_known_licenses_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_known/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/license_known/expected_with_text.xml')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
 def test_spdx_tv_with_license_ref_with_text():
     test_dir = test_env.get_test_loc('spdx/license_ref/scan')
     result_file = test_env.get_temp_file('tv')
     expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.tv')
     run_scan_click(['-clip', '--license-text', test_dir, '--spdx-tv', result_file])
     check_tv_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_rdf_with_license_ref_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('rdf')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.rdf')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-rdf', result_file])
+    check_rdf_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_license_ref_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.json')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_license_ref_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.yaml')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_license_ref_with_text():
+    test_dir = test_env.get_test_loc('spdx/license_ref/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/license_ref/expected_with_text.xml')
+    run_scan_click(['-clip', '--license-text', test_dir, '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -282,6 +523,33 @@ def test_spdx_rdf_tree():
     expected_file = test_env.get_test_loc('spdx/tree/expected.rdf')
     run_scan_click(['-clip', test_dir, '--spdx-rdf', result_file])
     check_rdf_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_tree():
+    test_dir = test_env.get_test_loc('spdx/tree/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/tree/expected.json')
+    run_scan_click(['-clip', test_dir, '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_tree():
+    test_dir = test_env.get_test_loc('spdx/tree/scan')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/tree/expected.yaml')
+    run_scan_click(['-clip', test_dir, '--spdx-yaml', result_file])
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_tree():
+    test_dir = test_env.get_test_loc('spdx/tree/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/tree/expected.xml')
+    run_scan_click(['-clip', test_dir, '--spdx-xml', result_file])
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -307,6 +575,45 @@ def test_spdx_rdf_with_unicode_license_text_does_not_fail():
 
 
 @pytest.mark.scanslow
+def test_spdx_json_with_unicode_license_text_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/unicode/et131x.h')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/unicode/expected.json')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-json', result_file,
+    ]
+    run_scan_plain(args)
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_unicode_license_text_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/unicode/et131x.h')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/unicode/expected.yaml')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-yaml', result_file,
+    ]
+    run_scan_plain(args)
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_unicode_license_text_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/unicode/et131x.h')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/unicode/expected.xml')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-xml', result_file,
+    ]
+    run_scan_plain(args)
+    check_xml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
 def test_spdx_rdf_with_or_later_license_does_not_fail():
     test_file = test_env.get_test_loc('spdx/or_later/test.java')
     result_file = test_env.get_temp_file('rdf')
@@ -315,6 +622,45 @@ def test_spdx_rdf_with_or_later_license_does_not_fail():
             '--license-text', test_file, '--spdx-rdf', result_file]
     run_scan_plain(args)
     check_rdf_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_or_later_license_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/or_later/test.java')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/or_later/expected.json')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-json', result_file,
+    ]
+    run_scan_plain(args)
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_or_later_license_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/or_later/test.java')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/or_later/expected.yaml')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-yaml', result_file,
+    ]
+    run_scan_plain(args)
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_or_later_license_does_not_fail():
+    test_file = test_env.get_test_loc('spdx/or_later/test.java')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/or_later/expected.xml')
+    args = [
+        '--license', '--copyright', '--info', '--strip-root',
+        '--license-text', test_file, '--spdx-xml', result_file,
+    ]
+    run_scan_plain(args)
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -331,11 +677,40 @@ def test_spdx_tv_with_empty_scan():
 def test_spdx_rdf_with_empty_scan():
     test_file = test_env.get_test_loc('spdx/empty/scan')
     result_file = test_env.get_temp_file('spdx.rdf')
+    expected_file = test_env.get_test_loc('spdx/empty/expected.rdf')
     args = ['--license', '--strip-root', '--info', '--only-findings', test_file, '--spdx-rdf', result_file]
     run_scan_plain(args)
-    expected = "<!-- No results for package 'scan'. -->\n"
-    results = open(result_file).read()
-    assert results == expected
+    check_rdf_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_empty_scan():
+    test_file = test_env.get_test_loc('spdx/empty/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/empty/expected.json')
+    args = ['--license', '--strip-root', '--info', '--only-findings', test_file, '--spdx-json', result_file]
+    run_scan_plain(args)
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_yaml_with_empty_scan():
+    test_file = test_env.get_test_loc('spdx/empty/scan')
+    result_file = test_env.get_temp_file('yaml')
+    expected_file = test_env.get_test_loc('spdx/empty/expected.yaml')
+    args = ['--license', '--strip-root', '--info', '--only-findings', test_file, '--spdx-yaml', result_file]
+    run_scan_plain(args)
+    check_yaml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_xml_with_empty_scan():
+    test_file = test_env.get_test_loc('spdx/empty/scan')
+    result_file = test_env.get_temp_file('xml')
+    expected_file = test_env.get_test_loc('spdx/empty/expected.xml')
+    args = ['--license', '--strip-root', '--info', '--only-findings', test_file, '--spdx-xml', result_file]
+    run_scan_plain(args)
+    check_xml_scan(expected_file, result_file)
 
 
 @pytest.mark.scanslow
@@ -343,22 +718,97 @@ def test_output_spdx_rdf_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click(['--from-json', test_file, '--spdx-rdf', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
         results = res.read()
     assert 'han/据.svg' in results
+
 
 def test_output_spdx_tv_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click(['--from-json', test_file, '--spdx-tv', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
         results = res.read()
     assert 'han/据.svg' in results
 
-def test_output_spdx_tv_sh1_of_empty_file():
+
+def test_output_spdx_json_can_handle_non_ascii_paths():
+    test_file = test_env.get_test_loc('spdx/unicode.json')
+    result_file = test_env.get_temp_file(extension='json', file_name='test_spdx')
+    run_scan_click(['--from-json', test_file, '--spdx-json', result_file])
+
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        data = json.load(res)
+
+    assert any(
+        'han/据.svg' in file_data.get('fileName', '')
+        for file_data in data.get('files', [])
+    )
+
+
+def test_output_spdx_yaml_can_handle_non_ascii_paths():
+    test_file = test_env.get_test_loc('spdx/unicode.json')
+    result_file = test_env.get_temp_file('yaml')
+    run_scan_click(['--from-json', test_file, '--spdx-yaml', result_file])
+
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        data = yaml.safe_load(res)
+
+    assert any(
+        'han/据.svg' in file_data.get('fileName', '')
+        for file_data in data.get('files', [])
+    )
+
+
+def test_output_spdx_xml_can_handle_non_ascii_paths():
+    test_file = test_env.get_test_loc('spdx/unicode.json')
+    result_file = test_env.get_temp_file('xml')
+    run_scan_click(['--from-json', test_file, '--spdx-xml', result_file])
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        results = res.read()
+    assert 'han/据.svg' in results
+
+
+def test_output_spdx_tv_sha1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
     run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
-    with io.open(result_file, encoding='utf-8') as res:
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
         results = res.read()
     assert 'FileChecksum: SHA1: da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_output_spdx_rdf_sha1_of_empty_file():
+    test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
+    result_file = test_env.get_temp_file('rdf')
+    run_scan_click([test_dir, '-clip', '--spdx-rdf', result_file])
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        results = res.read()
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_output_spdx_json_sha1_of_empty_file():
+    test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
+    result_file = test_env.get_temp_file('json')
+    run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        results = res.read()
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_output_spdx_yaml_sha1_of_empty_file():
+    test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
+    result_file = test_env.get_temp_file('yaml')
+    run_scan_click([test_dir, '-clip', '--spdx-yaml', result_file])
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        results = res.read()
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_output_spdx_xml_sha1_of_empty_file():
+    test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
+    result_file = test_env.get_temp_file('xml')
+    run_scan_click([test_dir, '-clip', '--spdx-xml', result_file])
+    with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
+        results = res.read()
+    assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
