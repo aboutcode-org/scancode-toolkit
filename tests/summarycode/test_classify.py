@@ -105,6 +105,11 @@ class TestClassify(FileDrivenTesting):
         assert not is_manifest_path('/some/path/foo.apk')
         assert not is_manifest_path('/some/path/foo.deb')
         assert not is_manifest_path('/some/path/foo.rpm')
+        # legal notice files are not manifests, even though the Debian
+        # copyright handlers match files named "copyright"
+        assert not is_manifest_path('/some/path/COPYRIGHT')
+        assert not is_manifest_path('/some/path/foo_copyright')
+        assert not is_manifest_path('/some/path/usr/share/doc/foo/copyright')
         assert not is_manifest_path('/some/path/foo.gem')
         assert not is_manifest_path('/some/path/foo.exe')
         assert not is_manifest_path('/some/path/foo.dll')

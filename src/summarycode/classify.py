@@ -121,6 +121,22 @@ def _is_archive_pattern(pattern):
     return any(basename.endswith(ext) for ext in ARCHIVE_EXTENSIONS)
 
 
+def _is_legal_pattern(pattern):
+    """
+    Return True if the fnmatch ``pattern`` matches a legal notice file
+    (such as a COPYRIGHT, COPYING or LICENSE file) rather than a package
+    manifest. Such files are classified as legal files, not manifests:
+    for example the Debian copyright handlers match any file named
+    ``copyright`` (``*/copyright``, ``*_copyright``), which would wrongly
+    flag a plain COPYRIGHT file as a manifest.
+    """
+    basename = pattern.rsplit('/', 1)[-1].lower().lstrip('*?')
+    return any(
+        basename == legal or basename.endswith(legal)
+        for legal in LEGAL_STARTS_ENDS
+    )
+
+
 def get_manifest_path_patterns():
     """
     Return a tuple of compiled regexes built from the ``path_patterns`` of
@@ -133,7 +149,8 @@ def get_manifest_path_patterns():
     are missing from it. Deriving the patterns from the handlers keeps
     this list up to date automatically when a new handler is added.
     Patterns matching binary package archives are excluded: an archive
-    is not a manifest.
+    is not a manifest. Patterns matching legal notice files (such as a
+    COPYRIGHT file) are excluded as well: a legal file is not a manifest.
     See https://github.com/aboutcode-org/scancode-toolkit/issues/4225
     """
     global _MANIFEST_PATH_PATTERNS
@@ -147,6 +164,7 @@ def get_manifest_path_patterns():
             for handler in APPLICATION_PACKAGE_DATAFILE_HANDLERS
             for pattern in handler.path_patterns
             if not _is_archive_pattern(pattern)
+            and not _is_legal_pattern(pattern)
         }
         _MANIFEST_PATH_PATTERNS = tuple(
             re.compile(fnmatch_translate(pattern))
