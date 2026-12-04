@@ -1,0 +1,20 @@
+{
+  "packages": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "nx-examples",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "nx-examples/nx.json",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    }
+  ]
+}

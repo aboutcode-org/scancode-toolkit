@@ -8,7 +8,7 @@
 #
 
 from commoncode.system import on_linux
-from packagedcode import about
+from packagedcode import about, nx
 from packagedcode import alpine
 from packagedcode import bower
 from packagedcode import build
@@ -152,6 +152,7 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     npm.PnpmShrinkwrapYamlHandler,
     npm.PnpmLockYamlHandler,
     npm.PnpmWorkspaceYamlHandler,
+    nx.NxJsonHandler,
 
     nuget.NugetNupkgHandler,
     nuget.NugetNuspecHandler,
