@@ -9,9 +9,11 @@
 #
 
 from os.path import dirname
+import shutil
 import subprocess
 import sys
 import unittest
+
 from commoncode.fileutils import resource_iter
 
 """
@@ -41,15 +43,28 @@ class TestCheckAboutFiles(unittest.TestCase):
         subprocess.check_output('venv/bin/about check scancode-toolkit.ABOUT'.split(), cwd=root_dir)
 
 
-@unittest.skip('We do not yet check for code style')
-@unittest.skipIf(not on_linux, 'Check codestyle only on one OS')
 class TestCheckCode(unittest.TestCase):
 
-    def test_codestyle(self):
-        subprocess.check_output(
-            'venv/bin/pycodestyle --ignore E501,W503,W504,W605 '
-            '--exclude=lib,lib64,thirdparty,'
-            'docs,bin,migrations,settings,local,tmp .'.split(), cwd=root_dir)
+    def test_ruff_check(self):
+        ruff = shutil.which('ruff', path=dirname(sys.executable)) or shutil.which('ruff')
+        assert ruff, 'ruff executable not found in Python environment or PATH'
+        result = subprocess.run(
+            [
+                ruff,
+                'check',
+                '--no-fix',
+                '--select',
+                'E9,F63,F7,F82',
+                '--extend-exclude',
+                'src/licensedcode/_vendor',
+                'src',
+                'tests',
+            ],
+            cwd=root_dir,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, f'Ruff check failed:\n{result.stdout}\n{result.stderr}'
 
 
 @unittest.skipIf(not on_linux, 'Check file length only on one OS')
