@@ -48,7 +48,8 @@ Options:
     --unknown-licenses           [EXPERIMENTAL] Detect unknown licenses.
 
   output formats:
-    --json FILE             Write scan output as compact JSON to FILE.
+    --compact-json FILE     Write scan output as compact JSON to FILE.
+    --json FILE             Write scan output as JSON to FILE.
     --json-pp FILE          Write scan output as pretty-printed JSON to FILE.
     --json-lines FILE       Write scan output as JSON Lines to FILE.
     --yaml FILE             Write scan output as YAML to FILE.
@@ -160,6 +161,9 @@ Options:
                              Descend at most INTEGER levels of directories below
                              and including the starting directory. Use 0 for no
                              scan depth limit.
+
+  miscellaneous:
+    <OUTPUT FORMAT OPTION(s)> <input>...
 
   documentation:
     -h, --help       Show this message and exit.

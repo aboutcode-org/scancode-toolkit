@@ -6,6 +6,8 @@ Next release
 
 - Fix detection of Expat license notices to avoid reporting an
   unknown license reference.
+v33.0.0 - 2026-10-30
+------------------------
 
 - Fix the optional ``licenses`` extra dependency typo to install
   ``licensedcode-data``.
@@ -19,6 +21,18 @@ Next release
   have cached results for those already. If we do, we update our results with the
   cached data. If not, we add those scanners to a list of scanners to be run.
   After scanning, the cache is updated.
+
+- Gracefully handle corrupt or invalid JSON files in ``results_cache`` by catching
+  ``json.JSONDecodeError`` in ``get_results_cache_data`` and returning an empty mapping.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5345
+
+- Cap ``pluggy`` below 1.7.0. pluggy 1.7.0 no longer accepts the class-based
+  hookspecs used by ``plugincode`` and scancode fails at import time with
+  ``ValueError: did not find any 'pre_scan' hooks``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5363
+
+- Add a new CLI option for a compact JSON output with ``--compact-json``
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4555
 
 v33.0.0rc1 - 2026-05-14
 ------------------------
