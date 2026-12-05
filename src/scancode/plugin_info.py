@@ -37,6 +37,7 @@ class InfoScanner(ScanPlugin):
         ('is_media', attr.ib(default=False, type=bool, repr=False)),
         ('is_source', attr.ib(default=False, type=bool, repr=False)),
         ('is_script', attr.ib(default=False, type=bool, repr=False)),
+        ('is_empty', attr.ib(default=False, type=bool, repr=False)),
     ])
 
     run_order = 0

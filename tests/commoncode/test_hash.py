@@ -10,6 +10,8 @@
 import hashlib
 import os
 
+import pytest
+
 from commoncode.hash import b64sha1
 from commoncode.hash import binary_chunks
 from commoncode.hash import checksum
@@ -201,7 +203,33 @@ class TestHash(FileBasedTesting):
     def test_checksum_empty_file(self):
         test_file = self.get_test_loc("hash/empty")
         checksums = multi_checksums(location=test_file, checksum_names=("sha1",))
-        assert checksums == {"sha1": None}
+        assert checksums == {"sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"}
+
+    def test_multi_checksums_empty_file(self):
+        test_file = self.get_test_loc("hash/empty")
+        # checksums of empty content, including the git blob hash of an
+        # empty file for sha1_git: see https://github.com/aboutcode-org/scancode-toolkit/issues/461
+        expected = dict(
+            [
+                ("md5", "d41d8cd98f00b204e9800998ecf8427e"),
+                ("sha1", "da39a3ee5e6b4b0d3255bfef95601890afd80709"),
+                (
+                    "sha256",
+                    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                ),
+                (
+                    "sha512",
+                    "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
+                ),
+                ("sha1_git", "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"),
+            ]
+        )
+        assert multi_checksums(location=test_file) == expected
+
+    def test_multi_checksums_empty_file_unknown_algorithm(self):
+        test_file = self.get_test_loc("hash/empty")
+        with pytest.raises(ValueError):
+            multi_checksums(location=test_file, checksum_names=("sha1", "nope"))
 
     def test_hasher_from_chunks(self):
         test_file = self.get_test_loc("hash/dir1/a.png")

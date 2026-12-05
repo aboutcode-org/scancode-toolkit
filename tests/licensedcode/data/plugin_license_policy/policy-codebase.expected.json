@@ -132,6 +132,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": null,
       "detected_license_expression_spdx": null,
       "license_detections": [],
@@ -163,6 +164,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": null,
       "detected_license_expression_spdx": null,
       "license_detections": [],
@@ -194,6 +196,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "broadcom-commercial",
       "detected_license_expression_spdx": "LicenseRef-scancode-broadcom-commercial",
       "license_detections": [
@@ -254,6 +257,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "bsd-1988",
       "detected_license_expression_spdx": "LicenseRef-scancode-bsd-1988",
       "license_detections": [
@@ -314,6 +318,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "esri-devkit",
       "detected_license_expression_spdx": "LicenseRef-scancode-esri-devkit",
       "license_detections": [
@@ -374,6 +379,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "oracle-java-ee-sdk-2010",
       "detected_license_expression_spdx": "LicenseRef-scancode-oracle-java-ee-sdk-2010",
       "license_detections": [
@@ -434,6 +440,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "rh-eula",
       "detected_license_expression_spdx": "LicenseRef-scancode-rh-eula",
       "license_detections": [

@@ -365,4 +365,5 @@ def get_file_info(location, **kwargs):
     result['is_media'] = bool(collector.is_media)
     result['is_source'] = bool(collector.is_source)
     result['is_script'] = bool(collector.is_script)
+    result['is_empty'] = bool(collector.is_file) and result['size'] == 0
     return result

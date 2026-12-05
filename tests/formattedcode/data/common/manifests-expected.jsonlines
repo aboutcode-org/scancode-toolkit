@@ -1069,6 +1069,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [],
         "for_packages": [],
         "detected_license_expression": null,
@@ -1108,6 +1109,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [],
         "for_packages": [
           "pkg:maven/javax.persistence/persistence-api@1.0?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -1149,6 +1151,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [
           {
             "type": "maven",
@@ -1284,6 +1287,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [],
         "for_packages": [],
         "detected_license_expression": null,
@@ -1323,6 +1327,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [
           {
             "type": "npm",
@@ -1628,6 +1633,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [],
         "for_packages": [],
         "detected_license_expression": null,
@@ -1667,6 +1673,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [
           {
             "type": "npm",
@@ -1862,6 +1869,7 @@
         "is_media": false,
         "is_source": false,
         "is_script": false,
+        "is_empty": false,
         "package_data": [],
         "for_packages": [],
         "detected_license_expression": null,
@@ -1901,6 +1909,7 @@
         "is_media": false,
         "is_source": true,
         "is_script": true,
+        "is_empty": false,
         "package_data": [
           {
             "type": "pypi",

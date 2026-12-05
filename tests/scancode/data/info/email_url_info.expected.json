@@ -21,6 +21,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 6,
@@ -49,6 +50,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 0,
@@ -77,6 +79,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 2,
@@ -105,6 +108,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 0,
@@ -133,6 +137,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 1,
@@ -161,6 +166,7 @@
       "is_media": true,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 0,
@@ -189,6 +195,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 2,
@@ -217,6 +224,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [],
       "files_count": 2,
@@ -245,6 +253,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "emails": [
         {
           "email": "ws@tools.de",
@@ -285,6 +294,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "emails": [],
       "urls": [
         {
@@ -319,6 +329,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "emails": [
         {
           "email": "j@w1.fi",

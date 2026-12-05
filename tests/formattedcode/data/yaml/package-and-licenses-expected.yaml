@@ -1019,6 +1019,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     is_legal: no
     is_manifest: no
     is_readme: no
@@ -1060,6 +1061,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     is_legal: no
     is_manifest: no
     is_readme: yes
@@ -1138,6 +1140,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     is_legal: yes
     is_manifest: no
     is_readme: no
@@ -1349,6 +1352,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     is_legal: yes
     is_manifest: no
     is_readme: no
@@ -1426,6 +1430,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     is_legal: no
     is_manifest: no
     is_readme: no
