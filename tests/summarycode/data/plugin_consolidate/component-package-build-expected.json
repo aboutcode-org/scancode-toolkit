@@ -283,6 +283,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -319,6 +320,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -355,6 +357,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [
         {
           "type": "buck",
@@ -438,6 +441,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -477,6 +481,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": "apache-2.0",
@@ -549,6 +554,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": "apache-2.0",
@@ -621,6 +627,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": "apache-2.0",
@@ -693,6 +700,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": "lgpl-2.0",
@@ -765,6 +773,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -803,6 +812,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [
         {
           "type": "npm",
@@ -943,6 +953,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/test-package@0.0.1?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -1015,6 +1026,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/test-package@0.0.1?uuid=fixed-uid-done-for-testing-5642512d1758"

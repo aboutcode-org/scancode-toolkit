@@ -294,7 +294,8 @@ def multi_checksums(location, checksum_names=("md5", "sha1", "sha256", "sha512",
     Return a mapping of hexdigest checksum strings keyed by checksum algorithm name from hashing the
     content of the file at ``location``. Use the ``checksum_names`` list of checksum names. The
     mapping is guaranted to contains all the requested names as keys. If the location is not a file,
-    or if the file is empty, the values are None.
+    the values are None. Empty files return the checksums of empty content, e.g. the well known
+    SHA1 of an empty file, and the git blob SHA1 of an empty file for ``sha1_git``.
 
     The purpose of this function is to avoid read the same file multiple times
     to compute different checksums.
@@ -303,7 +304,7 @@ def multi_checksums(location, checksum_names=("md5", "sha1", "sha256", "sha512",
         return {name: None for name in checksum_names}
     file_size = get_file_size(location)
     if file_size == 0:
-        return {name: None for name in checksum_names}
+        return {name: _empty_checksum(name) for name in checksum_names}
 
     hashers = {
         name: get_hasher_instance_by_name(name=name, total_length=file_size)
@@ -315,3 +316,19 @@ def multi_checksums(location, checksum_names=("md5", "sha1", "sha256", "sha512",
             hasher.update(msg=chunk)
 
     return {name: hasher.hexdigest() for name, hasher in hashers.items()}
+
+
+def _empty_checksum(name):
+    """
+    Return the hexdigest checksum of empty content for the checksum algorithm
+    ``name``. Raise ValueError for an unknown checksum algorithm.
+    """
+    if name == "sha1_git":
+        # git blob hash of empty content: sha1 of b"blob 0\\0"
+        return hashlib.sha1(b"blob 0\x00").hexdigest()
+    if name not in _hashmodules_by_name:
+        raise ValueError(f"Unknown checksum algorithm: {name!r}")
+    if name == "md5":
+        # use the FIPS-friendly md5 hasher, as everywhere else in this module
+        return md5_hasher(b"").hexdigest()
+    return hashlib.new(name, b"").hexdigest()

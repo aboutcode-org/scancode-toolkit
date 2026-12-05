@@ -50,6 +50,7 @@ files:
     is_media: no
     is_source: no
     is_script: no
+    is_empty: no
     package_data: []
     for_packages: []
     detected_license_expression:
@@ -83,6 +84,7 @@ files:
     is_media: no
     is_source: yes
     is_script: no
+    is_empty: no
     package_data: []
     for_packages: []
     detected_license_expression:

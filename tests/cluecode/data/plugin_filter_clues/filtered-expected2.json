@@ -44,6 +44,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "pygres-2.2",
       "detected_license_expression_spdx": "LicenseRef-scancode-pygres-2.2",
       "license_detections": [

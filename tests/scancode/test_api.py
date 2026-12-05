@@ -53,10 +53,10 @@ class TestAPI(FileBasedTesting):
         info = api.get_file_info(test_dir)
         expected = [
             ('size', 0),
-            ('sha1', None),
-            ('md5', None),
-            ('sha256', None),
-            ('sha1_git', None),
+            ('sha1', 'da39a3ee5e6b4b0d3255bfef95601890afd80709'),
+            ('md5', 'd41d8cd98f00b204e9800998ecf8427e'),
+            ('sha256', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'),
+            ('sha1_git', 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'),
             ('mime_type', 'inode/x-empty'),
             ('file_type', 'empty'),
             ('programming_language', None),
@@ -65,7 +65,8 @@ class TestAPI(FileBasedTesting):
             ('is_archive', False),
             ('is_media', False),
             ('is_source', False),
-            ('is_script', False)
+            ('is_script', False),
+            ('is_empty', True),
         ]
         assert [(k, v) for k, v in info.items() if k != 'date'] == expected
 

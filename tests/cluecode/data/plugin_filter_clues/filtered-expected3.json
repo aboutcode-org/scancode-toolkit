@@ -44,6 +44,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "detected_license_expression": "pcre",
       "detected_license_expression_spdx": "LicenseRef-scancode-pcre",
       "license_detections": [

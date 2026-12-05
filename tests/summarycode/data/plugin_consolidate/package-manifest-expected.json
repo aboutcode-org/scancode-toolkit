@@ -142,6 +142,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -178,6 +179,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [
         {
           "type": "npm",
