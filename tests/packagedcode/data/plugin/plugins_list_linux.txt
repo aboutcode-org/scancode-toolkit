@@ -28,6 +28,13 @@ Package type:  alpine
   path_patterns:    '*lib/apk/db/installed'
 --------------------------------------------
 Package type:  android
+  datasource_id:     android_aab
+  documentation URL: https://developer.android.com/guide/app-bundle
+  primary language:  Java
+  description:       Android app bundle
+  path_patterns:    '*.aab'
+--------------------------------------------
+Package type:  android
   datasource_id:     android_apk
   documentation URL: https://en.wikipedia.org/wiki/Apk_(file_format)
   primary language:  Java
@@ -110,13 +117,6 @@ Package type:  cargo
   primary language:  Rust
   description:       Rust Cargo.toml package manifest
   path_patterns:    '*/Cargo.toml', '*/cargo.toml'
---------------------------------------------
-Package type:  cargo
-  datasource_id:     rust_binary
-  documentation URL: https://github.com/rust-secure-code/cargo-auditable/blob/master/PARSING.md
-  primary language:  Rust
-  description:       Rust binary
-  path_patterns:    
 --------------------------------------------
 Package type:  chef
   datasource_id:     chef_cookbook_metadata_json
@@ -467,13 +467,6 @@ Package type:  golang
   primary language:  Go
   description:       Go Godeps
   path_patterns:    '*/Godeps.json'
---------------------------------------------
-Package type:  golang
-  datasource_id:     golang_binary
-  documentation URL: https://github.com/nexB/go-inspector/
-  primary language:  Go
-  description:       Go binary
-  path_patterns:    
 --------------------------------------------
 Package type:  haxe
   datasource_id:     haxelib_json

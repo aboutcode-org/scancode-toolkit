@@ -50,6 +50,13 @@ parsers in scancode-toolkit during documentation builds.
      - ``alpine_installed_db``
      - None
      - None
+   * - Android app bundle
+     - ``*.aab``
+     - ``android``
+     - ``linux``, ``win``, ``mac``
+     - ``android_aab``
+     - Java
+     - https://developer.android.com/guide/app-bundle
    * - Android application package
      - ``*.apk``
      - ``android``
