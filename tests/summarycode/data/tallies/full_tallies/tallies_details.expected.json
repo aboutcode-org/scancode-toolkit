@@ -3893,6 +3893,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [],
       "detected_license_expression": null,
@@ -4108,6 +4109,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4221,6 +4223,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4334,6 +4337,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4437,6 +4441,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4546,6 +4551,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4649,6 +4655,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4724,6 +4731,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4799,6 +4807,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4902,6 +4911,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -4977,6 +4987,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5046,6 +5057,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5131,6 +5143,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5251,6 +5264,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5354,6 +5368,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5474,6 +5489,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -5565,6 +5581,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [
         {
           "type": "npm",
@@ -8761,6 +8778,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -8910,6 +8928,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -8974,6 +8993,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9077,6 +9097,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9197,6 +9218,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9317,6 +9339,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9437,6 +9460,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9514,6 +9538,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9595,6 +9620,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9698,6 +9724,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9767,6 +9794,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9876,6 +9904,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -9945,6 +9974,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10048,6 +10078,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10151,6 +10182,7 @@
       "is_media": false,
       "is_source": false,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10220,6 +10252,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10323,6 +10356,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10426,6 +10460,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"
@@ -10546,6 +10581,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "package_data": [],
       "for_packages": [
         "pkg:npm/npm@2.13.5?uuid=fixed-uid-done-for-testing-5642512d1758"

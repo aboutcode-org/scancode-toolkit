@@ -20,6 +20,7 @@
       "is_media": false,
       "is_source": true,
       "is_script": false,
+      "is_empty": false,
       "copyrights": [
         {
           "copyright": "Copyright (c) 2000 ACME, Inc.",
