@@ -8,11 +8,11 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
-from os.path import dirname
 import shutil
 import subprocess
 import sys
 import unittest
+from os.path import dirname
 
 from commoncode.fileutils import resource_iter
 
