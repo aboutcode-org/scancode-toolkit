@@ -371,6 +371,16 @@ def write_spdx(
         license_matches = get_matches_from_detection_mappings(file_license_detections)
         if license_matches:
             all_files_have_no_license = False
+            # Licenses detected in this file, in the order they appear.
+            # A license exception is never emitted on its own: the SPDX
+            # specification only allows an exception on the right-hand side
+            # of a WITH expression, so an exception is combined with the
+            # closest preceding license detected in the same file instead.
+            # See https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+            file_licenses = []
+            # SPDX id of the closest preceding non-exception license in this
+            # file, used to attach a following exception with WITH.
+            last_license_spdx_id = None
             for match in license_matches:
                 file_license_expression = match["license_expression"]
                 file_license_keys = licensing.license_keys(
@@ -385,8 +395,6 @@ def write_spdx(
                     if not spdx_id:
                         spdx_id = f'LicenseRef-scancode-{license_key}'
                     is_license_ref = spdx_id.lower().startswith('licenseref-')
-
-                    spdx_license = licensing.parse(spdx_id)
 
                     if is_license_ref:
                         text = match.get('matched_text')
@@ -405,10 +413,36 @@ def write_spdx(
                         )
                         doc.extracted_licensing_info.append(extracted_license)
 
-                    # Add licenses in the order they appear in the file. Maintaining
-                    # the order might be useful for provenance purposes.
-                    file_entry.license_info_in_file.append(spdx_license)
-                    package.license_info_from_files.append(spdx_license)
+                    if file_license.is_exception and last_license_spdx_id:
+                        # Combine the exception with the closest preceding
+                        # license using WITH rather than emitting the
+                        # exception as a standalone license, which is
+                        # invalid SPDX.
+                        spdx_license = licensing.parse(
+                            f'{last_license_spdx_id} WITH {spdx_id}'
+                        )
+                        # Replace the plain license with the WITH expression
+                        # so the file does not list the same license twice.
+                        plain_license = licensing.parse(last_license_spdx_id)
+                        if plain_license in file_licenses:
+                            file_licenses = [
+                                spdx_license if lic == plain_license else lic
+                                for lic in file_licenses
+                            ]
+                        else:
+                            # The license was already combined with a
+                            # previous exception: keep both WITH expressions.
+                            file_licenses.append(spdx_license)
+                    else:
+                        spdx_license = licensing.parse(spdx_id)
+                        file_licenses.append(spdx_license)
+                        if not file_license.is_exception:
+                            last_license_spdx_id = spdx_id
+
+            # Add licenses in the order they appear in the file. Maintaining
+            # the order might be useful for provenance purposes.
+            file_entry.license_info_in_file.extend(file_licenses)
+            package.license_info_from_files.extend(file_licenses)
 
         elif license_matches is None:
             all_files_have_no_license = False
