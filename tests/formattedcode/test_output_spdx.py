@@ -50,7 +50,7 @@ def _safe_test_path(location, roots=('data', 'temp')):
     for name in roots:
         root = allowed.get(name)
         if root:
-            normalized_root = os.path.normcase(root)
+            normalized_root = os.path.normcase(os.path.realpath(root))
             if (
                 normalized_real == normalized_root
                 or normalized_real.startswith(normalized_root + os.sep)
