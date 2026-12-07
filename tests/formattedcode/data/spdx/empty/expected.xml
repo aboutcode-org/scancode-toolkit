@@ -9,14 +9,14 @@ ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</comment>
 	<creationInfo>
-		<created>2026-12-09T13:52:35Z</created>
+		<created>2026-12-09T14:09:42Z</created>
 		<creators>Tool: scancode-toolkit 33.0.0</creators>
 		<licenseListVersion>3.28</licenseListVersion>
 	</creationInfo>
 	<dataLicense>CC0-1.0</dataLicense>
 	<name>SPDX Document created by ScanCode Toolkit</name>
 	<spdxVersion>SPDX-2.2</spdxVersion>
-	<documentNamespace>http://spdx.org/spdxdocs/scan-be18496c-faed-4e35-815f-b4d53cecffdc</documentNamespace>
+	<documentNamespace>http://spdx.org/spdxdocs/scan-fc79d823-16c1-416c-95e7-800d3e06f90e</documentNamespace>
 	<packages>
 		<SPDXID>SPDXRef-001</SPDXID>
 		<copyrightText>NONE</copyrightText>

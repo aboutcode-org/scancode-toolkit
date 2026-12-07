@@ -2,7 +2,7 @@
     "SPDXID": "SPDXRef-DOCUMENT",
     "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
     "creationInfo": {
-        "created": "2026-12-09T13:51:36Z",
+        "created": "2026-12-09T14:08:58Z",
         "creators": [
             "Tool: scancode-toolkit 33.0.0"
         ],
@@ -11,7 +11,7 @@
     "dataLicense": "CC0-1.0",
     "name": "SPDX Document created by ScanCode Toolkit",
     "spdxVersion": "SPDX-2.2",
-    "documentNamespace": "http://spdx.org/spdxdocs/or_later-f9a40a92-ee6c-4cd5-be63-ac71a00ac935",
+    "documentNamespace": "http://spdx.org/spdxdocs/or_later-6965a5e7-3c18-435a-926c-6f29fd0bdfce",
     "packages": [
         {
             "SPDXID": "SPDXRef-001",
