@@ -1,0 +1,7 @@
+license_expressions:
+  - lenovo-linux-firmware
+notes: |
+  Linux-firmware LICENSES/LICENCE.lenovo, retrieved from canonical
+  GitLab upstream at commit 1221848f23764faab10ff63bc5d9ea5d5b39a506.
+  Git blob: 8e8f2c1c31072a6bb9d38c85fbce7d0c56849e55
+  https://gitlab.com/kernel-firmware/linux-firmware/-/blob/1221848f23764faab10ff63bc5d9ea5d5b39a506/LICENSES/LICENCE.lenovo

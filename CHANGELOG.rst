@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Add Lenovo Linux firmware license detection from Linux-firmware.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5394
+
 v33.0.0 - 2026-10-30
 ------------------------
 
