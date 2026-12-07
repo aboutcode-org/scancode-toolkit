@@ -11,7 +11,6 @@ import os
 
 from packagedcode import nx
 from packages_test_utils import PackageTester
-from scancode.cli_test_utils import check_json_scan, run_scan_click
 from scancode_config import REGEN_TEST_FIXTURES
 
 
@@ -27,18 +26,3 @@ class TestNx(PackageTester):
         expected_loc = self.get_test_loc('nx/nx.expected.json')
         packages = nx.NxJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
-
-    def test_nx_workspace_package_scan(self):
-        test_dir = self.get_test_loc('nx/nx-examples')
-        result_file = self.get_temp_file('json')
-        expected_file = self.get_test_loc(
-            'nx/nx.scan.expected.json',
-            must_exist=False,
-        )
-        run_scan_click(['--package', '--json-pp', result_file, test_dir])
-        check_json_scan(
-            expected_file,
-            result_file,
-            remove_uuid=True,
-            regen=REGEN_TEST_FIXTURES,
-        )

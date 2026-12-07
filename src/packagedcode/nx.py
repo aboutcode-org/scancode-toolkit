@@ -123,3 +123,22 @@ class NxJsonHandler(models.DatafileHandler):
                 ).to_dict()
 
         return list(deps_by_purl.values())
+
+    @classmethod
+    def assemble(cls, package_data, resource, codebase, package_adder=models.add_to_package):
+        """
+        Defer to NpmPackageJsonHandler when a sibling package.json with
+        recognized package data exists in the same directory so nx.json
+        metadata and plugin dependencies attach to that package once.
+        """
+        if not codebase.has_single_resource and resource.has_parent():
+            siblings = resource.siblings(codebase)
+            if any(r.name == 'package.json' and r.package_data for r in siblings):
+                return
+
+        yield from super().assemble(
+            package_data=package_data,
+            resource=resource,
+            codebase=codebase,
+            package_adder=package_adder,
+        )
