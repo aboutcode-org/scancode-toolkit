@@ -1,4 +1,27 @@
 {
+  "_extracted_license_definitions": {
+    "#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1": {
+      "@rdf:about": "#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:licenseId": "LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:name": "Other Copyleft Licenses",
+      "rdfs:comment": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE",
+      "spdx:extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE"
+    },
+    "#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1": {
+      "@rdf:about": "#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:licenseId": "LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:name": "Other Permissive Licenses",
+      "rdfs:comment": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE",
+      "spdx:extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE"
+    },
+    "#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1": {
+      "@rdf:about": "#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:licenseId": "LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+      "spdx:name": "ScanCode acknowledgment",
+      "rdfs:comment": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE",
+      "spdx:extractedText": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE"
+    }
+  },
   "rdf:RDF": {
     "spdx:Package": {
       "spdx:filesAnalyzed": {
@@ -17,19 +40,19 @@
       "@rdf:about": "#SPDXRef-001",
       "spdx:licenseInfoFromFiles": [
         {
+          "@rdf:resource": "#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+        },
+        {
+          "@rdf:resource": "#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+        },
+        {
+          "@rdf:resource": "#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+        },
+        {
           "@rdf:resource": "http://spdx.org/licenses/Apache-2.0"
         },
         {
           "@rdf:resource": "http://spdx.org/licenses/CC0-1.0"
-        },
-        {
-          "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"
-        },
-        {
-          "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-other-permissive"
-        },
-        {
-          "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"
         }
       ],
       "spdx:packageVerificationCode": {
@@ -48,29 +71,33 @@
                 "@rdf:resource": "http://spdx.org/rdf/terms#noassertion"
               },
               "@rdf:about": "#SPDXRef-2",
-              "spdx:licenseInfoInFile": [
-                {
-                  "@rdf:resource": "http://spdx.org/licenses/Apache-2.0"
-                },
-                {
-                  "@rdf:resource": "http://spdx.org/licenses/CC0-1.0"
-                },
-                {
-                  "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"
-                },
-                {
-                  "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-other-permissive"
-                },
-                {
-                  "@rdf:resource": "http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"
-                }
-              ],
               "spdx:checksum": {
                 "spdx:Checksum": {
                   "spdx:algorithm": {
                     "@rdf:resource": "http://spdx.org/rdf/terms#checksumAlgorithm_sha1"
                   },
                   "spdx:checksumValue": "f9c28fa2714ad0c2e36d3e5561afb0031fa76831"
+                }
+              },
+              "spdx:licenseInfoInFile": {
+                "spdx:ConjunctiveLicenseSet": {
+                  "spdx:member": [
+                    {
+                      "@rdf:resource": "#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+                    },
+                    {
+                      "@rdf:resource": "#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+                    },
+                    {
+                      "@rdf:resource": "#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
+                    },
+                    {
+                      "@rdf:resource": "http://spdx.org/licenses/Apache-2.0"
+                    },
+                    {
+                      "@rdf:resource": "http://spdx.org/licenses/CC0-1.0"
+                    }
+                  ]
                 }
               },
               "spdx:fileName": "./scan/NOTICE",
@@ -89,31 +116,13 @@
       "@rdf:about": "#SPDXRef-DOCUMENT",
       "spdx:hasExtractedLicensingInfo": [
         {
-          "spdx:ExtractedLicensingInfo": {
-            "@rdf:about": "#LicenseRef-scancode-other-copyleft",
-            "spdx:licenseId": "LicenseRef-scancode-other-copyleft",
-            "spdx:name": "Other Copyleft Licenses",
-            "rdfs:comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE",
-            "spdx:extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE"
-          }
+          "@rdf:resource": "#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
         },
         {
-          "spdx:ExtractedLicensingInfo": {
-            "@rdf:about": "#LicenseRef-scancode-other-permissive",
-            "spdx:licenseId": "LicenseRef-scancode-other-permissive",
-            "spdx:name": "Other Permissive Licenses",
-            "rdfs:comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE",
-            "spdx:extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE"
-          }
+          "@rdf:resource": "#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
         },
         {
-          "spdx:ExtractedLicensingInfo": {
-            "@rdf:about": "#LicenseRef-scancode-scancode-acknowledgment",
-            "spdx:licenseId": "LicenseRef-scancode-scancode-acknowledgment",
-            "spdx:name": "ScanCode acknowledgment",
-            "rdfs:comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE",
-            "spdx:extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE"
-          }
+          "@rdf:resource": "#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
         }
       ],
       "rdfs:comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",

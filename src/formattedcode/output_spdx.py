@@ -340,6 +340,9 @@ def write_spdx(
                         if not spdx_id.lower().startswith('licenseref-'):
                             continue
 
+                        if matched_text is None:
+                            continue
+
                         matched_texts_by_spdx_id.setdefault(
                             spdx_id,
                             [],

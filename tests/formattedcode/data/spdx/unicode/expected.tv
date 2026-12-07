@@ -19,7 +19,7 @@ PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: true
 PackageVerificationCode: ce09fd939153fe02b82fefb764381ba40234e6ca
 PackageLicenseConcluded: NOASSERTION
-PackageLicenseInfoFromFiles: LicenseRef-scancode-agere-bsd
+PackageLicenseInfoFromFiles: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: <text>Copyright (c) 2005 Agere Systems Inc.
 </text>
@@ -28,12 +28,12 @@ FileName: ./et131x.h
 SPDXID: SPDXRef-1
 FileChecksum: SHA1: 3903b654c47ea95203567230d72093ad1c5c4b90
 LicenseConcluded: NOASSERTION
-LicenseInfoInFile: LicenseRef-scancode-agere-bsd
+LicenseInfoInFile: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 FileCopyrightText: <text>Copyright (c) 2005 Agere Systems Inc.
 Copyright (c) 2005 Agere Systems Inc.
 </text>
 ## License Information
-LicenseID: LicenseRef-scancode-agere-bsd
+LicenseID: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 ExtractedText: <text> * SOFTWARE LICENSE
 *
 * This software is provided subject to the following terms and conditions,
@@ -75,5 +75,5 @@ ExtractedText: <text> * SOFTWARE LICENSE
 * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 * DAMAGE.</text>
 LicenseName: Agere BSD
-LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
+LicenseComment: <text>See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE
 </text>

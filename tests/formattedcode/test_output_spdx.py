@@ -16,6 +16,7 @@ import pytest
 import xmltodict
 
 from commoncode.testcase import FileDrivenTesting
+from formattedcode.output_spdx import write_spdx
 
 from scancode.cli_test_utils import run_scan_click
 from scancode.cli_test_utils import run_scan_plain
@@ -44,6 +45,48 @@ def strip_variable_text(rdf_text):
     return rdf_text
 
 
+def _normalize_extracted_licensing_info(data):
+    """
+    Return a normalized copy of ``data`` (the nested dict produced by
+    ``xmltodict.parse``) where each inline
+    ``spdx:ExtractedLicensingInfo`` block is replaced with a plain
+    ``@rdf:resource`` reference, and all the definitions are collected
+    into a single ``_extracted_license_definitions`` mapping keyed by
+    license ID.
+
+    The RDF/XML serializer may represent an extracted license
+    definition either as an inline ``spdx:ExtractedLicensingInfo``
+    element or as an ``rdf:resource`` reference. Since RDF graphs do
+    not guarantee a traversal order, the location of an inline
+    definition may vary between serializations.
+
+    These representations refer to the same RDF resource.
+    Normalizing them allows the tests to compare the underlying
+    license information without depending on its XML layout.
+    """
+    definitions = {}
+
+    def _walk(node):
+        if isinstance(node, dict):
+            if 'spdx:ExtractedLicensingInfo' in node:
+                definition = node['spdx:ExtractedLicensingInfo']
+                ref_id = (
+                    definition.get('@rdf:about')
+                    or definition.get('spdx:licenseId')
+                )
+                if ref_id:
+                    definitions[ref_id] = definition
+                    return {'@rdf:resource': ref_id}
+            return {key: _walk(value) for key, value in node.items()}
+        if isinstance(node, list):
+            return [_walk(item) for item in node]
+        return node
+
+    normalized_data = _walk(data)
+    normalized_data['_extracted_license_definitions'] = definitions
+    return normalized_data
+
+
 def load_and_clean_rdf(location):
     """
     Return plain Python nested data for the SPDX RDF file at location
@@ -58,6 +101,7 @@ def load_and_clean_rdf(location):
         content = co.read()
     content = strip_variable_text(content)
     data = xmltodict.parse(content, dict_constructor=dict)
+    data = _normalize_extracted_licensing_info(data)
     return sort_nested(data)
 
 
@@ -158,7 +202,7 @@ def load_and_clean_tv(location):
             # only keep the left side of
             # DocumentNamespace: http://spdx.org/spdxdocs/unicode-ea31be0f-16de-4eab-9fc7-4e3bafb753d3
             line, _, _ = line.partition('-')
-    
+
         lines_append(line)
 
     return '\n'.join(lines)
@@ -347,6 +391,7 @@ def test_output_spdx_rdf_can_handle_non_ascii_paths():
         results = res.read()
     assert 'han/据.svg' in results
 
+
 def test_output_spdx_tv_can_handle_non_ascii_paths():
     test_file = test_env.get_test_loc('spdx/unicode.json')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
@@ -355,6 +400,7 @@ def test_output_spdx_tv_can_handle_non_ascii_paths():
         results = res.read()
     assert 'han/据.svg' in results
 
+
 def test_output_spdx_tv_sh1_of_empty_file():
     test_dir = test_env.get_test_loc('spdx/empty/scan/somefile')
     result_file = test_env.get_temp_file(extension='spdx', file_name='test_spdx')
@@ -362,3 +408,244 @@ def test_output_spdx_tv_sh1_of_empty_file():
     with io.open(result_file, encoding='utf-8') as res:
         results = res.read()
     assert 'FileChecksum: SHA1: da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def write_test_spdx(files):
+    """
+    Return SPDX Tag/Value output for the provided file data.
+    """
+    output = io.StringIO()
+    write_spdx(
+        codebase=None,
+        output_file=output,
+        files=files,
+        tool_name='ScanCode',
+        tool_version='test',
+        notice='Test notice',
+        package_name='test-package',
+        as_tagvalue=True,
+    )
+
+    return output.getvalue()
+
+
+def get_extracted_license_ids(result):
+    """
+    Return the list of ``LicenseID`` values declared in the
+    ``# Extracted Licenses`` section of SPDX tag/value ``result``.
+    """
+    return [
+        line[len('LicenseID: '):]
+        for line in result.splitlines()
+        if line.startswith('LicenseID: ')
+    ]
+
+
+def test_spdx_tv_multiple_license_detections():
+    first_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f581'
+    second_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f582'
+
+    files = [
+        {
+            'type': 'file',
+            'path': 'test.txt',
+            'license_detections': [
+                {
+                    'identifier': f'proprietary_license-{first_uuid}',
+                    'license_expression': 'proprietary-license',
+                    'license_expression_spdx': (
+                        'LicenseRef-scancode-proprietary-license'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': 'First proprietary license text.',
+                        },
+                    ],
+                },
+                {
+                    'identifier': f'public_domain-{second_uuid}',
+                    'license_expression': 'public-domain',
+                    'license_expression_spdx': (
+                        'LicenseRef-scancode-public-domain'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'public-domain',
+                            'matched_text': 'Second public domain text.',
+                        },
+                    ],
+                },
+            ],
+        },
+    ]
+
+    result = write_test_spdx(files)
+
+    assert result.count('LicenseInfoInFile:') == 1
+    assert f'LicenseRef-scancode-proprietary-license-{first_uuid}' in result
+    assert f'LicenseRef-scancode-public-domain-{second_uuid}' in result
+    assert 'First proprietary license text.' in result
+    assert 'Second public domain text.' in result
+
+
+def test_spdx_tv_deduplicates_package_license_ids():
+    first_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f581'
+    second_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f582'
+
+    files = [
+        {
+            'type': 'file',
+            'path': 'test.txt',
+            'license_detections': [
+                {
+                    'identifier': f'mit_proprietary_license-{first_uuid}',
+                    'license_expression': 'mit AND proprietary-license',
+                    'license_expression_spdx': (
+                        'MIT AND LicenseRef-scancode-proprietary-license'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'mit',
+                            'matched_text': 'MIT text.',
+                        },
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': 'Proprietary text.',
+                        },
+                    ],
+                },
+                {
+                    'identifier': f'mit_public_domain-{second_uuid}',
+                    'license_expression': 'mit AND public-domain',
+                    'license_expression_spdx': (
+                        'MIT AND LicenseRef-scancode-public-domain'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'mit',
+                            'matched_text': 'MIT text.',
+                        },
+                        {
+                            'license_expression': 'public-domain',
+                            'matched_text': 'Public domain text.',
+                        },
+                    ],
+                },
+            ],
+        },
+    ]
+
+    result = write_test_spdx(files)
+    package_section = result.split('FileName:', 1)[0]
+
+    package_license_lines = [
+        line for line in package_section.splitlines()
+        if line.startswith('PackageLicenseInfoFromFiles:')
+    ]
+
+    assert package_license_lines.count('PackageLicenseInfoFromFiles: MIT') == 1
+    assert package_license_lines.count(f'PackageLicenseInfoFromFiles: LicenseRef-scancode-proprietary-license-{first_uuid}') == 1
+    assert package_license_lines.count(f'PackageLicenseInfoFromFiles: LicenseRef-scancode-public-domain-{second_uuid}') == 1
+
+
+def test_spdx_tv_without_license_detections():
+    for license_detections, expected in ((None, 'NOASSERTION'), ([], 'NONE')):
+        files = [
+            {
+                'type': 'file',
+                'path': 'test.txt',
+                'license_detections': license_detections,
+                },
+        ]
+
+        result = write_test_spdx(files)
+
+        assert f'LicenseInfoInFile: {expected}' in result
+
+
+def test_spdx_tv_same_license_different_text_has_distinct_ids():
+    first_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f581'
+    second_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f582'
+
+    files = [
+        {
+            'type': 'file',
+            'path': 'test.txt',
+            'license_detections': [
+                {
+                    'identifier': f'proprietary_license-{first_uuid}',
+                    'license_expression': 'proprietary-license',
+                    'license_expression_spdx': (
+                        'LicenseRef-scancode-proprietary-license'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': 'All rights reserved.',
+                        },
+                    ],
+                },
+                {
+                    'identifier': f'proprietary_license-{second_uuid}',
+                    'license_expression': 'proprietary-license',
+                    'license_expression_spdx': (
+                        'LicenseRef-scancode-proprietary-license'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': 'Proprietary and confidential.',
+                        },
+                    ],
+                },
+            ],
+        },
+    ]
+
+    result = write_test_spdx(files)
+    extracted_ids = get_extracted_license_ids(result)
+
+    assert set(extracted_ids) == {
+        f'LicenseRef-scancode-proprietary-license-{first_uuid}',
+        f'LicenseRef-scancode-proprietary-license-{second_uuid}',
+    }
+
+
+def test_spdx_tv_same_detection_same_license_combines_matched_texts():
+    detection_uuid = '91027405-9785-033c-7b4a-e3e6cfe8f581'
+    first_text = 'First proprietary text.'
+    second_text = 'Second proprietary text.'
+
+    files = [
+        {
+            'type': 'file',
+            'path': 'test.txt',
+            'license_detections': [
+                {
+                    'identifier': f'proprietary_license-{detection_uuid}',
+                    'license_expression': 'proprietary-license',
+                    'license_expression_spdx': (
+                        'LicenseRef-scancode-proprietary-license'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': first_text,
+                        },
+                        {
+                            'license_expression': 'proprietary-license',
+                            'matched_text': second_text,
+                        },
+                    ],
+                },
+            ],
+        },
+    ]
+
+    result = write_test_spdx(files)
+    extracted_ids = get_extracted_license_ids(result)
+
+    assert len(extracted_ids) == 1
+    assert extracted_ids[0] == f'LicenseRef-scancode-proprietary-license-{detection_uuid}'
+    assert f'<text>{first_text}\n{second_text}</text>' in result
