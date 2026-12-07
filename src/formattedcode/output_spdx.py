@@ -469,12 +469,7 @@ def write_spdx(
     package.license_declared = SpdxNoAssertion()
     package.license_concluded = SpdxNoAssertion()
 
-    try:
-        writer, stream_class = SPDX_WRITERS[output_format]
-    except KeyError:
-        raise ValueError(
-            f'Unsupported SPDX output format: {output_format!r}'
-        ) from None
+    writer, stream_class = SPDX_WRITERS[output_format]
 
     spdx_output = stream_class()
 
