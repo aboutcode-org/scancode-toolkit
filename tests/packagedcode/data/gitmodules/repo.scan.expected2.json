@@ -2,9 +2,9 @@
   "packages": [
     {
       "type": "github",
-      "namespace": "wjakob",
-      "name": "instant-meshes",
-      "version": "7b3160864a2e1025af498c84cfed91cbfb613698",
+      "namespace": "robocorp",
+      "name": "example-use",
+      "version": "5e12dcd9141b98524e8a262b8525837a7b615fd0",
       "qualifiers": {},
       "subpath": null,
       "primary_language": null,
@@ -21,7 +21,7 @@
       "sha512": null,
       "bug_tracking_url": null,
       "code_view_url": null,
-      "vcs_url": null,
+      "vcs_url": "git+https://github.com/robocorp/example-use-git-submodule-for-shared-code",
       "copyright": null,
       "holder": null,
       "declared_license_expression": null,
@@ -39,19 +39,19 @@
       "repository_homepage_url": null,
       "repository_download_url": null,
       "api_data_url": null,
-      "package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "package_uid": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758",
       "datafile_paths": [
-        "gitmodules2.zip/.gitmodules"
+        "example-use-git-submodule-for-shared-code/.gitmodules"
       ],
       "datasource_ids": [
         "git_submodules"
       ],
-      "purl": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698"
+      "purl": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0"
     }
   ],
   "dependencies": [
     {
-      "purl": "pkg:github/wjakob/nanogui@2a61f03cdf1b94c4766a00199799794df91a528e",
+      "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
       "extracted_requirement": null,
       "scope": "submodule",
       "is_runtime": true,
@@ -60,89 +60,29 @@
       "is_direct": true,
       "resolved_package": {},
       "extra_data": {},
-      "dependency_uid": "pkg:github/wjakob/nanogui@2a61f03cdf1b94c4766a00199799794df91a528e?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "for_package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "datafile_path": "gitmodules2.zip/.gitmodules",
-      "datasource_id": "git_submodules"
-    },
-    {
-      "purl": "pkg:github/wjakob/pcg32@0ef13e68ca0be5506e1cfc0db76831e6f916e9e9",
-      "extracted_requirement": null,
-      "scope": "submodule",
-      "is_runtime": true,
-      "is_optional": false,
-      "is_pinned": true,
-      "is_direct": true,
-      "resolved_package": {},
-      "extra_data": {},
-      "dependency_uid": "pkg:github/wjakob/pcg32@0ef13e68ca0be5506e1cfc0db76831e6f916e9e9?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "for_package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "datafile_path": "gitmodules2.zip/.gitmodules",
-      "datasource_id": "git_submodules"
-    },
-    {
-      "purl": "pkg:github/wjakob/dset@7967ef0e6041cd9d73b9c7f614ab8ae92e9e587a",
-      "extracted_requirement": null,
-      "scope": "submodule",
-      "is_runtime": true,
-      "is_optional": false,
-      "is_pinned": true,
-      "is_direct": true,
-      "resolved_package": {},
-      "extra_data": {},
-      "dependency_uid": "pkg:github/wjakob/dset@7967ef0e6041cd9d73b9c7f614ab8ae92e9e587a?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "for_package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "datafile_path": "gitmodules2.zip/.gitmodules",
-      "datasource_id": "git_submodules"
-    },
-    {
-      "purl": "pkg:github/wjakob/tbb@550c18b1132ae1b06285b2488f0344617c46f0ed",
-      "extracted_requirement": null,
-      "scope": "submodule",
-      "is_runtime": true,
-      "is_optional": false,
-      "is_pinned": true,
-      "is_direct": true,
-      "resolved_package": {},
-      "extra_data": {},
-      "dependency_uid": "pkg:github/wjakob/tbb@550c18b1132ae1b06285b2488f0344617c46f0ed?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "for_package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "datafile_path": "gitmodules2.zip/.gitmodules",
-      "datasource_id": "git_submodules"
-    },
-    {
-      "purl": "pkg:github/wjakob/pss@a91da33ea2e22f90d1babfb99c4882c485467af4",
-      "extracted_requirement": null,
-      "scope": "submodule",
-      "is_runtime": true,
-      "is_optional": false,
-      "is_pinned": true,
-      "is_direct": true,
-      "resolved_package": {},
-      "extra_data": {},
-      "dependency_uid": "pkg:github/wjakob/pss@a91da33ea2e22f90d1babfb99c4882c485467af4?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "for_package_uid": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758",
-      "datafile_path": "gitmodules2.zip/.gitmodules",
+      "dependency_uid": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "for_package_uid": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "datafile_path": "example-use-git-submodule-for-shared-code/.gitmodules",
       "datasource_id": "git_submodules"
     }
   ],
   "files": [
     {
-      "path": "gitmodules2.zip",
+      "path": "example-use-git-submodule-for-shared-code",
       "type": "directory",
       "package_data": [],
       "for_packages": [],
       "scan_errors": []
     },
     {
-      "path": "gitmodules2.zip/.gitmodules",
+      "path": "example-use-git-submodule-for-shared-code/.gitmodules",
       "type": "file",
       "package_data": [
         {
           "type": "github",
-          "namespace": "wjakob",
-          "name": "instant-meshes",
-          "version": "7b3160864a2e1025af498c84cfed91cbfb613698",
+          "namespace": "robocorp",
+          "name": "example-use",
+          "version": "5e12dcd9141b98524e8a262b8525837a7b615fd0",
           "qualifiers": {},
           "subpath": null,
           "primary_language": null,
@@ -159,7 +99,7 @@
           "sha512": null,
           "bug_tracking_url": null,
           "code_view_url": null,
-          "vcs_url": null,
+          "vcs_url": "git+https://github.com/robocorp/example-use-git-submodule-for-shared-code",
           "copyright": null,
           "holder": null,
           "declared_license_expression": null,
@@ -177,51 +117,7 @@
           "extra_data": {},
           "dependencies": [
             {
-              "purl": "pkg:github/wjakob/nanogui@2a61f03cdf1b94c4766a00199799794df91a528e",
-              "extracted_requirement": null,
-              "scope": "submodule",
-              "is_runtime": true,
-              "is_optional": false,
-              "is_pinned": true,
-              "is_direct": true,
-              "resolved_package": {},
-              "extra_data": {}
-            },
-            {
-              "purl": "pkg:github/wjakob/pcg32@0ef13e68ca0be5506e1cfc0db76831e6f916e9e9",
-              "extracted_requirement": null,
-              "scope": "submodule",
-              "is_runtime": true,
-              "is_optional": false,
-              "is_pinned": true,
-              "is_direct": true,
-              "resolved_package": {},
-              "extra_data": {}
-            },
-            {
-              "purl": "pkg:github/wjakob/dset@7967ef0e6041cd9d73b9c7f614ab8ae92e9e587a",
-              "extracted_requirement": null,
-              "scope": "submodule",
-              "is_runtime": true,
-              "is_optional": false,
-              "is_pinned": true,
-              "is_direct": true,
-              "resolved_package": {},
-              "extra_data": {}
-            },
-            {
-              "purl": "pkg:github/wjakob/tbb@550c18b1132ae1b06285b2488f0344617c46f0ed",
-              "extracted_requirement": null,
-              "scope": "submodule",
-              "is_runtime": true,
-              "is_optional": false,
-              "is_pinned": true,
-              "is_direct": true,
-              "resolved_package": {},
-              "extra_data": {}
-            },
-            {
-              "purl": "pkg:github/wjakob/pss@a91da33ea2e22f90d1babfb99c4882c485467af4",
+              "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
               "extracted_requirement": null,
               "scope": "submodule",
               "is_runtime": true,
@@ -236,11 +132,11 @@
           "repository_download_url": null,
           "api_data_url": null,
           "datasource_id": "git_submodules",
-          "purl": "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698"
+          "purl": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0"
         }
       ],
       "for_packages": [
-        "pkg:github/wjakob/instant-meshes@7b3160864a2e1025af498c84cfed91cbfb613698?uuid=fixed-uid-done-for-testing-5642512d1758"
+        "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []
     }
