@@ -85,7 +85,7 @@ def get_purl_from_git_url(url, version=None):
             return None
 
         return PackageURL(
-            type="generic",
+            type="git",
             namespace="/".join(parts[:-1]) or None,
             name=parts[-1],
             version=version,
@@ -207,17 +207,13 @@ def read_index(index_path):
     return entries
 
 
-def get_gitlink_commits(repo_root):
+def get_gitlink_commits(index_location):
     """Return a mapping of submodule path to pinned commit SHA from .git/index."""
-    entries = read_index(Path(repo_root) / ".git" / "index")
-    gitlinks = {}
-    for entry in entries:
-        if entry.mode == GITLINK_MODE:
-            sub_path = resolve(as_posixpath(entry.path))
-            if sub_path and sub_path != ".":
-                gitlinks[sub_path] = entry.sha1.hex()
-    return gitlinks
-
+    return {
+        resolve(as_posixpath(entry.path)): entry.sha1.hex()
+        for entry in read_index(index_location)
+        if entry.mode == GITLINK_MODE and entry.path
+    }
 
 def get_submodule_commit(repo_root, sub_name, sub_path, gitlinks=None):
     """
@@ -247,7 +243,7 @@ def get_submodule_commit(repo_root, sub_name, sub_path, gitlinks=None):
 class GitSubmodulesHandler(models.DatafileHandler):
     datasource_id = "git_submodules"
     path_patterns = ("*/.gitmodules", ".gitmodules")
-    default_package_type = "generic"
+    default_package_type = "git"
     description = "Git submodules manifest (.gitmodules)"
     documentation_url = "https://git-scm.com/docs/gitmodules"
 
@@ -262,7 +258,7 @@ class GitSubmodulesHandler(models.DatafileHandler):
         dot_git = repo_root / ".git"
         repo_url = get_repo_remote_url(dot_git)
         repo_commit = get_head_commit(dot_git / "HEAD", dot_git=dot_git)
-        gitlinks = get_gitlink_commits(repo_root)
+        gitlinks = get_gitlink_commits(dot_git / "index")
 
         dependencies = []
         for section in config.sections():
@@ -308,8 +304,9 @@ class GitSubmodulesHandler(models.DatafileHandler):
                 namespace=repo_purl.namespace,
                 name=repo_purl.name,
                 version=repo_purl.version,
-                qualifiers=repo_purl.qualifiers or None,
+                qualifiers=repo_purl.qualifiers,
                 subpath=repo_purl.subpath,
+                vcs_url=f"git+{repo_url}"
             )
 
         yield models.PackageData.from_data(package_data, package_only=package_only)
