@@ -2,4 +2,4 @@ license_expressions:
   - agpl-3.0
 notes: |
   License notice from https://github.com/openimis/openimis-be_py/blob/develop/LICENSE.md
-  (ScanCode Toolkit issue #5474). Matches agpl-3.0_205.RULE.
+  From https://github.com/aboutcode-org/scancode-toolkit/issues/5474 Matches: agpl-3.0_205.RULE.
