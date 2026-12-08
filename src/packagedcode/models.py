@@ -620,7 +620,7 @@ class PackageData(IdentifiablePackageData):
 
     documentation_url = String(
         label='documentation URL',
-        help='URL to the documentation for this package.')
+        help='URL to the documentation pages for this package.')
 
     copyright = String(
         label='Copyright',
