@@ -3,7 +3,7 @@ SPDXVersion: SPDX-2.2
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: SPDX Document created by ScanCode Toolkit
-DocumentNamespace: http://spdx.org/spdxdocs/scan
+DocumentNamespace: http://spdx.org/spdxdocs/scan-4d902b38-83e5-4f34-90a2-21f9e0fda376
 DocumentComment: <text>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -11,7 +11,12 @@ for any legal advice.
 ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</text>
+
 ## Creation Information
+LicenseListVersion: 3.28
+Creator: Tool: scancode-toolkit 33.0.0
+Created: 2026-12-03T09:53:01Z
+
 ## Package Information
 PackageName: scan
 SPDXID: SPDXRef-001
@@ -23,6 +28,7 @@ PackageLicenseInfoFromFiles: Apache-2.0
 PackageLicenseInfoFromFiles: CC0-1.0
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NONE
+
 ## File Information
 FileName: ./scan/apache-2.0.LICENSE
 SPDXID: SPDXRef-2
@@ -30,6 +36,7 @@ FileChecksum: SHA1: 2b8b815229aa8a61e483fb4ba0588b8b6c491890
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NONE
+
 ## File Information
 FileName: ./scan/cc0-1.0.LICENSE
 SPDXID: SPDXRef-3
@@ -37,3 +44,5 @@ FileChecksum: SHA1: 172444e7c137eb5cd3cae530aca0879c90f7fada
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: CC0-1.0
 FileCopyrightText: NONE
+
+

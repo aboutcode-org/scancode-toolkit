@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+	<SPDXID>SPDXRef-DOCUMENT</SPDXID>
+	<comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
+OR CONDITIONS OF ANY KIND, either express or implied. No content created from
+ScanCode should be considered or used as legal advice. Consult an Attorney
+for any legal advice.
+ScanCode is a free software code scanning tool from nexB Inc. and others.
+Visit https://github.com/nexB/scancode-toolkit/ for support and download.
+SPDX License List: 3.28</comment>
+	<creationInfo>
+		<created>2026-12-03T09:53:12Z</created>
+		<creators>Tool: scancode-toolkit 33.0.0</creators>
+		<licenseListVersion>3.28</licenseListVersion>
+	</creationInfo>
+	<dataLicense>CC0-1.0</dataLicense>
+	<name>SPDX Document created by ScanCode Toolkit</name>
+	<spdxVersion>SPDX-2.2</spdxVersion>
+	<documentNamespace>http://spdx.org/spdxdocs/scan-18fea816-5ba3-4ea8-ac9e-834f77cb50d8</documentNamespace>
+	<packages>
+		<SPDXID>SPDXRef-001</SPDXID>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<downloadLocation>NOASSERTION</downloadLocation>
+		<filesAnalyzed>true</filesAnalyzed>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseDeclared>NOASSERTION</licenseDeclared>
+		<licenseInfoFromFiles>NONE</licenseInfoFromFiles>
+		<name>scan</name>
+		<packageVerificationCode>
+			<packageVerificationCodeValue>ed7a0c42e0411fe584d7c6d04105416593624be3</packageVerificationCodeValue>
+		</packageVerificationCode>
+	</packages>
+	<files>
+		<SPDXID>SPDXRef-2</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>3922760d8492eb8f853c10a627f5a73f9eaec6ff</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/copy1.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-3</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>3922760d8492eb8f853c10a627f5a73f9eaec6ff</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/copy2.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-4</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>c91811eb5fdc7ab440355f9f8d1580e1518b0c2f</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/copy3.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-6</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>3922760d8492eb8f853c10a627f5a73f9eaec6ff</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/subdir/copy1.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-7</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>3922760d8492eb8f853c10a627f5a73f9eaec6ff</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/subdir/copy2.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-8</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>389af7e629a9853056e42b262d5e30bf4579a74f</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/subdir/copy3.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<files>
+		<SPDXID>SPDXRef-9</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>58748872d25374160692f1ed7075d0fe80a544b1</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2000 ACME, Inc.
+</copyrightText>
+		<fileName>./scan/subdir/copy4.c</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>NONE</licenseInfoInFiles>
+	</files>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-2</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-3</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-4</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-6</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-7</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-8</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-9</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+</Document>
