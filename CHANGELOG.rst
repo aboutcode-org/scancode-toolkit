@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Preserve Cargo workspace members' own authors and inherit workspace authors
+  only when a member explicitly declares ``authors.workspace = true``.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
