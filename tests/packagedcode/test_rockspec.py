@@ -11,6 +11,9 @@ import os
 import tempfile
 from pathlib import Path
 
+import pytest
+
+from commoncode.system import on_windows
 from packagedcode import rockspec
 from packages_test_utils import PackageTester
 from scancode_config import REGEN_TEST_FIXTURES
@@ -80,20 +83,6 @@ class TestRockspecHandler(PackageTester):
         )
         assert package.api_data_url == "https://luarocks.org/manifests/ynishi/manifest.json"
 
-    def test_standalone_rockspec_ignores_unrelated_namespace_file(self):
-        """Use root registry URLs for a rockspec outside an installed rock directory."""
-        checkout_dir = Path(self.get_temp_dir())
-        rockspec_path = checkout_dir / "vdsl-0.1.0-1.rockspec"
-        fixture = Path(self.get_test_loc("rockspec/vdsl.rockspec"))
-        rockspec_path.write_bytes(fixture.read_bytes())
-        (checkout_dir / "rock_namespace").write_text("another-publisher", encoding="utf-8")
-
-        (package,) = rockspec.RockspecHandler.parse(rockspec_path)
-        assert package.namespace is None
-        assert package.repository_homepage_url is None
-        assert package.repository_download_url == "https://luarocks.org/vdsl-0.1.0-1.src.rock"
-        assert package.api_data_url == "https://luarocks.org/manifest.json"
-
     def test_repository_urls_without_version(self):
         """Omit the download URL when the rockspec is missing a version."""
         rockspec_path = Path(self.get_temp_dir()) / "example.rockspec"
@@ -139,3 +128,43 @@ class TestRockspecHandler(PackageTester):
             assert not rockspec.RockspecHandler.is_datafile(temp_file)
         finally:
             os.unlink(temp_file)
+
+
+@pytest.mark.parametrize(
+    "subdir, namespace, symlink",
+    [
+        pytest.param("checkout", "ynishi", False, id="standalone-checkout"),
+        pytest.param("vdsl/9.9.9-1", "ynishi", False, id="wrong-version-directory"),
+        pytest.param("other-package/0.1.0-1", "ynishi", False, id="wrong-layout"),
+        pytest.param("vdsl/0.1.0-1", "../x", False, id="invalid-contents"),
+        pytest.param(
+            "vdsl/0.1.0-1",
+            "ynishi",
+            True,
+            id="symlink",
+            marks=pytest.mark.skipif(on_windows, reason="Creating symlinks may require privileges"),
+        ),
+    ],
+)
+def test_rockspec_ignores_invalid_namespace_metadata(tmp_path, subdir, namespace, symlink):
+    """Fall back to the root registry when installed namespace metadata is unusable."""
+    rock_dir = tmp_path / subdir
+    rock_dir.mkdir(parents=True)
+    rockspec_path = rock_dir / "vdsl-0.1.0-1.rockspec"
+    fixture = Path(__file__).parent / "data" / "rockspec" / "vdsl.rockspec"
+    rockspec_path.write_bytes(fixture.read_bytes())
+
+    namespace_file = rock_dir / "rock_namespace"
+    if symlink:
+        target = tmp_path / "publisher.txt"
+        target.write_text(namespace, encoding="utf-8")
+        namespace_file.symlink_to(target)
+    else:
+        namespace_file.write_text(namespace, encoding="utf-8")
+
+    (package,) = rockspec.RockspecHandler.parse(rockspec_path)
+    assert package.namespace is None
+    assert package.purl == "pkg:luarocks/vdsl@0.1.0-1"
+    assert package.repository_homepage_url is None
+    assert package.repository_download_url == "https://luarocks.org/vdsl-0.1.0-1.src.rock"
+    assert package.api_data_url == "https://luarocks.org/manifest.json"

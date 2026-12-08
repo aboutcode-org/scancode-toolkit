@@ -148,7 +148,11 @@ class RockspecHandler(models.DatafileHandler):
 
 
 def _get_repository_data(location, name, version):
-    """Derive registry URLs from a rock's coordinates without a network lookup."""
+    """
+    Derive registry URLs from a rock's coordinates without a network lookup.
+
+    The download URL follows the registry convention; the artifact may not be published.
+    """
     if not name:
         return {}
 
@@ -187,8 +191,10 @@ def _read_rock_namespace(location, name, version):
     except (OSError, UnicodeError):
         return None
 
-    if re.fullmatch(r"[A-Za-z0-9_-]+", namespace):
-        return namespace.lower()
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", namespace):
+        return None
+
+    return namespace.lower()
 
 
 class ParseError:
