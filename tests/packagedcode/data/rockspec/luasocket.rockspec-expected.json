@@ -73,8 +73,8 @@
       }
     ],
     "repository_homepage_url": null,
-    "repository_download_url": null,
-    "api_data_url": null,
+    "repository_download_url": "https://luarocks.org/luasocket-scm-3.src.rock",
+    "api_data_url": "https://luarocks.org/manifest.json",
     "datasource_id": "luarocks_rockspec",
     "purl": "pkg:luarocks/luasocket@scm-3"
   }

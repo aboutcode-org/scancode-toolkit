@@ -3,6 +3,9 @@ import sys
 import logging
 import re
 import traceback
+from pathlib import Path
+from urllib.parse import quote
+
 from packageurl import PackageURL
 
 from luaparser import ast
@@ -11,6 +14,8 @@ from packagedcode import models
 # Debug configuration - set via environment variables
 SCANCODE_DEBUG_PACKAGE = os.environ.get("SCANCODE_DEBUG_PACKAGE", False)
 TRACE = SCANCODE_DEBUG_PACKAGE
+
+LUAROCKS_URL = "https://luarocks.org"
 
 
 def logger_debug(*args):
@@ -75,6 +80,7 @@ class RockspecHandler(models.DatafileHandler):
             extracted_license_statement=extracted_license_statement,
             dependencies=dependencies,
             extra_data=extra_data,
+            **_get_repository_data(location, name, version),
         )
 
         yield models.PackageData.from_data(package_data, package_only)
@@ -139,6 +145,50 @@ class RockspecHandler(models.DatafileHandler):
         # - build.platforms: platform-specific build configurations
 
         return extra_data
+
+
+def _get_repository_data(location, name, version):
+    """Derive registry URLs from a rock's coordinates without a network lookup."""
+    if not name:
+        return {}
+
+    name = name.lower()
+    namespace = _read_rock_namespace(location, name, version)
+    url_name = quote(name, safe="")
+    repository_url = LUAROCKS_URL
+    repository_homepage_url = None
+    if namespace:
+        repository_url = f"{LUAROCKS_URL}/manifests/{namespace}"
+        repository_homepage_url = f"{LUAROCKS_URL}/modules/{namespace}/{url_name}"
+
+    return dict(
+        namespace=namespace,
+        repository_homepage_url=repository_homepage_url,
+        repository_download_url=(
+            f"{repository_url}/{url_name}-{quote(version, safe='')}.src.rock" if version else None
+        ),
+        api_data_url=f"{repository_url}/manifest.json",
+    )
+
+
+def _read_rock_namespace(location, name, version):
+    """Read the publisher from LuaRocks' installed-rock metadata, if present."""
+    rockspec = Path(location)
+    if not version or rockspec.name != f"{name}-{version}.rockspec":
+        return None
+    if rockspec.parent.name != version or rockspec.parent.parent.name != name:
+        return None
+
+    namespace_file = rockspec.with_name("rock_namespace")
+    try:
+        if namespace_file.is_symlink() or not namespace_file.is_file():
+            return None
+        namespace = namespace_file.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeError):
+        return None
+
+    if re.fullmatch(r"[A-Za-z0-9_-]+", namespace):
+        return namespace.lower()
 
 
 class ParseError:

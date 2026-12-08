@@ -398,8 +398,8 @@
       }
     ],
     "repository_homepage_url": null,
-    "repository_download_url": null,
-    "api_data_url": null,
+    "repository_download_url": "https://luarocks.org/kong-3.3.0-0.src.rock",
+    "api_data_url": "https://luarocks.org/manifest.json",
     "datasource_id": "luarocks_rockspec",
     "purl": "pkg:luarocks/kong@3.3.0-0"
   }

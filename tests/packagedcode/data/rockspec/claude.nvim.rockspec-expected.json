@@ -75,8 +75,8 @@
       }
     ],
     "repository_homepage_url": null,
-    "repository_download_url": null,
-    "api_data_url": null,
+    "repository_download_url": "https://luarocks.org/claude.nvim-scm-1.src.rock",
+    "api_data_url": "https://luarocks.org/manifest.json",
     "datasource_id": "luarocks_rockspec",
     "purl": "pkg:luarocks/claude.nvim@scm-1"
   }

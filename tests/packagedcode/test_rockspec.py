@@ -9,6 +9,7 @@
 
 import os
 import tempfile
+from pathlib import Path
 
 from packagedcode import rockspec
 from packages_test_utils import PackageTester
@@ -61,6 +62,49 @@ class TestRockspecHandler(PackageTester):
         packages = rockspec.RockspecHandler.parse(test_file)
         expected_loc = self.get_test_loc("rockspec/claude.nvim.rockspec-expected.json")
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_installed_rock_repository_urls(self):
+        """Use the installed rock's publisher for all three repository URLs."""
+        installed_dir = Path(self.get_temp_dir("vdsl/0.1.0-1"))
+        rockspec_path = installed_dir / "vdsl-0.1.0-1.rockspec"
+        fixture = Path(self.get_test_loc("rockspec/vdsl.rockspec"))
+        rockspec_path.write_bytes(fixture.read_bytes())
+        (installed_dir / "rock_namespace").write_text("YniShi\n", encoding="utf-8")
+
+        (package,) = rockspec.RockspecHandler.parse(rockspec_path)
+        assert package.namespace == "ynishi"
+        assert package.purl == "pkg:luarocks/ynishi/vdsl@0.1.0-1"
+        assert package.repository_homepage_url == "https://luarocks.org/modules/ynishi/vdsl"
+        assert package.repository_download_url == (
+            "https://luarocks.org/manifests/ynishi/vdsl-0.1.0-1.src.rock"
+        )
+        assert package.api_data_url == "https://luarocks.org/manifests/ynishi/manifest.json"
+
+    def test_standalone_rockspec_ignores_unrelated_namespace_file(self):
+        """Use root registry URLs for a rockspec outside an installed rock directory."""
+        checkout_dir = Path(self.get_temp_dir())
+        rockspec_path = checkout_dir / "vdsl-0.1.0-1.rockspec"
+        fixture = Path(self.get_test_loc("rockspec/vdsl.rockspec"))
+        rockspec_path.write_bytes(fixture.read_bytes())
+        (checkout_dir / "rock_namespace").write_text("another-publisher", encoding="utf-8")
+
+        (package,) = rockspec.RockspecHandler.parse(rockspec_path)
+        assert package.namespace is None
+        assert package.repository_homepage_url is None
+        assert package.repository_download_url == "https://luarocks.org/vdsl-0.1.0-1.src.rock"
+        assert package.api_data_url == "https://luarocks.org/manifest.json"
+
+    def test_repository_urls_without_version(self):
+        """Omit the download URL when the rockspec is missing a version."""
+        rockspec_path = Path(self.get_temp_dir()) / "example.rockspec"
+        rockspec_path.write_text(
+            'package = "example"\nsource = { url = "https://example.com/source.tar.gz" }\n',
+            encoding="utf-8",
+        )
+
+        (package,) = rockspec.RockspecHandler.parse(rockspec_path)
+        assert package.repository_download_url is None
+        assert package.api_data_url == "https://luarocks.org/manifest.json"
 
     def test_handler_is_registered(self):
         """Test that RockspecHandler is registered in the application handlers."""
