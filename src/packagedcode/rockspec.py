@@ -108,10 +108,10 @@ class RockspecHandler(models.DatafileHandler):
 
         # Only include version in PURL if pinned
         purl_version = version_number if is_pinned else None
-        purl_str = cls._create_purl_string(name, purl_version)
+        purl = PackageURL(type=cls.default_package_type, name=name, version=purl_version)
 
         return models.DependentPackage(
-            purl=purl_str,
+            purl=purl.to_string(),
             extracted_requirement=version_spec,
             scope="dependencies",
             is_runtime=True,
@@ -139,15 +139,6 @@ class RockspecHandler(models.DatafileHandler):
         # - build.platforms: platform-specific build configurations
 
         return extra_data
-
-    @classmethod
-    def _create_purl_string(cls, package_name, package_version):
-        """Return PURL string for luarocks package. Raises ValueError if package_name is empty."""
-        if not package_name:
-            raise ValueError("Package name is required for PURL creation")
-
-        purl = PackageURL(type=cls.default_package_type, name=package_name, version=package_version)
-        return purl.to_string()
 
 
 class ParseError:
