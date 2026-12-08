@@ -7,7 +7,7 @@ build-backend = "flot.buildapi"
 
 [project]
 name = "scancode-toolkit-devel"
-version = "33.0.0rc1"
+version = "33.0.0"
 description = "ScanCode is a tool to scan code for license, copyright, package and their documented dependencies and other interesting facts."
 readme = "README.rst"
 license = { text = "Apache-2.0 AND CC-BY-4.0 AND LicenseRef-scancode-other-permissive AND LicenseRef-scancode-other-copyleft" }
@@ -54,8 +54,7 @@ dependencies = [
     "Beautifulsoup4[chardet] >= 4.13.0",
     "boolean.py >= 4.0",
     "chardet >= 3.0.0",
-    "click >= 6.7, !=7.0, !=8.1.8;python_version<'3.10'",
-    "click >= 8.2.0;python_version>='3.10'",
+    "click >= 8.3.0",
     "colorama >= 0.3.9",
     "cyseq >= 0.1.2",
     "container-inspector >= 31.0.0",
@@ -156,7 +155,7 @@ dev = [
 
 
 [tool.bumpversion]
-current_version = "33.0.0rc1"
+current_version = "33.0.0"
 allow_dirty = true
 
 files = [
@@ -311,7 +310,8 @@ ignore-copyrights = "cluecode.plugin_ignore_copyrights:IgnoreCopyrights"
 [project.entry-points.scancode_output]
 html = "formattedcode.output_html:HtmlOutput"
 html-app = "formattedcode.output_html:HtmlAppOutput"
-json = "formattedcode.output_json:JsonCompactOutput"
+json = "formattedcode.output_json:JsonOutput"
+compact-json = "formattedcode.output_json:JsonCompactOutput"
 json-pp = "formattedcode.output_json:JsonPrettyOutput"
 spdx-tv = "formattedcode.output_spdx:SpdxTvOutput"
 spdx-rdf = "formattedcode.output_spdx:SpdxRdfOutput"

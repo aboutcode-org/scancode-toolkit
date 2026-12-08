@@ -174,6 +174,7 @@ def check_json_scan(
     remove_file_date=False,
     check_headers=False,
     remove_uuid=True,
+    remove_types=False,
 ):
     """
     Check the scan `result_file` JSON results against the `expected_file`
@@ -191,6 +192,8 @@ def check_json_scan(
     results = load_json_result(location=result_file, remove_file_date=remove_file_date)
     if remove_uuid:
         results = remove_uuid_from_scan(results)
+    if remove_types:
+        results = remove_types_from_scan(results)
 
     if not check_headers:
         results.pop('headers', None)
@@ -205,6 +208,8 @@ def check_json_scan(
             expected = remove_uuid_from_scan(expected)
         if not check_headers:
             expected.pop('headers', None)
+        if remove_types:
+            expected = remove_types_from_scan(expected)
 
     # NOTE we redump the JSON as a YAML string for easier display of
     # the failures comparison/diff
@@ -217,7 +222,7 @@ def check_json_scan(
 def remove_uuid_from_scan(results):
     """
     Remove Package and Dependency UUIDs from a ``results` mapping of scan data .
-   UUID fields are generated uniquely and would cause test failures
+    UUID fields are generated uniquely and would cause test failures
     when comparing results and expected.
     """
     for package in (results.get('packages') or []):
@@ -243,6 +248,20 @@ def remove_uuid_from_scan(results):
 
         if has_packages:
             resource['for_packages'] = for_packages
+
+    return results
+
+
+def remove_types_from_scan(results):
+    """
+    Remove `file_type` and `mime_type` fields from scan results.
+    File and mime types are obtained from libmagic libraries and this could
+    vary a lot across platforms and installations currently due to usage of
+    scancode bundled libmagic dependencies or system provided dependencies.
+    """
+    for resource in (results.get('files') or []):
+        resource.pop("file_type")
+        resource.pop("mime_type")
 
     return results
 
