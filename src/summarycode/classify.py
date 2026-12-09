@@ -8,6 +8,9 @@
 #
 
 
+from fnmatch import fnmatchcase
+from functools import lru_cache
+
 from commoncode.fileutils import file_name
 from commoncode.fileutils import file_base_name
 
@@ -42,52 +45,52 @@ LEGAL_STARTS_ENDS = (
     'patents',
 )
 
-_MANIFEST_ENDS = {
-    '.about': 'ABOUT file',
-    '/bower.json': 'bower',
-    '.podspec': 'cocoapod',
-    '/composer.json': 'composer',
-    '/description': 'cran',
-    '/elm-package.json': 'elm',
-    '/+compact_manifest': 'freebsd',
-    '+manifest': 'freebsd',
-    '.gemspec': 'gem',
-    '/metadata': 'gem',
-    # the extracted metadata of a gem archive
-    '/metadata.gz-extract': 'gem',
-    '/build.gradle': 'gradle',
-    '/project.clj': 'clojure',
-    '.pom': 'maven',
-    '/pom.xml': 'maven',
+# Additional legacy manifest patterns not covered by DatafileHandler.path_patterns
+EXTRA_MANIFEST_PATTERNS = (
+    '*/elm-package.json',
+    '*/project.clj',
+    '*/metadata',
+    '*+manifest',
+    '*.pod',
+    '*.spdx',
+    '*/dependencies',
+)
 
-    '.cabal': 'haskell',
-    '/haxelib.json': 'haxe',
-    '/package.json': 'npm',
-    '.nuspec': 'nuget',
-    '.pod': 'perl',
-    '/meta.yml': 'perl',
-    '/dist.ini': 'perl',
 
-    '/pipfile': 'pypi',
-    '/setup.cfg': 'pypi',
-    '/setup.py': 'pypi',
-    '/PKG-INFO': 'pypi',
-    '/pyproject.toml': 'pypi',
-    '.spec': 'rpm',
-    '/cargo.toml': 'rust',
-    '.spdx': 'spdx',
-    '/dependencies': 'generic',
+@lru_cache(maxsize=1)
+def get_manifest_path_patterns():
+    """
+    Return a tuple of lowercase fnmatch path patterns for package manifest and
+    datafile handlers from ``APPLICATION_PACKAGE_DATAFILE_HANDLERS``, plus
+    ``EXTRA_MANIFEST_PATTERNS``.
+    """
+    from packagedcode import APPLICATION_PACKAGE_DATAFILE_HANDLERS
 
-    # note that these two cannot be top-level for now
-    'debian/copyright': 'deb',
-    'meta-inf/manifest.mf': 'maven',
+    patterns = set(EXTRA_MANIFEST_PATTERNS)
+    extension_aliases = {'yaml': 'yml'}
 
-    # TODO: Maven also has sometimes a pom under META-INF/
-    # 'META-INF/manifest.mf': 'JAR and OSGI',
+    for handler in APPLICATION_PACKAGE_DATAFILE_HANDLERS:
+        # Skip binary/archive handlers that match on filetypes (e.g. .jar, .exe, .dll, .rpm)
+        if handler.filetypes:
+            continue
+        for pattern in handler.path_patterns:
+            pat = pattern.lower()
+            patterns.add(pat)
+            for extension, extension_alias in extension_aliases.items():
+                if extension in pat:
+                    patterns.add(pat.replace(extension, extension_alias))
 
-}
+    return tuple(sorted(patterns))
 
-MANIFEST_ENDS = tuple(_MANIFEST_ENDS)
+
+def is_manifest_path(path, patterns=None):
+    """
+    Return True if ``path`` matches any known manifest path pattern.
+    """
+    if patterns is None:
+        patterns = get_manifest_path_patterns()
+    normalized = f"/{path.lower().lstrip('/')}"
+    return any(fnmatchcase(normalized, pat) for pat in patterns)
 
 README_STARTS_ENDS = (
     'readme',
@@ -167,19 +170,17 @@ def check_resource_name_start_and_end(resource, STARTS_ENDS):
 
 def set_classification_flags(resource,
     _LEGAL=LEGAL_STARTS_ENDS,
-    _MANIF=MANIFEST_ENDS,
+    _MANIF=None,
     _README=README_STARTS_ENDS,
 ):
     """
     Set classification flags on the `resource` Resource.
     """
-    path = resource.path.lower()
-
     resource.is_legal = is_legal = check_resource_name_start_and_end(resource, _LEGAL)
     resource.is_readme = is_readme = check_resource_name_start_and_end(resource, _README)
     resource.is_community = check_is_resource_community_file(resource)
     # FIXME: this will never be picked up as this is NOT available in a pre-scan plugin
     has_package_data = bool(getattr(resource, 'package_data', False))
-    resource.is_manifest = is_manifest = path.endswith(_MANIF) or has_package_data
+    resource.is_manifest = is_manifest = is_manifest_path(resource.path, _MANIF) or has_package_data
     resource.is_key_file = (resource.is_top_level and (is_readme or is_legal or is_manifest))
     return resource
