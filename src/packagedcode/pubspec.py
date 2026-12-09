@@ -117,15 +117,7 @@ def collect_locks(locks_data):
     """
     # FIXME: we treat all as nno optioanl for now
     sdks = locks_data.get('sdks') or {}
-    for name, version in sdks.items():
-        if dep := build_dep(
-            name,
-            version,
-            scope='sdk',
-            is_runtime=True,
-            is_optional=False,
-        ):
-            yield dep
+    # SDK is provided by local Dart/Flutter runtime environment (similar to python_requires in setup.cfg)
 
     packages = locks_data.get('packages') or {}
     for name, details in packages.items():
@@ -378,14 +370,6 @@ def build_package(pubspec_data, package_only=False):
         is_optional=True,
     )
     package_dependencies.extend(dev_dependencies)
-
-    env_dependencies = collect_deps(
-        pubspec_data,
-        'environment',
-        is_runtime=True,
-        is_optional=False,
-    )
-    package_dependencies.extend(env_dependencies)
 
     extra_data = {}
 

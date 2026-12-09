@@ -95,17 +95,6 @@
         "is_direct": true,
         "resolved_package": {},
         "extra_data": {}
-      },
-      {
-        "purl": "pkg:pubspec/sdk",
-        "extracted_requirement": ">=2.12.0 <3.0.0",
-        "scope": "environment",
-        "is_runtime": true,
-        "is_optional": false,
-        "is_pinned": false,
-        "is_direct": true,
-        "resolved_package": {},
-        "extra_data": {}
       }
     ],
     "repository_homepage_url": "https://pub.dev/packages/flutter_oss_licenses/versions/1.0.1",

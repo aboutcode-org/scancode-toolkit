@@ -38,17 +38,6 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/dart",
-        "extracted_requirement": ">=2.12.0 <3.0.0",
-        "scope": "sdk",
-        "is_runtime": true,
-        "is_optional": false,
-        "is_pinned": false,
-        "is_direct": true,
-        "resolved_package": {},
-        "extra_data": {}
-      },
-      {
         "purl": "pkg:pubspec/_fe_analyzer_shared@22.0.0",
         "extracted_requirement": "22.0.0",
         "scope": "transitive",
