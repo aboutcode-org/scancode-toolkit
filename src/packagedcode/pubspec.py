@@ -386,7 +386,7 @@ def build_package(pubspec_data, package_only=False):
 
     package_data = dict(
         datasource_id=DartPubspecYamlHandler.datasource_id,
-        type=DartPubspecYamlHandler.default_primary_language,
+        type=DartPubspecYamlHandler.default_package_type,
         primary_language=DartPubspecYamlHandler.default_primary_language,
         name=name,
         version=version,

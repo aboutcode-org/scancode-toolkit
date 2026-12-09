@@ -1,6 +1,6 @@
 [
   {
-    "type": "dart",
+    "type": "pub",
     "namespace": null,
     "name": "built_collection",
     "version": "5.1.0",
@@ -64,6 +64,6 @@
     "repository_download_url": "https://pub.dartlang.org/packages/built_collection/versions/5.1.0.tar.gz",
     "api_data_url": "https://pub.dev/api/packages/built_collection/versions/5.1.0",
     "datasource_id": "pubspec_yaml",
-    "purl": "pkg:dart/built_collection@5.1.0"
+    "purl": "pkg:pub/built_collection@5.1.0"
   }
 ]
