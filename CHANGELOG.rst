@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Keep a detected "license WITH exception" together in SPDX outputs instead of
+  splitting it into a license and a standalone exception, which is not valid
+  SPDX and fails ``pyspdxtools`` validation.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+
 v33.0.0 - 2026-10-30
 ------------------------
 

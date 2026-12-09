@@ -14,6 +14,7 @@ from io import BytesIO
 from io import StringIO
 
 
+from license_expression import BaseSymbol
 from license_expression import Licensing
 from commoncode.cliutils import OUTPUT_GROUP
 from commoncode.cliutils import PluggableCommandLineOption
@@ -263,6 +264,33 @@ def build_package_name(input_path):
     return 'scancode-toolkit-analyzed-package'
 
 
+def get_license_units(expression):
+    """
+    Return a list of unique license symbols from a parsed license ``expression``
+    in the order they appear, where a "license WITH exception" is kept as a single
+    symbol and never split into a license and a standalone exception.
+
+    For example::
+    >>> from license_expression import Licensing
+    >>> licensing = Licensing()
+    >>> expression = licensing.parse('mit AND (gpl-2.0 WITH foo-exception OR mit)')
+    >>> [str(u) for u in get_license_units(expression)]
+    ['mit', 'gpl-2.0 WITH foo-exception']
+    """
+    units = []
+
+    def walk(exp):
+        if isinstance(exp, BaseSymbol):
+            if exp not in units:
+                units.append(exp)
+        else:
+            for arg in exp.args:
+                walk(arg)
+
+    walk(expression)
+    return units
+
+
 def check_sha1(codebase):
     has_sha1 = hasattr(codebase.root, 'sha1')
     if not has_sha1:
@@ -373,37 +401,42 @@ def write_spdx(
             all_files_have_no_license = False
             for match in license_matches:
                 file_license_expression = match["license_expression"]
-                file_license_keys = licensing.license_keys(
-                    expression=file_license_expression,
-                    unique=True
+                license_units = get_license_units(
+                    licensing.parse(file_license_expression)
                 )
-                for license_key in file_license_keys:
-                    file_license = licenses.get(license_key)
-                    license_key = file_license.key
+                for license_unit in license_units:
+                    # A "license WITH exception" unit yields two keys that are
+                    # kept together: an exception is only valid in SPDX on the
+                    # right-hand side of a WITH.
+                    unit_spdx_ids = []
+                    for license_key in licensing.license_keys(license_unit, unique=True):
+                        file_license = licenses.get(license_key)
+                        license_key = file_license.key
 
-                    spdx_id = file_license.spdx_license_key
-                    if not spdx_id:
-                        spdx_id = f'LicenseRef-scancode-{license_key}'
-                    is_license_ref = spdx_id.lower().startswith('licenseref-')
+                        spdx_id = file_license.spdx_license_key
+                        if not spdx_id:
+                            spdx_id = f'LicenseRef-scancode-{license_key}'
+                        is_license_ref = spdx_id.lower().startswith('licenseref-')
+                        unit_spdx_ids.append(spdx_id)
 
-                    spdx_license = licensing.parse(spdx_id)
+                        if is_license_ref:
+                            text = match.get('matched_text')
+                            # FIXME: replace this with the licensedb URL
+                            comment = (
+                                f'See details at https://github.com/nexB/scancode-toolkit'
+                                f'/blob/develop/src/licensedcode/data/licenses/{license_key}.LICENSE\n'
+                            )
+                            extracted_license = ExtractedLicensingInfo(
+                                license_id=spdx_id,
+                                # always set some text, even if we did not extract the
+                                # matched text
+                                extracted_text=text if text else comment,
+                                license_name=file_license.short_name,
+                                comment=comment,
+                            )
+                            doc.extracted_licensing_info.append(extracted_license)
 
-                    if is_license_ref:
-                        text = match.get('matched_text')
-                        # FIXME: replace this with the licensedb URL
-                        comment = (
-                            f'See details at https://github.com/nexB/scancode-toolkit'
-                            f'/blob/develop/src/licensedcode/data/licenses/{license_key}.LICENSE\n'
-                        )
-                        extracted_license = ExtractedLicensingInfo(
-                            license_id=spdx_id,
-                            # always set some text, even if we did not extract the
-                            # matched text
-                            extracted_text=text if text else comment,
-                            license_name=file_license.short_name,
-                            comment=comment,
-                        )
-                        doc.extracted_licensing_info.append(extracted_license)
+                    spdx_license = licensing.parse(' WITH '.join(unit_spdx_ids))
 
                     # Add licenses in the order they appear in the file. Maintaining
                     # the order might be useful for provenance purposes.
