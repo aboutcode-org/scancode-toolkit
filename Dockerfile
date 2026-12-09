@@ -9,16 +9,14 @@
 
 FROM --platform=linux/amd64 python:3.12-slim-bookworm
 
-# OCI Labels 
-LABEL org.opencontainers.image.title="scancode toolkit" 
-LABEL org.opencontainers.image.description="scancode toolkit detects licenses,copyrights,dependecies by scanning code to discover and inventory open source and third-party packages used in your code"
-LABEL org.opencontainers.image.source="https://github.com/nexB/scancode-toolkit" 
+# OCI Labels
+LABEL org.opencontainers.image.title="ScanCode Toolkit"
+LABEL org.opencontainers.image.description="ScanCode Toolkit detects licenses, copyrights and dependencies by scanning code to discover and inventory open source and third-party packages used in your code."
+LABEL org.opencontainers.image.source="https://github.com/aboutcode-org/scancode-toolkit"
 LABEL org.opencontainers.image.documentation="https://scancode-toolkit.readthedocs.io/"
-LABEL org.opencontainers.image.authors=" https://github.com/aboutcode-org/scancode-toolkit"
-LABEL org.opencontainers.image.version="v32.3.0"
-LABEL org.opencontainers.image.vendor="nexB Inc."
+LABEL org.opencontainers.image.authors="https://github.com/aboutcode-org"
+LABEL org.opencontainers.image.vendor="AboutCode"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-LABEL org.opencontainers.image.ref.name="latest"
 
 
 # Python settings: Force unbuffered stdout and stderr (i.e. they are flushed to terminal immediately)
