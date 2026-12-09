@@ -51,7 +51,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pubspec/yaml",
+        "purl": "pkg:pub/yaml",
         "extracted_requirement": "^2.1.12",
         "scope": "dependencies",
         "is_runtime": true,
@@ -62,7 +62,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/args",
+        "purl": "pkg:pub/args",
         "extracted_requirement": ">=0.13.0 <2.0.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -73,7 +73,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/resource",
+        "purl": "pkg:pub/resource",
         "extracted_requirement": "^2.1.2",
         "scope": "dependencies",
         "is_runtime": true,
@@ -84,7 +84,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/mockito",
+        "purl": "pkg:pub/mockito",
         "extracted_requirement": "^0.11.0",
         "scope": "dev_dependencies",
         "is_runtime": false,

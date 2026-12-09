@@ -38,7 +38,7 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/flutter",
+        "purl": "pkg:pub/flutter",
         "extracted_requirement": "sdk: flutter",
         "scope": "dependencies",
         "is_runtime": true,

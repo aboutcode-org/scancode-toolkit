@@ -38,7 +38,7 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/flutter",
+        "purl": "pkg:pub/flutter",
         "extracted_requirement": "sdk: flutter",
         "scope": "dependencies",
         "is_runtime": true,
@@ -49,7 +49,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/rxdart",
+        "purl": "pkg:pub/rxdart",
         "extracted_requirement": "^0.18.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -60,7 +60,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/cupertino_icons",
+        "purl": "pkg:pub/cupertino_icons",
         "extracted_requirement": "^0.1.2",
         "scope": "dependencies",
         "is_runtime": true,
@@ -71,7 +71,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/flutter_test",
+        "purl": "pkg:pub/flutter_test",
         "extracted_requirement": "sdk: flutter",
         "scope": "dev_dependencies",
         "is_runtime": false,

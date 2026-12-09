@@ -42,7 +42,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pubspec/blue_mango",
+        "purl": "pkg:pub/blue_mango",
         "extracted_requirement": "^1.2.3",
         "scope": "dependencies",
         "is_runtime": true,
@@ -53,7 +53,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/swift_panda",
+        "purl": "pkg:pub/swift_panda",
         "extracted_requirement": "any",
         "scope": "dependencies",
         "is_runtime": true,
@@ -64,7 +64,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/cosmic_leaf",
+        "purl": "pkg:pub/cosmic_leaf",
         "extracted_requirement": ">=1.0.0 <3.0.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -75,7 +75,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/happy_pixel@1.2.3",
+        "purl": "pkg:pub/happy_pixel@1.2.3",
         "extracted_requirement": "1.2.3",
         "scope": "dependencies",
         "is_runtime": true,
@@ -86,7 +86,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/neon_turtle",
+        "purl": "pkg:pub/neon_turtle",
         "extracted_requirement": ">=2.0.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -97,7 +97,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/magic_cactus",
+        "purl": "pkg:pub/magic_cactus",
         "extracted_requirement": "<2.5.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -108,7 +108,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/silent_comet",
+        "purl": "pkg:pub/silent_comet",
         "extracted_requirement": ">=1.0.0 <=2.0.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -119,7 +119,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/rocket_bloom",
+        "purl": "pkg:pub/rocket_bloom",
         "extracted_requirement": "<=3.0.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -130,7 +130,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/alpha_package@1.0.0-alpha.1",
+        "purl": "pkg:pub/alpha_package@1.0.0-alpha.1",
         "extracted_requirement": "1.0.0-alpha.1",
         "scope": "dependencies",
         "is_runtime": true,
@@ -141,7 +141,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/beta_package@2.0.0-beta.1",
+        "purl": "pkg:pub/beta_package@2.0.0-beta.1",
         "extracted_requirement": "2.0.0-beta.1",
         "scope": "dependencies",
         "is_runtime": true,
@@ -152,7 +152,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/package_five@1.2.0-beta.1%2B5",
+        "purl": "pkg:pub/package_five@1.2.0-beta.1%2B5",
         "extracted_requirement": "1.2.0-beta.1+5",
         "scope": "dependencies",
         "is_runtime": true,
@@ -163,7 +163,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/package_six",
+        "purl": "pkg:pub/package_six",
         "extracted_requirement": "^2.0.0-rc.1+build.25",
         "scope": "dependencies",
         "is_runtime": true,

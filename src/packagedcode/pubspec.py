@@ -60,7 +60,7 @@ class BaseDartPubspecHandler(models.DatafileHandler):
 class DartPubspecYamlHandler(BaseDartPubspecHandler):
     datasource_id = 'pubspec_yaml'
     path_patterns = ('*pubspec.yaml',)
-    default_package_type = 'pubspec'
+    default_package_type = 'pub'
     default_primary_language = 'dart'
     description = 'Dart pubspec manifest'
     documentation_url = 'https://dart.dev/tools/pub/pubspec'
@@ -78,7 +78,7 @@ class DartPubspecYamlHandler(BaseDartPubspecHandler):
 class DartPubspecLockHandler(BaseDartPubspecHandler):
     datasource_id = 'pubspec_lock'
     path_patterns = ('*pubspec.lock',)
-    default_package_type = 'pubspec'
+    default_package_type = 'pub'
     default_primary_language = 'dart'
     description = 'Dart pubspec lockfile'
     documentation_url = 'https://web.archive.org/web/20220330081004/https://gpalma.pt/blog/what-is-the-pubspec-lock/'
@@ -206,7 +206,7 @@ def build_dep(name, constraint, scope, is_runtime=True, is_optional=False):
     # https://dart.dev/tools/pub/dependencies#dependency-sources
 
     default_repo_url = "https://pub.dev"
-    pkg_type = "pubspec"
+    pkg_type = "pub"
     pkg_namespace = None
     pkg_name = name
     pkg_version_exp = None

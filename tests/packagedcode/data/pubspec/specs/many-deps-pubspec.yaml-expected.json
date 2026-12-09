@@ -38,7 +38,7 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/pedantic",
+        "purl": "pkg:pub/pedantic",
         "extracted_requirement": "^1.4.0",
         "scope": "dev_dependencies",
         "is_runtime": false,
@@ -49,7 +49,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/test",
+        "purl": "pkg:pub/test",
         "extracted_requirement": "^1.16.0-nullsafety",
         "scope": "dev_dependencies",
         "is_runtime": false,

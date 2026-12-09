@@ -42,7 +42,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pubspec/path@1.7.0",
+        "purl": "pkg:pub/path@1.7.0",
         "extracted_requirement": "1.7.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -53,7 +53,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/meta",
+        "purl": "pkg:pub/meta",
         "extracted_requirement": "^1.2.4",
         "scope": "dependencies",
         "is_runtime": true,
@@ -64,7 +64,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/yaml",
+        "purl": "pkg:pub/yaml",
         "extracted_requirement": "^3.1.0",
         "scope": "dependencies",
         "is_runtime": true,

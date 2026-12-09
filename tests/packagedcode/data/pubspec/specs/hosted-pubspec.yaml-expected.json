@@ -42,7 +42,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pubspec/transmogrify?repository_url=https://some-package-server.com",
+        "purl": "pkg:pub/transmogrify?repository_url=https://some-package-server.com",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -53,7 +53,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/transmogrify2",
+        "purl": "pkg:pub/transmogrify2",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -64,7 +64,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/foobar?repository_url=https://some-package-server.com",
+        "purl": "pkg:pub/foobar?repository_url=https://some-package-server.com",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -75,7 +75,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/foobar2?repository_url=https://some-package-server.com",
+        "purl": "pkg:pub/foobar2?repository_url=https://some-package-server.com",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -86,7 +86,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/foobar3",
+        "purl": "pkg:pub/foobar3",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,

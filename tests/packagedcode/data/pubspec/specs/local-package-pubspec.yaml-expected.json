@@ -42,7 +42,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pubspec/transmogrify2",
+        "purl": "pkg:pub/transmogrify2",
         "extracted_requirement": "^1.4.0",
         "scope": "dev_dependencies",
         "is_runtime": false,

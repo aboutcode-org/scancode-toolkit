@@ -56,7 +56,7 @@ class TestPubspecDatadriven(PackageTester):
         test_loc = self.get_test_loc('pubspec/specs/versions-pubspec.yaml')
         expected_loc = self.get_test_loc('pubspec/specs/versions-pubspec.yaml-expected.json')
         package_data = pubspec.DartPubspecYamlHandler.parse(test_loc)
-        self.check_packages_data(package_data, expected_loc, regen=True)
+        self.check_packages_data(package_data, expected_loc, regen=REGEN_TEST_FIXTURES)
 
 def pub_tester(location,):
     manifests = []

@@ -1,6 +1,6 @@
 [
   {
-    "type": "pubspec",
+    "type": "pub",
     "namespace": null,
     "name": null,
     "version": null,
@@ -38,7 +38,7 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/async@2.6.1",
+        "purl": "pkg:pub/async@2.6.1",
         "extracted_requirement": "2.6.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -49,7 +49,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/boolean_selector@2.1.0",
+        "purl": "pkg:pub/boolean_selector@2.1.0",
         "extracted_requirement": "2.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -60,7 +60,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/characters@1.1.0",
+        "purl": "pkg:pub/characters@1.1.0",
         "extracted_requirement": "1.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -71,7 +71,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/charcode@1.2.0",
+        "purl": "pkg:pub/charcode@1.2.0",
         "extracted_requirement": "1.2.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -82,7 +82,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/clock@1.1.0",
+        "purl": "pkg:pub/clock@1.1.0",
         "extracted_requirement": "1.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -93,7 +93,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/collection@1.15.0",
+        "purl": "pkg:pub/collection@1.15.0",
         "extracted_requirement": "1.15.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -104,7 +104,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/cupertino_icons@1.0.3",
+        "purl": "pkg:pub/cupertino_icons@1.0.3",
         "extracted_requirement": "1.0.3",
         "scope": "direct main",
         "is_runtime": true,
@@ -115,7 +115,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/equatable@2.0.3",
+        "purl": "pkg:pub/equatable@2.0.3",
         "extracted_requirement": "2.0.3",
         "scope": "transitive",
         "is_runtime": true,
@@ -126,7 +126,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/fake_async@1.2.0",
+        "purl": "pkg:pub/fake_async@1.2.0",
         "extracted_requirement": "1.2.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -137,7 +137,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_auth@2.0.0",
+        "purl": "pkg:pub/firebase_auth@2.0.0",
         "extracted_requirement": "2.0.0",
         "scope": "direct main",
         "is_runtime": true,
@@ -148,7 +148,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_auth_platform_interface@5.0.0",
+        "purl": "pkg:pub/firebase_auth_platform_interface@5.0.0",
         "extracted_requirement": "5.0.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -159,7 +159,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_auth_web@2.0.0",
+        "purl": "pkg:pub/firebase_auth_web@2.0.0",
         "extracted_requirement": "2.0.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -170,7 +170,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_core@1.3.0",
+        "purl": "pkg:pub/firebase_core@1.3.0",
         "extracted_requirement": "1.3.0",
         "scope": "direct main",
         "is_runtime": true,
@@ -181,7 +181,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_core_platform_interface@4.0.1",
+        "purl": "pkg:pub/firebase_core_platform_interface@4.0.1",
         "extracted_requirement": "4.0.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -192,7 +192,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/firebase_core_web@1.1.0",
+        "purl": "pkg:pub/firebase_core_web@1.1.0",
         "extracted_requirement": "1.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -203,7 +203,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/fl_chart@0.36.2",
+        "purl": "pkg:pub/fl_chart@0.36.2",
         "extracted_requirement": "0.36.2",
         "scope": "direct main",
         "is_runtime": true,
@@ -214,7 +214,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/flutter@0.0.0",
+        "purl": "pkg:pub/flutter@0.0.0",
         "extracted_requirement": "0.0.0",
         "scope": "direct main",
         "is_runtime": true,
@@ -225,7 +225,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/flutter_svg@0.22.0",
+        "purl": "pkg:pub/flutter_svg@0.22.0",
         "extracted_requirement": "0.22.0",
         "scope": "direct main",
         "is_runtime": true,
@@ -236,7 +236,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/flutter_test@0.0.0",
+        "purl": "pkg:pub/flutter_test@0.0.0",
         "extracted_requirement": "0.0.0",
         "scope": "direct dev",
         "is_runtime": false,
@@ -247,7 +247,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/flutter_web_plugins@0.0.0",
+        "purl": "pkg:pub/flutter_web_plugins@0.0.0",
         "extracted_requirement": "0.0.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -258,7 +258,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/http_parser@4.0.0",
+        "purl": "pkg:pub/http_parser@4.0.0",
         "extracted_requirement": "4.0.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -269,7 +269,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/intl@0.17.0",
+        "purl": "pkg:pub/intl@0.17.0",
         "extracted_requirement": "0.17.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -280,7 +280,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/js@0.6.3",
+        "purl": "pkg:pub/js@0.6.3",
         "extracted_requirement": "0.6.3",
         "scope": "transitive",
         "is_runtime": true,
@@ -291,7 +291,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/matcher@0.12.10",
+        "purl": "pkg:pub/matcher@0.12.10",
         "extracted_requirement": "0.12.10",
         "scope": "transitive",
         "is_runtime": true,
@@ -302,7 +302,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/meta@1.3.0",
+        "purl": "pkg:pub/meta@1.3.0",
         "extracted_requirement": "1.3.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -313,7 +313,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/path@1.8.0",
+        "purl": "pkg:pub/path@1.8.0",
         "extracted_requirement": "1.8.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -324,7 +324,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/path_drawing@0.5.1",
+        "purl": "pkg:pub/path_drawing@0.5.1",
         "extracted_requirement": "0.5.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -335,7 +335,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/path_parsing@0.2.1",
+        "purl": "pkg:pub/path_parsing@0.2.1",
         "extracted_requirement": "0.2.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -346,7 +346,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/pedantic@1.11.1",
+        "purl": "pkg:pub/pedantic@1.11.1",
         "extracted_requirement": "1.11.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -357,7 +357,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/petitparser@4.1.0",
+        "purl": "pkg:pub/petitparser@4.1.0",
         "extracted_requirement": "4.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -368,7 +368,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/plugin_platform_interface@2.0.1",
+        "purl": "pkg:pub/plugin_platform_interface@2.0.1",
         "extracted_requirement": "2.0.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -379,7 +379,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/sky_engine@0.0.99",
+        "purl": "pkg:pub/sky_engine@0.0.99",
         "extracted_requirement": "0.0.99",
         "scope": "transitive",
         "is_runtime": true,
@@ -390,7 +390,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/source_span@1.8.1",
+        "purl": "pkg:pub/source_span@1.8.1",
         "extracted_requirement": "1.8.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -401,7 +401,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/stack_trace@1.10.0",
+        "purl": "pkg:pub/stack_trace@1.10.0",
         "extracted_requirement": "1.10.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -412,7 +412,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/stream_channel@2.1.0",
+        "purl": "pkg:pub/stream_channel@2.1.0",
         "extracted_requirement": "2.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -423,7 +423,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/string_scanner@1.1.0",
+        "purl": "pkg:pub/string_scanner@1.1.0",
         "extracted_requirement": "1.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -434,7 +434,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/term_glyph@1.2.0",
+        "purl": "pkg:pub/term_glyph@1.2.0",
         "extracted_requirement": "1.2.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -445,7 +445,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/test_api@0.3.0",
+        "purl": "pkg:pub/test_api@0.3.0",
         "extracted_requirement": "0.3.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -456,7 +456,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/typed_data@1.3.0",
+        "purl": "pkg:pub/typed_data@1.3.0",
         "extracted_requirement": "1.3.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -467,7 +467,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/vector_math@2.1.0",
+        "purl": "pkg:pub/vector_math@2.1.0",
         "extracted_requirement": "2.1.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -478,7 +478,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pubspec/xml@5.1.2",
+        "purl": "pkg:pub/xml@5.1.2",
         "extracted_requirement": "5.1.2",
         "scope": "transitive",
         "is_runtime": true,
