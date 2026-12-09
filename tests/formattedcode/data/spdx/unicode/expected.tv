@@ -3,7 +3,7 @@ SPDXVersion: SPDX-2.2
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: SPDX Document created by ScanCode Toolkit
-DocumentNamespace: http://spdx.org/spdxdocs/unicode-703eb435-de95-4bbd-a476-aa83f77c0220
+DocumentNamespace: http://spdx.org/spdxdocs/unicode-fadb9c18-e12d-448d-944d-53194f2a41d8
 DocumentComment: <text>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -15,7 +15,7 @@ SPDX License List: 3.28</text>
 ## Creation Information
 LicenseListVersion: 3.28
 Creator: Tool: scancode-toolkit 33.0.0
-Created: 2026-12-03T09:53:20Z
+Created: 2026-12-09T22:22:15Z
 
 ## Package Information
 PackageName: unicode
@@ -24,7 +24,7 @@ PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: true
 PackageVerificationCode: ce09fd939153fe02b82fefb764381ba40234e6ca
 PackageLicenseConcluded: NOASSERTION
-PackageLicenseInfoFromFiles: LicenseRef-scancode-agere-bsd
+PackageLicenseInfoFromFiles: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: <text>Copyright (c) 2005 Agere Systems Inc.
 </text>
@@ -34,13 +34,13 @@ FileName: ./et131x.h
 SPDXID: SPDXRef-1
 FileChecksum: SHA1: 3903b654c47ea95203567230d72093ad1c5c4b90
 LicenseConcluded: NOASSERTION
-LicenseInfoInFile: LicenseRef-scancode-agere-bsd
+LicenseInfoInFile: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 FileCopyrightText: <text>Copyright (c) 2005 Agere Systems Inc.
 Copyright (c) 2005 Agere Systems Inc.
 </text>
 
 ## License Information
-LicenseID: LicenseRef-scancode-agere-bsd
+LicenseID: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 ExtractedText: <text> * SOFTWARE LICENSE
  *
  * This software is provided subject to the following terms and conditions,
@@ -82,7 +82,7 @@ ExtractedText: <text> * SOFTWARE LICENSE
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
  * DAMAGE.</text>
 LicenseName: Agere BSD
-LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
+LicenseComment: <text>See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE
 </text>
 
 

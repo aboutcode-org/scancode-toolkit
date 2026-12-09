@@ -1,144 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF
   xmlns:spdx="http://spdx.org/rdf/terms#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
-  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#SPDXRef-DOCUMENT">
-    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#LicenseRef-scancode-other-copyleft">
-        <spdx:licenseId>LicenseRef-scancode-other-copyleft</spdx:licenseId>
-        <spdx:name>Other Copyleft Licenses</spdx:name>
-        <spdx:extractedText>Software license
-================
-
-Copyright (c) 2017 nexB Inc. and others. All rights reserved.
-http://nexb.com and https://github.com/nexB/scancode-toolkit/
-The ScanCode software is licensed under the Apache License version 2.0.
-Data generated with ScanCode require an acknowledgment.
-ScanCode is a trademark of nexB Inc.
-
-You may not use this software except in compliance with the License.
-You may obtain a copy of the License at: http://apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed
-under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied. See the License for the
-specific language governing permissions and limitations under the License.
-
-When you publish or redistribute any data created with ScanCode or any ScanCode
-derivative work, you must accompany this data with the following acknowledgment:
-
-  Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
-  OR CONDITIONS OF ANY KIND, either express or implied. No content created from
-  ScanCode should be considered or used as legal advice. Consult an Attorney
-  for any legal advice.
-  ScanCode is a free software code scanning tool from nexB Inc. and others.
-  Visit https://github.com/nexB/scancode-toolkit/ for support and download.
-
-
-Third-party software licenses
-=============================
-
-ScanCode embeds third-party free and open source software packages under various
-licenses including copyleft licenses. Some of the third-party software packages
-are delivered as pre-built binaries. The origin and license of these packages is
-documented by .ABOUT files.
-
-The corresponding source code for pre-compiled third-party software is available
-for immediate download from the same release page where you obtained ScanCode at:
-https://github.com/nexB/scancode-toolkit/
-or https://github.com/nexB/scancode-thirdparty-src/
-
-You may also contact us to request the source code by email at info@nexb.com or
-by postal mail at:
-
-  nexB Inc., ScanCode open source code request
-  735 Industrial Road, Suite #101, 94070 San Carlos, CA, USA
-
-Please indicate in your communication the ScanCode version for which you are
-requesting source code.
-
-
-License for ScanCode datasets
-=============================
-
-ScanCode includes datasets (e.g. for license detection) that are dedicated
-to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
-Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</spdx:extractedText>
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+  <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#SPDXRef-001">
+    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+    <spdx:licenseInfoFromFiles>
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1">
+        <rdfs:comment>See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE
 </rdfs:comment>
-      </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#LicenseRef-scancode-other-permissive">
-        <spdx:extractedText>Software license
-================
-
-Copyright (c) 2017 nexB Inc. and others. All rights reserved.
-http://nexb.com and https://github.com/nexB/scancode-toolkit/
-The ScanCode software is licensed under the Apache License version 2.0.
-Data generated with ScanCode require an acknowledgment.
-ScanCode is a trademark of nexB Inc.
-
-You may not use this software except in compliance with the License.
-You may obtain a copy of the License at: http://apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed
-under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
-CONDITIONS OF ANY KIND, either express or implied. See the License for the
-specific language governing permissions and limitations under the License.
-
-When you publish or redistribute any data created with ScanCode or any ScanCode
-derivative work, you must accompany this data with the following acknowledgment:
-
-  Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
-  OR CONDITIONS OF ANY KIND, either express or implied. No content created from
-  ScanCode should be considered or used as legal advice. Consult an Attorney
-  for any legal advice.
-  ScanCode is a free software code scanning tool from nexB Inc. and others.
-  Visit https://github.com/nexB/scancode-toolkit/ for support and download.
-
-
-Third-party software licenses
-=============================
-
-ScanCode embeds third-party free and open source software packages under various
-licenses including copyleft licenses. Some of the third-party software packages
-are delivered as pre-built binaries. The origin and license of these packages is
-documented by .ABOUT files.
-
-The corresponding source code for pre-compiled third-party software is available
-for immediate download from the same release page where you obtained ScanCode at:
-https://github.com/nexB/scancode-toolkit/
-or https://github.com/nexB/scancode-thirdparty-src/
-
-You may also contact us to request the source code by email at info@nexb.com or
-by postal mail at:
-
-  nexB Inc., ScanCode open source code request
-  735 Industrial Road, Suite #101, 94070 San Carlos, CA, USA
-
-Please indicate in your communication the ScanCode version for which you are
-requesting source code.
-
-
-License for ScanCode datasets
-=============================
-
-ScanCode includes datasets (e.g. for license detection) that are dedicated
-to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
-Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</spdx:extractedText>
-        <spdx:name>Other Permissive Licenses</spdx:name>
-        <spdx:licenseId>LicenseRef-scancode-other-permissive</spdx:licenseId>
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
-</rdfs:comment>
-      </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#LicenseRef-scancode-scancode-acknowledgment">
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
-</rdfs:comment>
-        <spdx:licenseId>LicenseRef-scancode-scancode-acknowledgment</spdx:licenseId>
         <spdx:name>ScanCode acknowledgment</spdx:name>
         <spdx:extractedText>Software license
 ================
@@ -196,9 +69,179 @@ License for ScanCode datasets
 ScanCode includes datasets (e.g. for license detection) that are dedicated
 to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</spdx:extractedText>
+        <spdx:licenseId>LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1</spdx:licenseId>
       </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
+    </spdx:licenseInfoFromFiles>
+    <spdx:licenseInfoFromFiles>
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1">
+        <spdx:extractedText>Software license
+================
+
+Copyright (c) 2017 nexB Inc. and others. All rights reserved.
+http://nexb.com and https://github.com/nexB/scancode-toolkit/
+The ScanCode software is licensed under the Apache License version 2.0.
+Data generated with ScanCode require an acknowledgment.
+ScanCode is a trademark of nexB Inc.
+
+You may not use this software except in compliance with the License.
+You may obtain a copy of the License at: http://apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+When you publish or redistribute any data created with ScanCode or any ScanCode
+derivative work, you must accompany this data with the following acknowledgment:
+
+  Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
+  OR CONDITIONS OF ANY KIND, either express or implied. No content created from
+  ScanCode should be considered or used as legal advice. Consult an Attorney
+  for any legal advice.
+  ScanCode is a free software code scanning tool from nexB Inc. and others.
+  Visit https://github.com/nexB/scancode-toolkit/ for support and download.
+
+
+Third-party software licenses
+=============================
+
+ScanCode embeds third-party free and open source software packages under various
+licenses including copyleft licenses. Some of the third-party software packages
+are delivered as pre-built binaries. The origin and license of these packages is
+documented by .ABOUT files.
+
+The corresponding source code for pre-compiled third-party software is available
+for immediate download from the same release page where you obtained ScanCode at:
+https://github.com/nexB/scancode-toolkit/
+or https://github.com/nexB/scancode-thirdparty-src/
+
+You may also contact us to request the source code by email at info@nexb.com or
+by postal mail at:
+
+  nexB Inc., ScanCode open source code request
+  735 Industrial Road, Suite #101, 94070 San Carlos, CA, USA
+
+Please indicate in your communication the ScanCode version for which you are
+requesting source code.
+
+
+License for ScanCode datasets
+=============================
+
+ScanCode includes datasets (e.g. for license detection) that are dedicated
+to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</spdx:extractedText>
+        <spdx:name>Other Copyleft Licenses</spdx:name>
+        <spdx:licenseId>LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1</spdx:licenseId>
+        <rdfs:comment>See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE
+</rdfs:comment>
+      </spdx:ExtractedLicensingInfo>
+    </spdx:licenseInfoFromFiles>
+    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+    <spdx:licenseInfoFromFiles>
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1">
+        <spdx:licenseId>LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1</spdx:licenseId>
+        <rdfs:comment>See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE
+</rdfs:comment>
+        <spdx:extractedText>Software license
+================
+
+Copyright (c) 2017 nexB Inc. and others. All rights reserved.
+http://nexb.com and https://github.com/nexB/scancode-toolkit/
+The ScanCode software is licensed under the Apache License version 2.0.
+Data generated with ScanCode require an acknowledgment.
+ScanCode is a trademark of nexB Inc.
+
+You may not use this software except in compliance with the License.
+You may obtain a copy of the License at: http://apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+When you publish or redistribute any data created with ScanCode or any ScanCode
+derivative work, you must accompany this data with the following acknowledgment:
+
+  Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
+  OR CONDITIONS OF ANY KIND, either express or implied. No content created from
+  ScanCode should be considered or used as legal advice. Consult an Attorney
+  for any legal advice.
+  ScanCode is a free software code scanning tool from nexB Inc. and others.
+  Visit https://github.com/nexB/scancode-toolkit/ for support and download.
+
+
+Third-party software licenses
+=============================
+
+ScanCode embeds third-party free and open source software packages under various
+licenses including copyleft licenses. Some of the third-party software packages
+are delivered as pre-built binaries. The origin and license of these packages is
+documented by .ABOUT files.
+
+The corresponding source code for pre-compiled third-party software is available
+for immediate download from the same release page where you obtained ScanCode at:
+https://github.com/nexB/scancode-toolkit/
+or https://github.com/nexB/scancode-thirdparty-src/
+
+You may also contact us to request the source code by email at info@nexb.com or
+by postal mail at:
+
+  nexB Inc., ScanCode open source code request
+  735 Industrial Road, Suite #101, 94070 San Carlos, CA, USA
+
+Please indicate in your communication the ScanCode version for which you are
+requesting source code.
+
+
+License for ScanCode datasets
+=============================
+
+ScanCode includes datasets (e.g. for license detection) that are dedicated
+to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
+Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</spdx:extractedText>
+        <spdx:name>Other Permissive Licenses</spdx:name>
+      </spdx:ExtractedLicensingInfo>
+    </spdx:licenseInfoFromFiles>
+    <spdx:relationship>
+      <spdx:Relationship rdf:nodeID="N4e912c2e39884861a2cabbb93ca691a4">
+        <spdx:relatedSpdxElement>
+          <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#SPDXRef-2">
+            <spdx:fileName>./scan/NOTICE</spdx:fileName>
+            <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
+</spdx:copyrightText>
+            <spdx:checksum>
+              <spdx:Checksum rdf:nodeID="N15a83992d6e94b68af26115d7c8e416a">
+                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+                <spdx:checksumValue>f9c28fa2714ad0c2e36d3e5561afb0031fa76831</spdx:checksumValue>
+              </spdx:Checksum>
+            </spdx:checksum>
+            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:licenseInfoInFile>
+              <spdx:ConjunctiveLicenseSet rdf:nodeID="N8c2fc76b8f354dc4aaf2f7c5a47ba7a1">
+                <spdx:member rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+                <spdx:member rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+                <spdx:member rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+                <spdx:member rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+                <spdx:member rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+              </spdx:ConjunctiveLicenseSet>
+            </spdx:licenseInfoInFile>
+          </spdx:File>
+        </spdx:relatedSpdxElement>
+        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+      </spdx:Relationship>
+    </spdx:relationship>
+    <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
+</spdx:copyrightText>
+    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
+    <spdx:name>scan</spdx:name>
+    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:packageVerificationCode>
+      <spdx:PackageVerificationCode rdf:nodeID="Ne9c39515d8ab48f2a93de5667c6290de">
+        <spdx:packageVerificationCodeValue>b49eeefd776fb76555378d07fd05d986a249a2b3</spdx:packageVerificationCodeValue>
+      </spdx:PackageVerificationCode>
+    </spdx:packageVerificationCode>
+  </spdx:Package>
+  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#SPDXRef-DOCUMENT">
+    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
     <rdfs:comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -206,56 +249,17 @@ for any legal advice.
 ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</rdfs:comment>
+    <spdx:hasExtractedLicensingInfo rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+    <spdx:hasExtractedLicensingInfo rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+    <spdx:hasExtractedLicensingInfo rdf:resource="http://spdx.org/spdxdocs/scan-dbfc655f-a6de-4278-a3f6-5ac6a8d57573#LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1"/>
+    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
     <spdx:creationInfo>
-      <spdx:CreationInfo rdf:nodeID="N35237c8613b94c219fe2008679da3e53">
-        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
+      <spdx:CreationInfo rdf:nodeID="Nd68f7e617fb14b098b06337b7a6fc64c">
         <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
-        <spdx:created>2026-12-03T09:53:11Z</spdx:created>
+        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
+        <spdx:created>2026-12-09T22:22:03Z</spdx:created>
       </spdx:CreationInfo>
     </spdx:creationInfo>
-    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
   </spdx:SpdxDocument>
-  <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#SPDXRef-001">
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="N104757b705814697aa18a4683fa18173">
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
-        <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-076a91ba-42d2-4ac3-9178-79c95d0cf887#SPDXRef-2">
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="Nd2147d8c8a1747b7bf009935130f0019">
-                <spdx:checksumValue>f9c28fa2714ad0c2e36d3e5561afb0031fa76831</spdx:checksumValue>
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-              </spdx:Checksum>
-            </spdx:checksum>
-            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-            <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
-</spdx:copyrightText>
-            <spdx:fileName>./scan/NOTICE</spdx:fileName>
-          </spdx:File>
-        </spdx:relatedSpdxElement>
-      </spdx:Relationship>
-    </spdx:relationship>
-    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
-    <spdx:packageVerificationCode>
-      <spdx:PackageVerificationCode rdf:nodeID="Na827884d7d7f4f429f2e13874f3e48f0">
-        <spdx:packageVerificationCodeValue>b49eeefd776fb76555378d07fd05d986a249a2b3</spdx:packageVerificationCodeValue>
-      </spdx:PackageVerificationCode>
-    </spdx:packageVerificationCode>
-    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:name>scan</spdx:name>
-    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
-</spdx:copyrightText>
-  </spdx:Package>
 </rdf:RDF>

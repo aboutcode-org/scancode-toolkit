@@ -1,21 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF
   xmlns:spdx="http://spdx.org/rdf/terms#"
-  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
-  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/unicode-b4516fad-3fe5-4b55-8c4a-2639e0da0840#SPDXRef-DOCUMENT">
-    <spdx:creationInfo>
-      <spdx:CreationInfo rdf:nodeID="Naea0c423224c42abbcb14e8a6b2a1b0d">
-        <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
-        <spdx:created>2026-12-03T09:53:27Z</spdx:created>
-        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
-      </spdx:CreationInfo>
-    </spdx:creationInfo>
-    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/unicode-b4516fad-3fe5-4b55-8c4a-2639e0da0840#LicenseRef-scancode-agere-bsd">
-        <spdx:extractedText> * SOFTWARE LICENSE
+  <spdx:Package rdf:about="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#SPDXRef-001">
+    <spdx:relationship>
+      <spdx:Relationship rdf:nodeID="Nda88661bd5ef432aa3b48bd1d47bc283">
+        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+        <spdx:relatedSpdxElement>
+          <spdx:File rdf:about="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#SPDXRef-1">
+            <spdx:checksum>
+              <spdx:Checksum rdf:nodeID="N6c454c1271094d44be2341cb4d36b32b">
+                <spdx:checksumValue>3903b654c47ea95203567230d72093ad1c5c4b90</spdx:checksumValue>
+                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+              </spdx:Checksum>
+            </spdx:checksum>
+            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:fileName>./et131x.h</spdx:fileName>
+            <spdx:licenseInfoInFile>
+              <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd">
+                <rdfs:comment>See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE
+</rdfs:comment>
+                <spdx:licenseId>LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd</spdx:licenseId>
+                <spdx:name>Agere BSD</spdx:name>
+                <spdx:extractedText> * SOFTWARE LICENSE
  *
  * This software is provided subject to the following terms and conditions,
  * which you should read carefully before using the software.  Using this
@@ -55,14 +64,30 @@
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
  * DAMAGE.</spdx:extractedText>
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
-</rdfs:comment>
-        <spdx:name>Agere BSD</spdx:name>
-        <spdx:licenseId>LicenseRef-scancode-agere-bsd</spdx:licenseId>
-      </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
+              </spdx:ExtractedLicensingInfo>
+            </spdx:licenseInfoInFile>
+            <spdx:copyrightText>Copyright (c) 2005 Agere Systems Inc.
+Copyright (c) 2005 Agere Systems Inc.
+</spdx:copyrightText>
+          </spdx:File>
+        </spdx:relatedSpdxElement>
+      </spdx:Relationship>
+    </spdx:relationship>
+    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd"/>
+    <spdx:packageVerificationCode>
+      <spdx:PackageVerificationCode rdf:nodeID="Ne836ae2fbffc46979ca1db524f470e1d">
+        <spdx:packageVerificationCodeValue>ce09fd939153fe02b82fefb764381ba40234e6ca</spdx:packageVerificationCodeValue>
+      </spdx:PackageVerificationCode>
+    </spdx:packageVerificationCode>
+    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
+    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+    <spdx:name>unicode</spdx:name>
+    <spdx:copyrightText>Copyright (c) 2005 Agere Systems Inc.
+</spdx:copyrightText>
+  </spdx:Package>
+  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#SPDXRef-DOCUMENT">
     <rdfs:comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -70,41 +95,16 @@ for any legal advice.
 ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</rdfs:comment>
+    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
+    <spdx:creationInfo>
+      <spdx:CreationInfo rdf:nodeID="Nd395066a690c4b39ba370d513bd37db6">
+        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
+        <spdx:created>2026-12-09T22:22:26Z</spdx:created>
+        <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
+      </spdx:CreationInfo>
+    </spdx:creationInfo>
+    <spdx:hasExtractedLicensingInfo rdf:resource="http://spdx.org/spdxdocs/unicode-5ec23cdf-bc0a-4f31-8beb-260ec8ffbe26#LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd"/>
+    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
+    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
   </spdx:SpdxDocument>
-  <spdx:Package rdf:about="http://spdx.org/spdxdocs/unicode-b4516fad-3fe5-4b55-8c4a-2639e0da0840#SPDXRef-001">
-    <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="N5c80b993333249fdb94f02c2fa63a253">
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
-        <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/unicode-b4516fad-3fe5-4b55-8c4a-2639e0da0840#SPDXRef-1">
-            <spdx:copyrightText>Copyright (c) 2005 Agere Systems Inc.
-Copyright (c) 2005 Agere Systems Inc.
-</spdx:copyrightText>
-            <spdx:fileName>./et131x.h</spdx:fileName>
-            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-agere-bsd"/>
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="N064dce68716a487ab4c5936661647f49">
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-                <spdx:checksumValue>3903b654c47ea95203567230d72093ad1c5c4b90</spdx:checksumValue>
-              </spdx:Checksum>
-            </spdx:checksum>
-          </spdx:File>
-        </spdx:relatedSpdxElement>
-      </spdx:Relationship>
-    </spdx:relationship>
-    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:copyrightText>Copyright (c) 2005 Agere Systems Inc.
-</spdx:copyrightText>
-    <spdx:packageVerificationCode>
-      <spdx:PackageVerificationCode rdf:nodeID="N31d53230326645c498f8845ac254536c">
-        <spdx:packageVerificationCodeValue>ce09fd939153fe02b82fefb764381ba40234e6ca</spdx:packageVerificationCodeValue>
-      </spdx:PackageVerificationCode>
-    </spdx:packageVerificationCode>
-    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-agere-bsd"/>
-    <spdx:name>unicode</spdx:name>
-    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
-    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-  </spdx:Package>
 </rdf:RDF>

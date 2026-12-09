@@ -13,12 +13,12 @@ comment: 'Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARR
 
   SPDX License List: 3.28'
 creationInfo:
-  created: '2026-12-03T09:53:11Z'
+  created: '2026-12-09T22:22:04Z'
   creators:
   - 'Tool: scancode-toolkit 33.0.0'
   licenseListVersion: '3.28'
 dataLicense: CC0-1.0
-documentNamespace: http://spdx.org/spdxdocs/scan-a8f8384e-ec22-4dba-95a0-6ee50cfcc0e7
+documentNamespace: http://spdx.org/spdxdocs/scan-aa97284a-ee9a-4632-9ad7-865aa4418df8
 files:
 - SPDXID: SPDXRef-2
   checksums:
@@ -30,13 +30,11 @@ files:
   fileName: ./scan/NOTICE
   licenseConcluded: NOASSERTION
   licenseInfoInFiles:
-  - Apache-2.0
-  - LicenseRef-scancode-scancode-acknowledgment
-  - CC0-1.0
-  - LicenseRef-scancode-other-permissive
-  - LicenseRef-scancode-other-copyleft
+  - Apache-2.0 AND LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+    AND CC0-1.0 AND LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+    AND LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 hasExtractedLicensingInfos:
-- comment: 'See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+- comment: 'See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE
 
     '
   extractedText: "Software license\n================\n\nCopyright (c) 2017 nexB Inc.\
@@ -72,9 +70,9 @@ hasExtractedLicensingInfos:
     \ (e.g. for license detection) that are dedicated\nto the Public Domain using\
     \ the Creative Commons CC0 1.0 Universal (CC0 1.0)\nPublic Domain Dedication:\
     \ http://creativecommons.org/publicdomain/zero/1.0/"
-  licenseId: LicenseRef-scancode-scancode-acknowledgment
+  licenseId: LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1
   name: ScanCode acknowledgment
-- comment: 'See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
+- comment: 'See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE
 
     '
   extractedText: "Software license\n================\n\nCopyright (c) 2017 nexB Inc.\
@@ -110,9 +108,9 @@ hasExtractedLicensingInfos:
     \ (e.g. for license detection) that are dedicated\nto the Public Domain using\
     \ the Creative Commons CC0 1.0 Universal (CC0 1.0)\nPublic Domain Dedication:\
     \ http://creativecommons.org/publicdomain/zero/1.0/"
-  licenseId: LicenseRef-scancode-other-permissive
+  licenseId: LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1
   name: Other Permissive Licenses
-- comment: 'See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+- comment: 'See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE
 
     '
   extractedText: "Software license\n================\n\nCopyright (c) 2017 nexB Inc.\
@@ -148,7 +146,7 @@ hasExtractedLicensingInfos:
     \ (e.g. for license detection) that are dedicated\nto the Public Domain using\
     \ the Creative Commons CC0 1.0 Universal (CC0 1.0)\nPublic Domain Dedication:\
     \ http://creativecommons.org/publicdomain/zero/1.0/"
-  licenseId: LicenseRef-scancode-other-copyleft
+  licenseId: LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
   name: Other Copyleft Licenses
 name: SPDX Document created by ScanCode Toolkit
 packages:
@@ -163,9 +161,9 @@ packages:
   licenseInfoFromFiles:
   - Apache-2.0
   - CC0-1.0
-  - LicenseRef-scancode-other-copyleft
-  - LicenseRef-scancode-other-permissive
-  - LicenseRef-scancode-scancode-acknowledgment
+  - LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+  - LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+  - LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1
   name: scan
   packageVerificationCode:
     packageVerificationCodeValue: b49eeefd776fb76555378d07fd05d986a249a2b3

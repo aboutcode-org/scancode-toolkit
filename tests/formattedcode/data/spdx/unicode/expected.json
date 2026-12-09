@@ -2,7 +2,7 @@
     "SPDXID": "SPDXRef-DOCUMENT",
     "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
     "creationInfo": {
-        "created": "2026-12-03T09:53:35Z",
+        "created": "2026-12-09T22:22:39Z",
         "creators": [
             "Tool: scancode-toolkit 33.0.0"
         ],
@@ -11,15 +11,15 @@
     "dataLicense": "CC0-1.0",
     "hasExtractedLicensingInfos": [
         {
-            "comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE\n",
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE\n",
             "extractedText": " * SOFTWARE LICENSE\n *\n * This software is provided subject to the following terms and conditions,\n * which you should read carefully before using the software.  Using this\n * software indicates your acceptance of these terms and conditions.  If you do\n * not agree with these terms and conditions, do not use the software.\n *\n * Copyright \u00a9 2005 Agere Systems Inc.\n * All rights reserved.\n *\n * Redistribution and use in source or binary forms, with or without\n * modifications, are permitted provided that the following conditions are met:\n *\n * . Redistributions of source code must retain the above copyright notice, this\n *    list of conditions and the following Disclaimer as comments in the code as\n *    well as in the documentation and/or other materials provided with the\n *    distribution.\n *\n * . Redistributions in binary form must reproduce the above copyright notice,\n *    this list of conditions and the following Disclaimer in the documentation\n *    and/or other materials provided with the distribution.\n *\n * . Neither the name of Agere Systems Inc. nor the names of the contributors\n *    may be used to endorse or promote products derived from this software\n *    without specific prior written permission.\n *\n * Disclaimer\n *\n * THIS SOFTWARE IS PROVIDED \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES,\n * INCLUDING, BUT NOT LIMITED TO, INFRINGEMENT AND THE IMPLIED WARRANTIES OF\n * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  ANY\n * USE, MODIFICATION OR DISTRIBUTION OF THIS SOFTWARE IS SOLELY AT THE USERS OWN\n * RISK. IN NO EVENT SHALL AGERE SYSTEMS INC. OR CONTRIBUTORS BE LIABLE FOR ANY\n * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\n * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND\n * ON ANY THEORY OF LIABILITY, INCLUDING, BUT NOT LIMITED TO, CONTRACT, STRICT\n * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT\n * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH\n * DAMAGE.",
-            "licenseId": "LicenseRef-scancode-agere-bsd",
+            "licenseId": "LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd",
             "name": "Agere BSD"
         }
     ],
     "name": "SPDX Document created by ScanCode Toolkit",
     "spdxVersion": "SPDX-2.2",
-    "documentNamespace": "http://spdx.org/spdxdocs/unicode-1e1f15ec-ab0b-429c-b80d-60ae4f6c9097",
+    "documentNamespace": "http://spdx.org/spdxdocs/unicode-0506b76f-1d22-4ad3-be01-258a8988f126",
     "packages": [
         {
             "SPDXID": "SPDXRef-001",
@@ -29,7 +29,7 @@
             "licenseConcluded": "NOASSERTION",
             "licenseDeclared": "NOASSERTION",
             "licenseInfoFromFiles": [
-                "LicenseRef-scancode-agere-bsd"
+                "LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd"
             ],
             "name": "unicode",
             "packageVerificationCode": {
@@ -50,7 +50,7 @@
             "fileName": "./et131x.h",
             "licenseConcluded": "NOASSERTION",
             "licenseInfoInFiles": [
-                "LicenseRef-scancode-agere-bsd"
+                "LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd"
             ]
         }
     ],
