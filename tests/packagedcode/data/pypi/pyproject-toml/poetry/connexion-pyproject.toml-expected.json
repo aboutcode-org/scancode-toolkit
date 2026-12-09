@@ -2,7 +2,7 @@
   {
     "type": "pypi",
     "namespace": null,
-    "name": "sphinxemoji",
+    "name": "connexion",
     "version": "3.0.dev0",
     "qualifiers": {},
     "subpath": null,
@@ -434,6 +434,6 @@
     "repository_download_url": "https://pypi.org/packages/source/c/connexion/connexion-3.0.dev0.tar.gz",
     "api_data_url": "https://pypi.org/pypi/connexion/3.0.dev0/json",
     "datasource_id": "pypi_poetry_pyproject_toml",
-    "purl": "pkg:pypi/sphinxemoji@3.0.dev0"
+    "purl": "pkg:pypi/connexion@3.0.dev0"
   }
 ]
