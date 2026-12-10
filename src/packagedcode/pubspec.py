@@ -37,6 +37,12 @@ SSH_GIT_URL_PATTERN = re.compile(r"^[^@/:]+@[^/:]+:.+$")
 # FIXME: warnings reported here DO NOT work. We should have a better way
 
 
+# As per https://dart.dev/tools/pub/dependencies#sdk-packages
+# Currently, Flutter is the only SDK that is supported.
+SUPPORTED_FLUTTER_SDKS = {
+    "flutter" : "pkg:github/flutter/flutter",
+}
+
 class BaseDartPubspecHandler(models.DatafileHandler):
 
     @classmethod
@@ -115,13 +121,18 @@ def collect_locks(locks_data):
         sdks:
           dart: ">=2.12.0 <3.0.0"
     """
-    # FIXME: we treat all as nno optioanl for now
+    # FIXME: we treat all as nno optional for now
     sdks = locks_data.get('sdks') or {}
     # SDK is provided by local Dart/Flutter runtime environment (similar to python_requires in setup.cfg)
 
+    official_pub_index = ['https://pub.dartlang.org', 'https://pub.dev']
     packages = locks_data.get('packages') or {}
     for name, details in packages.items():
+        purl = None
+        dname = None
+        durl = ""
         version = details.get('version')
+        dsource = details.get('source')
 
         # FIXME: see  https://github.com/dart-lang/pub/blob/2a08832e0b997ff92de65571b6d79a9b9099faa0/lib/src/lock_file.dart#L344
         #     transitive, direct main, direct dev, direct overridden.
@@ -136,22 +147,21 @@ def collect_locks(locks_data):
         desc = details.get('description') or {}
         known_desc = isinstance(desc, dict)
 
+        if known_desc:
+            dname = desc.get('name')
+            durl = desc.get('url', "").rstrip('/')
+
         # issue a warning for unknown data structure
         warn = False
         if not known_desc:
             if not (isinstance(desc, str) and desc == 'flutter'):
                 warn = True
-        else:
-            dname = desc.get('name')
-            durl = desc.get('url')
-            dsource = details.get('source')
-
-            if (
-                (dname and dname != name)
-                or (durl and durl != 'https://pub.dartlang.org')
-                or (dsource and dsource not in ['hosted', 'sdk', ])
-            ):
-                warn = True
+        elif (
+            (dname and dname != name)
+            or (durl and durl not in official_pub_index)
+            or (dsource and dsource not in ['hosted', 'sdk', 'git', 'path'])
+        ):
+            warn = True
 
         if warn:
             warnings.warn(
@@ -160,14 +170,31 @@ def collect_locks(locks_data):
                 stacklevel=1,
             )
 
-        if dep := build_dep(
-            name,
-            version,
+        if dsource == 'hosted':
+            qualifiers = {'repository_url': durl} if durl not in official_pub_index else {}
+            purl= PackageURL(
+                type=DartPubspecYamlHandler.default_package_type,
+                name=dname or name,
+                qualifiers=qualifiers,
+            )
+        elif dsource == 'git':
+            purl = get_purl_from_git_url(durl)
+        elif dsource == 'sdk' and desc in SUPPORTED_FLUTTER_SDKS:
+            purl = PackageURL.from_string(SUPPORTED_FLUTTER_SDKS[desc])
+
+        if not purl:
+            continue
+
+        purl = PackageURL(**{**purl.to_dict(), 'version': version})
+        yield models.DependentPackage(
+            purl=purl.to_string(),
+            extracted_requirement=version,
             scope=scope,
             is_runtime=is_runtime,
-            is_optional=False,
-        ):
-            yield dep
+            is_pinned=True,
+            extra_data=details,
+        )
+
 
 
 def collect_deps(data, dependency_field_name, is_runtime=True, is_optional=False):
