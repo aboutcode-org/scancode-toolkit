@@ -1143,6 +1143,16 @@ class TestMatchAccuracyWithFullIndex(FileBasedTesting):
         matched_text = matches[0].matched_text(whole_lines=False, _usecache=False)
         assert matched_text == 'Licensed under the GPL 2.0 license.'
 
+    def test_detect_licenses_with_approximate_false(self):
+        from licensedcode.detection import detect_licenses
+
+        approx_doc = self.get_test_loc('approx/mit/mit4.c')
+        detections_with_approx = list(detect_licenses(location=approx_doc, approximate=True))
+        assert [d.license_expression for d in detections_with_approx] == ['mit']
+
+        detections_without_approx = list(detect_licenses(location=approx_doc, approximate=False))
+        assert detections_without_approx == []
+
 
 class TestMatchBinariesWithFullIndex(FileBasedTesting):
     test_data_dir = TEST_DATA_DIR

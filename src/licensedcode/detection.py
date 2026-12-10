@@ -2197,6 +2197,7 @@ def detect_licenses(
     post_scan=False,
     package_license=False,
     unknown_licenses=False,
+    approximate=True,
     min_score=0,
     deadline=sys.maxsize,
     as_expression=False,
@@ -2214,6 +2215,9 @@ def detect_licenses(
 
     If this function is called within the package license detection,
     `package_license` is `True`, to enable package license specific heuristics.
+
+    If `approximate` is True, perform approximate sequence matching as a last
+    matching step. Otherwise, only perform hash, exact, and expression matching.
     """
     if location and query_string:
         raise Exception("Only one of location or query_string should be provided")
@@ -2232,6 +2236,7 @@ def detect_licenses(
         min_score=min_score,
         deadline=deadline,
         as_expression=as_expression,
+        approximate=approximate,
         unknown_licenses=unknown_licenses,
         **kwargs,
     )

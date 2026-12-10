@@ -141,7 +141,17 @@ class LicenseScanner(ScanPlugin):
             required_options=['license'],
             help='[EXPERIMENTAL] Detect unknown licenses. ',
             help_group=SCAN_OPTIONS_GROUP,
-        )
+        ),
+
+        PluggableCommandLineOption(
+            ('--license-no-sequence',),
+            is_flag=True,
+            default=False,
+            required_options=['license'],
+            help='Disable approximate sequence matching in license detection. '
+                 'Only exact, hash, and SPDX expression matches are used.',
+            help_group=SCAN_OPTIONS_GROUP,
+        ),
     ]
 
     def is_enabled(self, license, **kwargs):  # NOQA
@@ -166,6 +176,7 @@ class LicenseScanner(ScanPlugin):
         license_diagnostics=False,
         license_url_template=SCANCODE_LICENSEDB_URL,
         unknown_licenses=False,
+        license_no_sequence=False,
         **kwargs
     ):
 
@@ -177,6 +188,7 @@ class LicenseScanner(ScanPlugin):
             license_diagnostics=license_diagnostics,
             license_url_template=license_url_template,
             unknown_licenses=unknown_licenses,
+            approximate=not license_no_sequence,
         )
 
     def process_codebase(self, codebase, license_text=False, license_diagnostics=False, license_text_diagnostics=False, **kwargs):

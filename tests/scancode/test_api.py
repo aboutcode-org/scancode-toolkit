@@ -144,3 +144,31 @@ class TestAPI(FileBasedTesting):
         assert results['detected_license_expression'] == 'mit'
         assert results['license_detections'][0]['matches'][0]['start_line'] == 2
         assert results['license_detections'][0]['matches'][0]['end_line'] == 4
+
+    def test_get_licenses_with_approximate_false(self):
+        exact_file = self.get_test_loc('api/license/apache-1.0.txt')
+        exact_results = api.get_licenses(exact_file, approximate=False)
+        assert (
+            exact_results['detected_license_expression']
+            == 'apache-1.0 AND (gpl-2.0 WITH linux-syscall-exception-gpl OR linux-openib)'
+        )
+
+        approx_file = self.get_temp_file('approx_mit.txt')
+        with open(approx_file, 'w') as tf:
+            tf.write(
+                'Permission "added text" is hereby granted, free of charge, to any person obtaining a copy\n'
+                'of this software and associated documentation files (the "Software"), to deal\n'
+                'in the Software without restriction, including without limitation the rights\n'
+                'to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n'
+                'copies of the Software, and to permit persons to whom the Software is\n'
+                'furnished to do so, subject to the following conditions:\n'
+                'The above copyright "added text" notice and this permission notice shall be included in\n'
+                'all copies or substantial portions of the Software.\n'
+            )
+
+        with_approx = api.get_licenses(approx_file, approximate=True)
+        assert with_approx['detected_license_expression'] == 'mit'
+
+        without_approx = api.get_licenses(approx_file, approximate=False)
+        assert without_approx['detected_license_expression'] is None
+        assert without_approx['license_detections'] == []
