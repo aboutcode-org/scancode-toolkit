@@ -181,8 +181,9 @@ def collect_locks(locks_data):
             purl = get_purl_from_git_url(durl)
         elif dsource == 'sdk' and desc in SUPPORTED_FLUTTER_SDKS:
             purl = PackageURL.from_string(SUPPORTED_FLUTTER_SDKS[desc])
-
-        if not purl:
+        elif dsource == 'path':
+            purl= PackageURL(type='generic', name=name)
+        else:
             continue
 
         purl = PackageURL(**{**purl.to_dict(), 'version': version})
@@ -232,26 +233,29 @@ def build_dep(name, constraint, scope, is_runtime=True, is_optional=False):
     # TODO: these can be more complex for SDKs
     # https://dart.dev/tools/pub/dependencies#dependency-sources
 
-    default_repo_url = "https://pub.dev"
-    pkg_type = "pub"
+    default_repo_url = 'https://pub.dev'
+    pkg_type = 'pub'
     pkg_namespace = None
     pkg_name = name
     pkg_version_exp = None
     pkg_qualifiers = {}
     pkg_subpath = None
+    extra_data = {}
 
-    if isinstance(constraint, dict) and "path" in constraint:
+    if isinstance(constraint, dict) and 'path' in constraint:
         # https://dart.dev/tools/pub/dependencies#path-packages
         # you cannot upload a package to the pub.dev site if
         # it has any path dependencies in its pubspec.
-        return
+        pkg_type = 'generic'
+        pkg_version_exp = ''
+        extra_data = constraint
 
-    elif isinstance(constraint, dict) and "sdk" in constraint:
+    elif isinstance(constraint, dict) and 'sdk' in constraint:
         # {'sdk': 'flutter'} type of deps....
         # which is a wart that we keep as a requirement
         pkg_version_exp = ", ".join(": ".join([k, str(v)]) for k, v in constraint.items())
 
-    elif isinstance(constraint, dict) and "hosted" in constraint:
+    elif isinstance(constraint, dict) and 'hosted' in constraint:
         # A hosted package can be declared in following ways:
         # transmogrify:
         #     hosted: https://some-package-server.com
@@ -264,17 +268,17 @@ def build_dep(name, constraint, scope, is_runtime=True, is_optional=False):
         #         url: https://some-package-server.com
         #     version: ^1.4.0
 
-        hosted = constraint.get("hosted")
+        hosted = constraint.get('hosted')
         hosted_repo_url = hosted
-        pkg_version_exp = constraint.get("version", "")
-        if isinstance(hosted, dict) and "url" in hosted:
-            hosted_repo_url = hosted.get("url")
-            pkg_name = hosted.get("name", pkg_name)
+        pkg_version_exp = constraint.get('version', '')
+        if isinstance(hosted, dict) and 'url' in hosted:
+            hosted_repo_url = hosted.get('url')
+            pkg_name = hosted.get('name', pkg_name)
 
         if isinstance(hosted_repo_url, str) and not hosted_repo_url.startswith(default_repo_url):
-            pkg_qualifiers["repository_url"]=hosted_repo_url
+            pkg_qualifiers['repository_url']=hosted_repo_url
 
-    elif isinstance(constraint, dict) and "git" in constraint:
+    elif isinstance(constraint, dict) and 'git' in constraint:
         # Git package can be declared in following ways:
         # kittens:
         #     git: https://github.com/munificent/kittens.git
@@ -291,19 +295,19 @@ def build_dep(name, constraint, scope, is_runtime=True, is_optional=False):
         #     git:
         #         url: git@github.com:munificent/cats.git
         #         path: path/to/kittens
-        git_pkg = constraint.get("git")
-        pkg_version_exp = constraint.get("version", "")
-        git_url = git_pkg.get("url") if isinstance(git_pkg, dict) else git_pkg
+        git_pkg = constraint.get('git')
+        pkg_version_exp = constraint.get('version', '')
+        git_url = git_pkg.get('url') if isinstance(git_pkg, dict) else git_pkg
         base_purl = get_purl_from_git_url(git_url)
         if not base_purl:
             return
 
-        pkg_subpath = git_pkg.get("path") if isinstance(git_pkg, dict) else None
+        pkg_subpath = git_pkg.get('path') if isinstance(git_pkg, dict) else None
         pkg_type = base_purl.type
         pkg_namespace = base_purl.namespace
         pkg_name = base_purl.name
-    elif isinstance(constraint, dict) and "version" in constraint:
-        pkg_version_exp = constraint.get("version", "")
+    elif isinstance(constraint, dict) and 'version' in constraint:
+        pkg_version_exp = constraint.get('version', '')
     else:
         # A flat package dependency
         # dependencies:
@@ -338,6 +342,7 @@ def build_dep(name, constraint, scope, is_runtime=True, is_optional=False):
         is_runtime=is_runtime,
         is_optional=is_optional,
         is_pinned=is_pinned,
+        extra_data=extra_data,
     )
     return dep
 

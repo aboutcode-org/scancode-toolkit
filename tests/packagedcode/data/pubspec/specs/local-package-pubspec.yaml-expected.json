@@ -42,6 +42,19 @@
     },
     "dependencies": [
       {
+        "purl": "pkg:generic/transmogrify",
+        "extracted_requirement": "",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "path": "/Users/me/transmogrify"
+        }
+      },
+      {
         "purl": "pkg:pub/transmogrify2",
         "extracted_requirement": "^1.4.0",
         "scope": "dev_dependencies",

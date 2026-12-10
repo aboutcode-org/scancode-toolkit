@@ -665,6 +665,25 @@
         }
       },
       {
+        "purl": "pkg:generic/pub_dartdoc_data@0.0.0",
+        "extracted_requirement": "0.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": "../pub_dartdoc_data",
+            "relative": true
+          },
+          "source": "path",
+          "version": "0.0.0"
+        }
+      },
+      {
         "purl": "pkg:pub/pub_semver@2.0.0",
         "extracted_requirement": "2.0.0",
         "scope": "transitive",
