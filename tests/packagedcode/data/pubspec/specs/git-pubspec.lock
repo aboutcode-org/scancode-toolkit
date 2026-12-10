@@ -7,7 +7,7 @@ packages:
       path: "."
       ref: HEAD
       resolved-ref: "2db1f6fcf18a4e91c70b3d42f9a6e815c4d2b709"
-      url: "https://codeberg.org"
+      url: "https://codeberg.org/ridley/DObjects.git"
     source: git
     version: "1.0.0"
   equatable:
@@ -16,7 +16,7 @@ packages:
       path: "."
       ref: "release/v3.0.0"
       resolved-ref: "7e4a92c1b08d53f6a19c4e82d7b503f91e6a2c48"
-      url: "https://github.com"
+      url: "https://github.com/felangel/equatable.git"
     source: git
     version: "3.0.0"
   flutter_bloc:
@@ -34,7 +34,7 @@ packages:
       path: "."
       resolved-ref: "4b8d27e9f13c60a5d82e4b71c9a05f38e2d61b94"
       tag-pattern: "v{{version}}"
-      url: "https://github.com"
+      url: "https://github.com/OpenFlutter/flutter_screenutil.git"
     source: git
     version: "5.9.0"
   flutter_spinkit:
@@ -43,7 +43,7 @@ packages:
       path: "."
       ref: HEAD
       resolved-ref: "a5e193c8d47b20f6e93a5c81b4d70e29f6a83c15"
-      url: "https://github.com"
+      url: "https://github.com/jogboms/flutter_spinkit.git"
     source: git
     version: "5.2.2"
   get:
@@ -70,7 +70,7 @@ packages:
       path: "packages/riverpod"
       ref: HEAD
       resolved-ref: "3a7e91b5d28c46f0e91a3d75b8c24f69e0a51d83"
-      url: "https://github.com"
+      url: "https://github.com/rrousselGit/riverpod.git"
     source: git
     version: "3.0.0"
   uuid:

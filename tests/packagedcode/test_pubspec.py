@@ -58,6 +58,12 @@ class TestPubspecDatadriven(PackageTester):
         package_data = pubspec.DartPubspecYamlHandler.parse(test_loc)
         self.check_packages_data(package_data, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_yaml_git_package_lock_parse(self):
+        test_loc = self.get_test_loc('pubspec/specs/git-pubspec.lock')
+        expected_loc = self.get_test_loc('pubspec/specs/git-pubspec.lock-expected.json')
+        package_data = pubspec.DartPubspecLockHandler.parse(test_loc)
+        self.check_packages_data(package_data, expected_loc, regen=REGEN_TEST_FIXTURES)
+
 def pub_tester(location,):
     manifests = []
     for package_data in pubspec.DartPubspecYamlHandler.parse(location):
