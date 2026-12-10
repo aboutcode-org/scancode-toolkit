@@ -10,22 +10,20 @@ executables:
   generate:
 
 dependencies:
-  transmogrify:
+  design_system:
     hosted:
-      name: transmogrify
-      url: https://some-package-server.com
-    version: ^1.4.0
-  transmogrify2:
+      url: https://publy.dev/o/acme
+    version: ^3.0.0
+  shared_preferences:
     hosted:
-      name: transmogrify2
+      name: shared_preferences
     version: ^1.4.0
-  foobar:
-    hosted: https://some-package-server.com
+  auth_middleware:
+    hosted: https://publy.dev/o/acme
     version: ^1.4.0
-  foobar2:
-    hosted: https://some-package-server.com
-  foobar3:
-    version: ^1.4.0
-
+  url_launcher:
+    hosted: https://publy.dev/o/acme
+  sqflite:
+    version: ^2.4.6
 
 dev_dependencies:

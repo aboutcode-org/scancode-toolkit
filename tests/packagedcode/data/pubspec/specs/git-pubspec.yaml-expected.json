@@ -42,7 +42,7 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:github/aboutcode-org/blue_mango",
+        "purl": "pkg:github/aboutcode-data/blue_mango",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -53,7 +53,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/swift_panda",
+        "purl": "pkg:github/aboutcode-data/swift_panda",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -64,7 +64,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/cosmic_leaf",
+        "purl": "pkg:github/aboutcode-data/cosmic_leaf",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -75,7 +75,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/magic_cactus",
+        "purl": "pkg:github/aboutcode-data/magic_cactus",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -86,7 +86,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/happy_pixel",
+        "purl": "pkg:github/aboutcode-data/happy_pixel",
         "extracted_requirement": "^2.0.1",
         "scope": "dependencies",
         "is_runtime": true,
@@ -97,7 +97,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/silent_comet",
+        "purl": "pkg:github/aboutcode-data/silent_comet",
         "extracted_requirement": "^5.0.1",
         "scope": "dependencies",
         "is_runtime": true,
@@ -108,7 +108,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/neon_turtle#path/to/neon_turtle",
+        "purl": "pkg:github/aboutcode-data/neon_turtle#path/to/neon_turtle",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -119,7 +119,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:github/aboutcode-org/fuzzy_orbit#path/to/fuzzy_orbit",
+        "purl": "pkg:github/aboutcode-data/fuzzy_orbit#path/to/fuzzy_orbit",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -130,7 +130,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:git/random-git.com/aboutcode-org/group/tiny_dragon",
+        "purl": "pkg:git/random-git.com/aboutcode-data/group/tiny_dragon",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -141,7 +141,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:git/random-git.com/aboutcode-org/swift_panda",
+        "purl": "pkg:git/random-git.com/aboutcode-data/swift_panda",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -152,7 +152,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:git/some-git.com/aboutcode-org/crystal_wolf#path/to/crystal_wolf",
+        "purl": "pkg:git/some-git.com/aboutcode-data/crystal_wolf#path/to/crystal_wolf",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,

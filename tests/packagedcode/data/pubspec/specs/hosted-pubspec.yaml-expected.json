@@ -42,7 +42,18 @@
     },
     "dependencies": [
       {
-        "purl": "pkg:pub/transmogrify?repository_url=https://some-package-server.com",
+        "purl": "pkg:pub/design_system?repository_url=https://publy.dev/o/acme",
+        "extracted_requirement": "^3.0.0",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pub/shared_preferences",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -53,7 +64,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pub/transmogrify2",
+        "purl": "pkg:pub/auth_middleware?repository_url=https://publy.dev/o/acme",
         "extracted_requirement": "^1.4.0",
         "scope": "dependencies",
         "is_runtime": true,
@@ -64,18 +75,7 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pub/foobar?repository_url=https://some-package-server.com",
-        "extracted_requirement": "^1.4.0",
-        "scope": "dependencies",
-        "is_runtime": true,
-        "is_optional": false,
-        "is_pinned": false,
-        "is_direct": true,
-        "resolved_package": {},
-        "extra_data": {}
-      },
-      {
-        "purl": "pkg:pub/foobar2?repository_url=https://some-package-server.com",
+        "purl": "pkg:pub/url_launcher?repository_url=https://publy.dev/o/acme",
         "extracted_requirement": "",
         "scope": "dependencies",
         "is_runtime": true,
@@ -86,8 +86,8 @@
         "extra_data": {}
       },
       {
-        "purl": "pkg:pub/foobar3",
-        "extracted_requirement": "^1.4.0",
+        "purl": "pkg:pub/sqflite",
+        "extracted_requirement": "^2.4.6",
         "scope": "dependencies",
         "is_runtime": true,
         "is_optional": false,
