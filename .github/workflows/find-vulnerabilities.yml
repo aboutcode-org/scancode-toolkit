@@ -28,15 +28,15 @@ jobs:
         with:
           path: scancode-inputs
           sparse-checkout: |
-            requirements.txt
-            requirements-linux.txt
-            requirements-native.txt
-            pyproject.toml
-            pyproject-scancode-toolkit.toml
-            pyproject-scancode-toolkit-mini.toml
-            pyproject-commoncode.toml
-            pyproject-licensedcode-data.toml
-            pyproject-licensedcode-index.toml
+            /requirements.txt
+            /requirements-linux.txt
+            /requirements-native.txt
+            /pyproject.toml
+            /pyproject-scancode-toolkit.toml
+            /pyproject-scancode-toolkit-mini.toml
+            /pyproject-commoncode.toml
+            /pyproject-licensedcode-data.toml
+            /pyproject-licensedcode-index.toml
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
