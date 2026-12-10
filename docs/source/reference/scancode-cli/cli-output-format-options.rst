@@ -413,6 +413,15 @@ Comparing different ``json`` output formats
 ``--spdx-rdf FILE``
 -------------------
 
+    .. note::
+
+        **Applies to all SPDX output formats**:
+
+        Writing file-level SPDX requires the ``--info`` option so that each file has a SHA1
+        checksum. SPDX 2.x requires exactly one SHA1 checksum per file and does not allow
+        empty or missing checksums. If ``--info`` is not enabled, ScanCode will report an
+        error listing the affected files.
+
     `SPDX <https://spdx.org/>`_ stands for "Software Package and Data Exchange" and is an open standard
     for communicating software bill of material information (including components, licenses,
     copyrights, and security references).
