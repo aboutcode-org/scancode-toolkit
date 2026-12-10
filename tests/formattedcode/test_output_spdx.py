@@ -553,6 +553,18 @@ def test_spdx_xml_tree():
 
 
 @pytest.mark.scanslow
+def test_spdx_tv_with_license_exception_uses_with_expression():
+    # Regression test for https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+    # A license exception must not be emitted as a standalone license: it
+    # is combined with the license it applies to using WITH.
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('tv')
+    expected_file = test_env.get_test_loc('spdx/license_exception/expected.tv')
+    run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
+    check_tv_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
 def test_spdx_tv_with_unicode_license_text_does_not_fail():
     test_file = test_env.get_test_loc('spdx/unicode/et131x.h')
     result_file = test_env.get_temp_file('tv')
