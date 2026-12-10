@@ -1,0 +1,56 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
+    "creationInfo": {
+        "created": "2026-12-03T09:53:00Z",
+        "creators": [
+            "Tool: scancode-toolkit 33.0.0"
+        ],
+        "licenseListVersion": "3.28"
+    },
+    "dataLicense": "CC0-1.0",
+    "name": "SPDX Document created by ScanCode Toolkit",
+    "spdxVersion": "SPDX-2.2",
+    "documentNamespace": "http://spdx.org/spdxdocs/simple-311d8449-d682-49cc-a7a8-3eb9ef7ceb85",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-001",
+            "copyrightText": "NONE",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": true,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": [
+                "NONE"
+            ],
+            "name": "simple",
+            "packageVerificationCode": {
+                "packageVerificationCodeValue": "a83523bcfc10441aa94a575b88aa1d3269902485"
+            }
+        }
+    ],
+    "files": [
+        {
+            "SPDXID": "SPDXRef-1",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "b8a793cce3c3a4cd3a4646ddbe86edd542ed0cd8"
+                }
+            ],
+            "copyrightText": "NONE",
+            "fileName": "./test.txt",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-1",
+            "relationshipType": "CONTAINS"
+        }
+    ]
+}
