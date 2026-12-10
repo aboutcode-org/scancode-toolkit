@@ -2138,6 +2138,8 @@ PATTERNS = [
     (r'^/$', 'DASH'),
 
     (r'^to$', 'TO'),
+    # as in 2017 ~ present
+    (r'^~$', 'TO'),
 
     # Portions or parts copyright
     (r'[Pp]ortions?|[Pp]arts?$', 'PORTIONS'),
@@ -2222,6 +2224,7 @@ PATTERNS = [
     (r'^onwards,?$', 'ONWARDS'),
     # beyond is the same
     (r'^beyond,?$', 'ONWARDS'),
+    (r'^present[,.]?$', 'ONWARDS'),
 
 
     ############################################################################
@@ -2415,8 +2418,8 @@ GRAMMAR = """
     # 5 Jan 2003
     YR-RANGE: {<CDS>  <NNP>  <YR-RANGE>} #72.3
     
-    # 2024 and? onwards
-    YR-RANGE: {<YR-RANGE><CC>?<ONWARDS>}
+    # 2024 and? onwards, 2024 to present
+    YR-RANGE: {<YR-RANGE><CC|TO>?<ONWARDS>}
 
 
 #######################################

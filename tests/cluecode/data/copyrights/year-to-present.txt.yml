@@ -1,0 +1,11 @@
+what:
+  - copyrights
+  - holders
+copyrights:
+  - Copyright (c) 2024 to present, Marco Gorelli
+  - Copyright (c) 2026 to present Pydantic Services Inc. and individual contributors
+  - Copyright (c) 2020, Encode OSS Ltd.
+holders:
+  - Marco Gorelli
+  - Pydantic Services Inc. and individual contributors
+  - Encode OSS Ltd.
