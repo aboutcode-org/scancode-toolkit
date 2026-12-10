@@ -4,50 +4,44 @@ homepage: https://github.com/espresso3389/flutter_oss_licenses
 version: "1.0.1"
 
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=3.9.0 <3.15.0'
  
 executables:
   generate:
 
 dependencies:
-  blue_mango:
-    git: https://github.com/aboutcode-data/blue_mango.git
-  swift_panda:
-    git: git@github.com:aboutcode-data/swift_panda.git
-  cosmic_leaf:
+  flutter_spinkit:
+    git: https://github.com/jogboms/flutter_spinkit.git
+  get:
+    git: git@github.com:jonataslaw/getx.git
+  logger:
     git:
-      url: git@github.com:aboutcode-data/cosmic_leaf.git
-      ref: some-branch
-  magic_cactus:
+      url: git@github.com:SourceHorizon/logger.git
+      ref: 3.0.0
+  equatable:
     git:
-      url: https://github.com/aboutcode-data/magic_cactus.git
-      ref: some-branch
-  happy_pixel:
+      url: https://github.com/felangel/equatable.git
+      ref: release/v3.0.0
+  uuid:
     git:
-      url: git@github.com:aboutcode-data/happy_pixel.git
+      url: git@github.com:Daegalus/dart-uuid.git
       tag_pattern: v{{version}}
     version: ^2.0.1
-  silent_comet:
+  flutter_screenutil:
     git:
-      url: https://github.com/aboutcode-data/silent_comet.git
+      url: https://github.com/OpenFlutter/flutter_screenutil.git
       tag_pattern: v{{version}}
     version: ^5.0.1
-  neon_turtle:
+  flutter_bloc:
     git:
-      url: git@github.com:aboutcode-data/neon_turtle.git
-      path: path/to/neon_turtle
-  fuzzy_orbit:
+      url: git@github.com:felangel/bloc.git
+      path: packages/flutter_bloc
+  riverpod:
     git:
-      url: https://github.com/aboutcode-data/fuzzy_orbit.git
-      path: path/to/fuzzy_orbit
+      url: https://github.com/rrousselGit/riverpod.git
+      path: packages/riverpod
 
-  tiny_dragon:
-    git: https://random-git.com/aboutcode-data/group/tiny_dragon.git
-  golden_rocket:
-    git: git@random-git.com:aboutcode-data/swift_panda.git
-  crystal_wolf:
-    git:
-      url: https://some-git.com/aboutcode-data/crystal_wolf.git
-      path: path/to/crystal_wolf
+  d_objects:
+    git: https://codeberg.org/ridley/DObjects.git
 
 dev_dependencies:
