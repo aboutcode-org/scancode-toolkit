@@ -70,6 +70,9 @@ The following help text is displayed for ScanCode version 32.0.0:
       --license-diagnostics        In license detections, include diagnostic
                                   details to figure out the license detection
                                   post processing steps applied.
+      --license-no-sequence        Disable approximate sequence matching in
+                                  license detection. Only exact, hash, and
+                                  SPDX expression matches are used.
       --license-score INTEGER      Do not return license matches with a score
                                   lower than this score. A number between 0 and
                                   100.  [default: 0]
@@ -862,6 +865,8 @@ for ScanCode Version 32.0.0.
         help: Set the template URL used for the license reference URLs. Curly braces ({}) are replaced by the license key.
       help_group: scan options, name: unknown_licenses: --unknown-licenses
         help: [EXPERIMENTAL] Detect unknown licenses.
+      help_group: scan options, name: license_no_sequence: --license-no-sequence
+        help: Disable approximate sequence matching in license detection. Only exact, hash, and SPDX expression matches are used.
     doc:
       Scan a Resource for licenses.
 
