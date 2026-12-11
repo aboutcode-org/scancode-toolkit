@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Do not report a ``==X.*`` PyPI requirement as pinned or put the wildcard in
+  its purl version.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5621
+
 v33.0.0 - 2026-10-30
 ------------------------
 

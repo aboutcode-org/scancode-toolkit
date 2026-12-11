@@ -1648,16 +1648,27 @@ def get_resolved_purl(purl: PackageURL, specifiers: SpecifierSet):
     Check if the purl is resolved and return a ResolvedPurl.
     If the purl is resolved, update its version to the pinned version
     """
-    is_pinned = False
-    if len(specifiers) == 1:
-        specifier = list(specifiers)[0]
-        if specifier.operator in ('==', '==='):
-            is_pinned = True
-            purl = purl._replace(version=specifier.version)
+    version = get_pinned_version(specifiers)
+    if version:
+        purl = purl._replace(version=version)
     return ResolvedPurl(
         purl=purl,
-        is_pinned=is_pinned,
+        is_pinned=bool(version),
     )
+
+
+def get_pinned_version(specifiers: SpecifierSet):
+    """
+    Return the version of a single exact ``==`` or ``===`` specifier or None.
+    A ``==1.*`` wildcard is a prefix match on many versions, not a pin.
+    """
+    if not specifiers or len(specifiers) != 1:
+        return
+    specifier = list(specifiers)[0]
+    if specifier.operator == '===' or (
+        specifier.operator == '==' and not specifier.version.endswith('.*')
+    ):
+        return specifier.version
 
 
 class PipfileHandler(BaseDependencyFileHandler):
@@ -1766,9 +1777,8 @@ def get_requirements_txt_dependencies(location, include_nested=False):
     dependent_packages = []
     for req in req_file.requirements:
 
+        version = get_pinned_version(req.specifier)
         if req.name:
-            # will be None if not pinned
-            version = req.get_pinned_version
             purl = PackageURL(type='pypi', name=canonicalize_name(req.name), version=version)
 
         else:
@@ -1799,7 +1809,7 @@ def get_requirements_txt_dependencies(location, include_nested=False):
                 scope=scope,
                 is_runtime=is_runtime,
                 is_optional=is_optional,
-                is_pinned=req.is_pinned or False,
+                is_pinned=bool(version),
                 extracted_requirement=requirement,
                 extra_data=dict(
                     is_editable=req.is_editable,
@@ -2206,13 +2216,10 @@ def get_requires_dependencies(
         if specifiers:
             # SpecifierSet stringifies to comma-separated sorted Specifiers
             requirement = str(specifiers_set)
-            # are we pinned e.g. resolved? this is true if we have a single
-            # equality specifier
-            if len(specifiers) == 1:
-                specifier = list(specifiers)[0]
-                if specifier.operator in ('==', '==='):
-                    is_pinned = True
-                    purl = purl._replace(version=specifier.version)
+            version = get_pinned_version(specifiers_set)
+            if version:
+                is_pinned = True
+                purl = purl._replace(version=version)
 
         # we use the extra as scope if available
         extra = get_extra(req.marker)
