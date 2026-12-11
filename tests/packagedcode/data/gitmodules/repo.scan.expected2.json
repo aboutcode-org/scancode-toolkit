@@ -1,0 +1,144 @@
+{
+  "packages": [
+    {
+      "type": "github",
+      "namespace": "robocorp",
+      "name": "example-use",
+      "version": "5e12dcd9141b98524e8a262b8525837a7b615fd0",
+      "qualifiers": {},
+      "subpath": null,
+      "primary_language": null,
+      "description": null,
+      "release_date": null,
+      "parties": [],
+      "keywords": [],
+      "homepage_url": null,
+      "download_url": null,
+      "size": null,
+      "sha1": null,
+      "md5": null,
+      "sha256": null,
+      "sha512": null,
+      "bug_tracking_url": null,
+      "code_view_url": null,
+      "vcs_url": "git+https://github.com/robocorp/example-use-git-submodule-for-shared-code",
+      "copyright": null,
+      "holder": null,
+      "declared_license_expression": null,
+      "declared_license_expression_spdx": null,
+      "license_detections": [],
+      "other_license_expression": null,
+      "other_license_expression_spdx": null,
+      "other_license_detections": [],
+      "extracted_license_statement": null,
+      "notice_text": null,
+      "source_packages": [],
+      "is_private": false,
+      "is_virtual": false,
+      "extra_data": {},
+      "repository_homepage_url": null,
+      "repository_download_url": null,
+      "api_data_url": null,
+      "package_uid": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "datafile_paths": [
+        "example-use-git-submodule-for-shared-code/.gitmodules"
+      ],
+      "datasource_ids": [
+        "git_submodules"
+      ],
+      "purl": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0"
+    }
+  ],
+  "dependencies": [
+    {
+      "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
+      "extracted_requirement": "",
+      "scope": "submodule",
+      "is_runtime": true,
+      "is_optional": false,
+      "is_pinned": true,
+      "is_direct": true,
+      "resolved_package": {},
+      "extra_data": {},
+      "dependency_uid": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "for_package_uid": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758",
+      "datafile_path": "example-use-git-submodule-for-shared-code/.gitmodules",
+      "datasource_id": "git_submodules"
+    }
+  ],
+  "files": [
+    {
+      "path": "example-use-git-submodule-for-shared-code",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "example-use-git-submodule-for-shared-code/.gitmodules",
+      "type": "file",
+      "package_data": [
+        {
+          "type": "github",
+          "namespace": "robocorp",
+          "name": "example-use",
+          "version": "5e12dcd9141b98524e8a262b8525837a7b615fd0",
+          "qualifiers": {},
+          "subpath": null,
+          "primary_language": null,
+          "description": null,
+          "release_date": null,
+          "parties": [],
+          "keywords": [],
+          "homepage_url": null,
+          "download_url": null,
+          "size": null,
+          "sha1": null,
+          "md5": null,
+          "sha256": null,
+          "sha512": null,
+          "bug_tracking_url": null,
+          "code_view_url": null,
+          "vcs_url": "git+https://github.com/robocorp/example-use-git-submodule-for-shared-code",
+          "copyright": null,
+          "holder": null,
+          "declared_license_expression": null,
+          "declared_license_expression_spdx": null,
+          "license_detections": [],
+          "other_license_expression": null,
+          "other_license_expression_spdx": null,
+          "other_license_detections": [],
+          "extracted_license_statement": null,
+          "notice_text": null,
+          "source_packages": [],
+          "file_references": [],
+          "is_private": false,
+          "is_virtual": false,
+          "extra_data": {},
+          "dependencies": [
+            {
+              "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
+              "extracted_requirement": "",
+              "scope": "submodule",
+              "is_runtime": true,
+              "is_optional": false,
+              "is_pinned": true,
+              "is_direct": true,
+              "resolved_package": {},
+              "extra_data": {}
+            }
+          ],
+          "repository_homepage_url": null,
+          "repository_download_url": null,
+          "api_data_url": null,
+          "datasource_id": "git_submodules",
+          "purl": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0"
+        }
+      ],
+      "for_packages": [
+        "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0?uuid=fixed-uid-done-for-testing-5642512d1758"
+      ],
+      "scan_errors": []
+    }
+  ]
+}
