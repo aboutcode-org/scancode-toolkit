@@ -505,6 +505,23 @@ class TestPipRequirementsFileHandler(PackageTester):
         expected_loc = self.get_test_loc('pypi/requirements_txt/pinned/output.expected.json')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_dependency_file_wildcard_is_not_pinned(self):
+        test_file = self.get_test_loc('pypi/requirements_txt/wildcard/requirements.txt')
+        package = pypi.PipRequirementsFileHandler.parse(test_file)
+        dependencies = [(d.purl, d.is_pinned) for p in package for d in p.dependencies]
+        assert dependencies == [
+            ('pkg:pypi/attrs', False),
+            ('pkg:pypi/six@1.16.0', True),
+            ('pkg:pypi/numpy@1.26.0', True),
+        ]
+
+    def test_get_requires_dependencies_wildcard_is_not_pinned(self):
+        dependencies = pypi.get_requires_dependencies(['attrs==23.*', 'six==1.16.0'])
+        assert [(d.purl, d.is_pinned) for d in dependencies] == [
+            ('pkg:pypi/attrs', False),
+            ('pkg:pypi/six@1.16.0', True),
+        ]
+
     def test_parse_dependency_file_dev(self):
         test_file = self.get_test_loc('pypi/requirements_txt/dev/requirements-dev.txt')
         package = pypi.PipRequirementsFileHandler.parse(test_file)
