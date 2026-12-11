@@ -13,12 +13,12 @@ comment: 'Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARR
 
   SPDX License List: 3.28'
 creationInfo:
-  created: '2026-12-03T09:53:45Z'
+  created: '2026-12-11T01:21:30Z'
   creators:
   - 'Tool: scancode-toolkit 33.0.0'
   licenseListVersion: '3.28'
 dataLicense: CC0-1.0
-documentNamespace: http://spdx.org/spdxdocs/unicode-1532736f-c822-49f5-9beb-0de9bb68ca90
+documentNamespace: http://spdx.org/spdxdocs/unicode-bd62fc5c-0aba-4a02-9481-7440cc9709a0
 files:
 - SPDXID: SPDXRef-1
   checksums:
@@ -32,9 +32,9 @@ files:
   fileName: ./et131x.h
   licenseConcluded: NOASSERTION
   licenseInfoInFiles:
-  - LicenseRef-scancode-agere-bsd
+  - LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
 hasExtractedLicensingInfos:
-- comment: 'See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
+- comment: 'See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE
 
     '
   extractedText: " * SOFTWARE LICENSE\n *\n * This software is provided subject to\
@@ -65,7 +65,7 @@ hasExtractedLicensingInfos:
     \ BUT NOT LIMITED TO, CONTRACT, STRICT\n * LIABILITY, OR TORT (INCLUDING NEGLIGENCE\
     \ OR OTHERWISE) ARISING IN ANY WAY OUT\n * OF THE USE OF THIS SOFTWARE, EVEN IF\
     \ ADVISED OF THE POSSIBILITY OF SUCH\n * DAMAGE."
-  licenseId: LicenseRef-scancode-agere-bsd
+  licenseId: LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
   name: Agere BSD
 name: SPDX Document created by ScanCode Toolkit
 packages:
@@ -78,7 +78,7 @@ packages:
   licenseConcluded: NOASSERTION
   licenseDeclared: NOASSERTION
   licenseInfoFromFiles:
-  - LicenseRef-scancode-agere-bsd
+  - LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd
   name: unicode
   packageVerificationCode:
     packageVerificationCodeValue: ce09fd939153fe02b82fefb764381ba40234e6ca
