@@ -1,0 +1,42 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@test/server-entry-fake-adapter':
+        specifier: file:packages/astro/test/fixtures/server-entry/fake-adapter
+        version: file:packages/astro/test/fixtures/server-entry/fake-adapter(astro@5.0.0)
+      ci-info:
+        specifier: https://codeload.github.com/watson/ci-info/tar.gz/f43f6a1cefff47fb361c88cf4b943fdbcaafe540
+        version: https://codeload.github.com/watson/ci-info/tar.gz/f43f6a1cefff47fb361c88cf4b943fdbcaafe540
+      is-number:
+        specifier: ^7.0.0
+        version: 7.0.0
+
+packages:
+
+  '@test/server-entry-fake-adapter@file:packages/astro/test/fixtures/server-entry/fake-adapter':
+    resolution: {directory: packages/astro/test/fixtures/server-entry/fake-adapter, type: directory}
+
+  ci-info@https://codeload.github.com/watson/ci-info/tar.gz/f43f6a1cefff47fb361c88cf4b943fdbcaafe540:
+    resolution: {gitHosted: true, integrity: sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRLTYzgQKPDlK6ckGVXj61z6kB8f3l20A==, tarball: https://codeload.github.com/watson/ci-info/tar.gz/f43f6a1cefff47fb361c88cf4b943fdbcaafe540}
+    version: 2.0.0
+
+  is-number@7.0.0:
+    resolution: {integrity: sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRLTYzgQKPDlK6ckGVXj61z6kB8f3l20A==}
+    engines: {node: '>=0.12.0'}
+
+snapshots:
+
+  '@test/server-entry-fake-adapter@file:packages/astro/test/fixtures/server-entry/fake-adapter(astro@5.0.0)':
+    dependencies:
+      is-number: 7.0.0
+
+  ci-info@https://codeload.github.com/watson/ci-info/tar.gz/f43f6a1cefff47fb361c88cf4b943fdbcaafe540: {}
+
+  is-number@7.0.0: {}

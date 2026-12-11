@@ -1164,6 +1164,31 @@ class UnknownPnpmLockFormat(Exception):
 
 class BasePnpmLockHandler(BaseNpmHandler):
 
+    @staticmethod
+    def _parse_pnpm_v9_package_key(key, package_data=None):
+        """
+        Return ``(namespace, name, version, extracted_requirement)`` from a
+        pnpm v9 ``packages`` or ``snapshots`` key.
+        """
+        if key.startswith("@"):
+            namespace, sep, rest = key.partition("/")
+            if not sep:
+                namespace = None
+                rest = key
+        else:
+            namespace = None
+            rest = key
+
+        name, _, version_or_spec = rest.partition("@")
+        if ":" in version_or_spec or "/" in version_or_spec:
+            extracted_requirement = version_or_spec
+            version = (package_data or {}).get("version") or None
+        else:
+            extracted_requirement = None
+            version = version_or_spec or None
+
+        return namespace, name, version, extracted_requirement
+
     @classmethod
     def parse(cls, location, package_only=False):
         """
@@ -1194,13 +1219,10 @@ class BasePnpmLockHandler(BaseNpmHandler):
         if dependency_relations:
             for purl_fields, relations in dependency_relations.items():
                 clean_purl_fields = purl_fields.split("(")[0]
-                sections = clean_purl_fields.split("/")
-                namespace = None
-                if len(sections) == 2:
-                    namespace, name_version = sections
-                elif len(sections) == 1:
-                    name_version, = sections
-                name, version = name_version.split("@")
+                namespace, name, version, _ = cls._parse_pnpm_v9_package_key(
+                    clean_purl_fields,
+                    resolved_packages.get(clean_purl_fields),
+                )
 
                 purl = PackageURL(
                     type=cls.default_package_type,
@@ -1226,6 +1248,7 @@ class BasePnpmLockHandler(BaseNpmHandler):
             sections = clean_purl_fields.split("/")
             name_version = None
             namespace = None
+            extracted_requirement = None
             if major_v == "6":
                 if len(sections) == 2:
                     _, name_version = sections
@@ -1236,12 +1259,10 @@ class BasePnpmLockHandler(BaseNpmHandler):
 
                 name, version = name_version.split("@")
             elif major_v == "9":
-                if len(sections) == 2:
-                    namespace, name_version = sections
-                elif len(sections) == 1:
-                    name_version, = sections
-
-                name, version = name_version.split("@")
+                namespace, name, version, extracted_requirement = cls._parse_pnpm_v9_package_key(
+                    clean_purl_fields,
+                    data,
+                )
             elif major_v == "5" or is_shrinkwrap:
                 if len(sections) == 3:
                     _, name, version = sections
@@ -1258,6 +1279,15 @@ class BasePnpmLockHandler(BaseNpmHandler):
             checksum = data.get('resolution') or {}
             integrity = checksum.get('integrity')
             misc = get_algo_hexsum(integrity)
+            tarball = checksum.get('tarball')
+            download_url = (
+                tarball
+                if major_v == "9"
+                and extracted_requirement
+                and tarball
+                and tarball.startswith(('http://', 'https://'))
+                else None
+            )
 
             dependencies = data.get('dependencies') or {}
             optional_dependencies = data.get('optionalDependencies') or {}
@@ -1325,6 +1355,7 @@ class BasePnpmLockHandler(BaseNpmHandler):
                 namespace=namespace,
                 name=name,
                 version=version,
+                download_url=download_url,
                 dependencies=dependencies_for_resolved,
                 is_virtual=True,
                 **misc,
@@ -1345,9 +1376,10 @@ class BasePnpmLockHandler(BaseNpmHandler):
 
             dependency_data = models.DependentPackage(
                 purl=purl,
+                extracted_requirement=extracted_requirement,
                 is_optional=is_optional,
                 is_runtime=is_runtime,
-                is_pinned=True,
+                is_pinned=bool(version),
                 is_direct=True,
                 resolved_package=resolved_package.to_dict(),
                 extra_data=extra_data_deps,
