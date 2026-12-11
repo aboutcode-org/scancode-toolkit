@@ -2,7 +2,7 @@
     "SPDXID": "SPDXRef-DOCUMENT",
     "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
     "creationInfo": {
-        "created": "2026-12-03T09:53:05Z",
+        "created": "2026-12-11T01:19:26Z",
         "creators": [
             "Tool: scancode-toolkit 33.0.0"
         ],
@@ -11,27 +11,27 @@
     "dataLicense": "CC0-1.0",
     "hasExtractedLicensingInfos": [
         {
-            "comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE\n",
-            "extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE\n",
-            "licenseId": "LicenseRef-scancode-scancode-acknowledgment",
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
             "name": "ScanCode acknowledgment"
         },
         {
-            "comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE\n",
-            "extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE\n",
-            "licenseId": "LicenseRef-scancode-other-permissive",
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
             "name": "Other Permissive Licenses"
         },
         {
-            "comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE\n",
-            "extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE\n",
-            "licenseId": "LicenseRef-scancode-other-copyleft",
+            "comment": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE\n",
+            "extractedText": "See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
             "name": "Other Copyleft Licenses"
         }
     ],
     "name": "SPDX Document created by ScanCode Toolkit",
     "spdxVersion": "SPDX-2.2",
-    "documentNamespace": "http://spdx.org/spdxdocs/scan-808436f3-fd87-4d8a-85bf-3fb07e19abef",
+    "documentNamespace": "http://spdx.org/spdxdocs/scan-9af4f3fa-0418-48a2-b506-10141171b81a",
     "packages": [
         {
             "SPDXID": "SPDXRef-001",
@@ -43,9 +43,9 @@
             "licenseInfoFromFiles": [
                 "Apache-2.0",
                 "CC0-1.0",
-                "LicenseRef-scancode-other-copyleft",
-                "LicenseRef-scancode-other-permissive",
-                "LicenseRef-scancode-scancode-acknowledgment"
+                "LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+                "LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1",
+                "LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
             ],
             "name": "scan",
             "packageVerificationCode": {
@@ -66,11 +66,7 @@
             "fileName": "./scan/NOTICE",
             "licenseConcluded": "NOASSERTION",
             "licenseInfoInFiles": [
-                "Apache-2.0",
-                "LicenseRef-scancode-scancode-acknowledgment",
-                "CC0-1.0",
-                "LicenseRef-scancode-other-permissive",
-                "LicenseRef-scancode-other-copyleft"
+                "Apache-2.0 AND LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND CC0-1.0 AND LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1"
             ]
         }
     ],

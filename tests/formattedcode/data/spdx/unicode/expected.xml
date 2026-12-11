@@ -9,13 +9,13 @@ ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</comment>
 	<creationInfo>
-		<created>2026-12-03T09:53:55Z</created>
+		<created>2026-12-11T01:21:39Z</created>
 		<creators>Tool: scancode-toolkit 33.0.0</creators>
 		<licenseListVersion>3.28</licenseListVersion>
 	</creationInfo>
 	<dataLicense>CC0-1.0</dataLicense>
 	<hasExtractedLicensingInfos>
-		<comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
+		<comment>See details at https://scancode-licensedb.aboutcode.org/agere-bsd.LICENSE
 </comment>
 		<extractedText> * SOFTWARE LICENSE
  *
@@ -57,12 +57,12 @@ SPDX License List: 3.28</comment>
  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
  * OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
  * DAMAGE.</extractedText>
-		<licenseId>LicenseRef-scancode-agere-bsd</licenseId>
+		<licenseId>LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd</licenseId>
 		<name>Agere BSD</name>
 	</hasExtractedLicensingInfos>
 	<name>SPDX Document created by ScanCode Toolkit</name>
 	<spdxVersion>SPDX-2.2</spdxVersion>
-	<documentNamespace>http://spdx.org/spdxdocs/unicode-35a33535-e2df-496c-998e-5abfb8f45ce9</documentNamespace>
+	<documentNamespace>http://spdx.org/spdxdocs/unicode-58c8e434-3a6a-4f73-9af6-35fb8a3d92eb</documentNamespace>
 	<packages>
 		<SPDXID>SPDXRef-001</SPDXID>
 		<copyrightText>Copyright (c) 2005 Agere Systems Inc.
@@ -71,7 +71,7 @@ SPDX License List: 3.28</comment>
 		<filesAnalyzed>true</filesAnalyzed>
 		<licenseConcluded>NOASSERTION</licenseConcluded>
 		<licenseDeclared>NOASSERTION</licenseDeclared>
-		<licenseInfoFromFiles>LicenseRef-scancode-agere-bsd</licenseInfoFromFiles>
+		<licenseInfoFromFiles>LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd</licenseInfoFromFiles>
 		<name>unicode</name>
 		<packageVerificationCode>
 			<packageVerificationCodeValue>ce09fd939153fe02b82fefb764381ba40234e6ca</packageVerificationCodeValue>
@@ -88,7 +88,7 @@ Copyright (c) 2005 Agere Systems Inc.
 </copyrightText>
 		<fileName>./et131x.h</fileName>
 		<licenseConcluded>NOASSERTION</licenseConcluded>
-		<licenseInfoInFiles>LicenseRef-scancode-agere-bsd</licenseInfoInFiles>
+		<licenseInfoInFiles>LicenseRef-scancode-agere-bsd-d71ca499-3d0c-fc47-d76c-d17260d232bd</licenseInfoInFiles>
 	</files>
 	<relationships>
 		<spdxElementId>SPDXRef-001</spdxElementId>
