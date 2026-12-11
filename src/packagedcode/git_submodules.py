@@ -283,7 +283,7 @@ def get_submodule_commit(repo_root, sub_name, sub_path, gitlinks=None):
 
 class GitSubmodulesHandler(models.DatafileHandler):
     datasource_id = "git_submodules"
-    path_patterns = ("*/.gitmodules", ".gitmodules")
+    path_patterns = ("*.gitmodules",)
     default_package_type = "git"
     description = "Git submodules manifest (.gitmodules)"
     documentation_url = "https://git-scm.com/docs/gitmodules"

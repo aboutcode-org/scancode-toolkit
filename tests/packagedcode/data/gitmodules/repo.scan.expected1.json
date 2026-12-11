@@ -52,7 +52,7 @@
   "dependencies": [
     {
       "purl": "pkg:github/wjakob/nanogui@2a61f03cdf1b94c4766a00199799794df91a528e",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -67,7 +67,7 @@
     },
     {
       "purl": "pkg:github/wjakob/pcg32@0ef13e68ca0be5506e1cfc0db76831e6f916e9e9",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -82,7 +82,7 @@
     },
     {
       "purl": "pkg:github/wjakob/dset@7967ef0e6041cd9d73b9c7f614ab8ae92e9e587a",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -97,7 +97,7 @@
     },
     {
       "purl": "pkg:github/wjakob/tbb@550c18b1132ae1b06285b2488f0344617c46f0ed",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -112,7 +112,7 @@
     },
     {
       "purl": "pkg:github/wjakob/pss@a91da33ea2e22f90d1babfb99c4882c485467af4",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -178,7 +178,7 @@
           "dependencies": [
             {
               "purl": "pkg:github/wjakob/nanogui@2a61f03cdf1b94c4766a00199799794df91a528e",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
@@ -189,7 +189,7 @@
             },
             {
               "purl": "pkg:github/wjakob/pcg32@0ef13e68ca0be5506e1cfc0db76831e6f916e9e9",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
@@ -200,7 +200,7 @@
             },
             {
               "purl": "pkg:github/wjakob/dset@7967ef0e6041cd9d73b9c7f614ab8ae92e9e587a",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
@@ -211,7 +211,7 @@
             },
             {
               "purl": "pkg:github/wjakob/tbb@550c18b1132ae1b06285b2488f0344617c46f0ed",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
@@ -222,7 +222,7 @@
             },
             {
               "purl": "pkg:github/wjakob/pss@a91da33ea2e22f90d1babfb99c4882c485467af4",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
