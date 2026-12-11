@@ -52,7 +52,7 @@
   "dependencies": [
     {
       "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
-      "extracted_requirement": null,
+      "extracted_requirement": "",
       "scope": "submodule",
       "is_runtime": true,
       "is_optional": false,
@@ -118,7 +118,7 @@
           "dependencies": [
             {
               "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
-              "extracted_requirement": null,
+              "extracted_requirement": "",
               "scope": "submodule",
               "is_runtime": true,
               "is_optional": false,
