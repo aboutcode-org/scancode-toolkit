@@ -505,6 +505,61 @@ Comparing different ``json`` output formats
 
 ----
 
+.. _cli-spdx-json-option:
+
+``--spdx-json FILE``
+--------------------
+
+    ScanCode can write the same SPDX document in several syntaxes: ``--spdx-json`` writes SPDX
+    JSON, ``--spdx-xml`` writes SPDX XML and ``--spdx-yaml`` writes SPDX YAML, while
+    ``--spdx-rdf`` writes RDF/XML and ``--spdx-tv`` writes tag/value.
+
+    The document contains the SPDX creation information, one package for the scanned input and
+    an entry for each scanned file, with its checksums, license information and copyrights.
+
+    The following code performs a scan on the samples directory, and publishes the results in
+    ``spdx-json`` format
+
+    .. code-block:: shell
+
+        scancode -clpieu --spdx-json output.spdx.json samples
+
+----
+
+.. _cli-spdx-xml-option:
+
+``--spdx-xml FILE``
+-------------------
+
+    ``--spdx-xml`` writes the same SPDX document as the other SPDX output options, using the
+    XML representation of the SPDX specification.
+
+    The following code performs a scan on the samples directory, and publishes the results in
+    ``spdx-xml`` format
+
+    .. code-block:: shell
+
+        scancode -clpieu --spdx-xml output.spdx.xml samples
+
+----
+
+.. _cli-spdx-yaml-option:
+
+``--spdx-yaml FILE``
+--------------------
+
+    ``--spdx-yaml`` writes the same SPDX document as the other SPDX output options, using the
+    YAML representation of the SPDX specification.
+
+    The following code performs a scan on the samples directory, and publishes the results in
+    ``spdx-yaml`` format
+
+    .. code-block:: shell
+
+        scancode -clpieu --spdx-yaml output.spdx.yaml samples
+
+----
+
 .. _cli-html-option:
 
 ``--html FILE``
