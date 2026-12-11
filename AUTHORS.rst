@@ -11,6 +11,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Armijn Hemmel @armijnhemel
 - Armin Tänzer @armintaenzertng
 - Arnaud Jeansen @ajeans
+- Arnav Arya @arnavarya001
 - Arnav Mandal @arnav-mandal1234
 - Aryan Kenchappagol @aryanxk02
 - Avi Aryan @aviaryan
