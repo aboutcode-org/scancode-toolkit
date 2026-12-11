@@ -154,14 +154,40 @@ def get_repo_remote_url(dot_git):
 
 
 # https://github.com/benhoyt/pygit/blob/master/pygit.py
-IndexEntry = collections.namedtuple('IndexEntry', [
-    'ctime_s', 'ctime_n', 'mtime_s', 'mtime_n', 'dev', 'ino', 'mode', 'uid',
-    'gid', 'size', 'sha1', 'flags', 'path',
-])
+IndexEntry = collections.namedtuple(
+    "IndexEntry",
+    [
+        "ctime_s",
+        "ctime_n",
+        "mtime_s",
+        "mtime_n",
+        "dev",
+        "ino",
+        "mode",
+        "uid",
+        "gid",
+        "size",
+        "sha1",
+        "flags",
+        "path",
+    ],
+)
 
 
 def read_index(index_path):
-    """Read a Git index file (v2/v3) and return a list of IndexEntry objects."""
+    """Read a Git index file (v2/v3) and return a list of IndexEntry objects.
+    https://git-scm.com/docs/index-format
+    +---------------------------+
+    | Signature: DIRC  4-byte   |
+    | Version: 2 or 3  4-byte   | -> Header (12-byte)
+    | Number of entries 4-byte  |
+    +---------------------------+
+    | Entry1                    |
+    | ...                       |
+    +---------------------------+
+    | SHA-1 Checksum (20 bytes) |
+    +---------------------------+
+    """
     path_str = str(index_path)
     if not is_file(path_str) or not is_readable(path_str):
         return []
@@ -177,10 +203,18 @@ def read_index(index_path):
     if hashlib.sha1(data[:-20]).digest() != data[-20:]:
         return []
 
+    # Unpack the 12-byte Git index header:
+    # !  : big-endian byte order
+    # 4s : fixed-length byte string (4 bytes) for the signature (DIRC)
+    # L  : unsigned 32-bit integer (4 bytes) for the index version
+    # L  : unsigned 32-bit integer (4 bytes) for the number of entries
+    # Total: 12 bytes
     signature, version, num_entries = struct.unpack("!4sLL", data[:12])
     if signature != b"DIRC" or version not in (2, 3):
         return []
 
+    # Extract the index entries and extensions, excluding the 12-byte header
+    # and the 20-byte SHA-1 checksum.
     entry_data = data[12:-20]
     entries = []
     i = 0
@@ -189,12 +223,18 @@ def read_index(index_path):
         if i + 62 > len(entry_data):
             break
 
+        # Unpack the index entry header using the struct format:
+        # !   : big-endian byte order
+        # L   : unsigned 32-bit integer (4 bytes), repeated 10 times
+        # 20s : fixed-length byte string (20 bytes) for the SHA-1 hash
+        # H   : unsigned 16-bit integer (2 bytes) for the entry flags
+        # Total: 62 bytes
         fields = struct.unpack("!LLLLLLLLLL20sH", entry_data[i : i + 62])
         flags = fields[-1]
 
         header_len = 64 if (version == 3 and flags & 0x4000) else 62
         path_start = i + header_len
-        path_end = entry_data.find(b"\x00", path_start)
+        path_end = entry_data.find(b"\x00", path_start)  # find the end
         if path_end == -1:
             break
 
@@ -214,6 +254,7 @@ def get_gitlink_commits(index_location):
         for entry in read_index(index_location)
         if entry.mode == GITLINK_MODE and entry.path
     }
+
 
 def get_submodule_commit(repo_root, sub_name, sub_path, gitlinks=None):
     """
@@ -274,15 +315,15 @@ class GitSubmodulesHandler(models.DatafileHandler):
             if not sub_path or sub_path == ".":
                 continue
 
-            raw_name = section[len("submodule "):].strip().strip('"').strip("'")
+            raw_name = section[len("submodule ") :].strip().strip('"').strip("'")
             sub_name = resolve(as_posixpath(raw_name)) if raw_name else ""
 
             commit_sha = get_submodule_commit(repo_root, sub_name, sub_path, gitlinks=gitlinks)
             purl = get_purl_from_git_url(url=sub_url, version=commit_sha)
             dependencies.append(
                 models.DependentPackage(
-                    purl=purl.to_string() if purl else None,
-                    extracted_requirement=sub_branch or None,
+                    purl=purl.to_string(),
+                    extracted_requirement=sub_branch,
                     scope="submodule",
                     is_pinned=bool(commit_sha),
                 )
@@ -306,7 +347,7 @@ class GitSubmodulesHandler(models.DatafileHandler):
                 version=repo_purl.version,
                 qualifiers=repo_purl.qualifiers,
                 subpath=repo_purl.subpath,
-                vcs_url=f"git+{repo_url}"
+                vcs_url=f"git+{repo_url}",
             )
 
         yield models.PackageData.from_data(package_data, package_only=package_only)
