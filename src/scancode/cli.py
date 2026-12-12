@@ -1277,10 +1277,12 @@ def run_scanners(
             verbose=verbose, file=sys.stderr)
 
     # TODO: add CLI option to bypass cache entirely?
+    scan_options = json.dumps(kwargs, sort_keys=True, default=str) if use_cached_results else None
     scan_success = scan_codebase(
         codebase, scanners, processes, timeout,
         with_timing=timing, progress_manager=progress_manager,
-        use_cached_results=use_cached_results)
+        use_cached_results=use_cached_results,
+        scan_options=scan_options)
 
     # TODO: add progress indicator
     # run the process codebase of each scan plugin (most often a no-op)
@@ -1319,6 +1321,7 @@ def scan_codebase(
     progress_manager=None,
     echo_func=echo_stderr,
     use_cached_results=False,
+    scan_options=None,
 ):
     """
     Run the `scanners` Scanner objects on the `codebase` Codebase. Return True
@@ -1350,6 +1353,7 @@ def scan_codebase(
         with_timing=with_timing,
         with_threading=use_threading,
         use_cached_results=use_cached_results,
+        scan_options=scan_options,
     )
 
     if TRACE:
@@ -1483,6 +1487,7 @@ def scan_resource(
     with_timing=False,
     with_threading=True,
     use_cached_results=False,
+    scan_options=None,
 ):
     """
     Given a ``location_path`` tuple pf (location, path), return a tuple of:
@@ -1525,7 +1530,11 @@ def scan_resource(
     if use_cached_results and is_file:
         # compute results_cache_index
         filename = commoncode.fileutils.file_name(location)
-        results_cache_index = results_cache.compute_results_cache_index(location=location, filename=filename)
+        results_cache_index = results_cache.compute_results_cache_index(
+            location=location,
+            filename=filename,
+            scan_options=scan_options,
+        )
 
         # update `results` with cached data or add scanner to scanners_to_run if no
         # cache data is available
