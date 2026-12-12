@@ -1,0 +1,38 @@
+# Minimal uv.lock fixture: a resolved package whose dependencies carry
+# environment markers, used to check that markers are not stored as the
+# version requirement of a dependency.
+# SPDX-License-Identifier: Apache-2.0
+version = 1
+requires-python = ">=3.9"
+
+[[package]]
+name = "my-app"
+version = "0.1.0"
+source = { editable = "." }
+
+[[package]]
+name = "certifi"
+version = "2024.8.30"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "charset-normalizer", version = "3.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.9'" },
+]
+
+[[package]]
+name = "charset-normalizer"
+version = "3.3.2"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "requests"
+version = "2.32.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi", version = "2024.8.30", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.7'" },
+    { name = "urllib3", version = "2.2.3", source = { registry = "https://pypi.org/simple" } },
+]
+
+[[package]]
+name = "urllib3"
+version = "2.2.3"
+source = { registry = "https://pypi.org/simple" }
