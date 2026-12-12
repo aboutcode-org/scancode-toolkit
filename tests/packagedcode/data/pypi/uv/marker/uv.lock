@@ -15,7 +15,7 @@ name = "certifi"
 version = "2024.8.30"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "charset-normalizer", version = "3.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.9'" },
+    { name = "charset-normalizer", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.9'" },
 ]
 
 [[package]]
@@ -28,8 +28,8 @@ name = "requests"
 version = "2.32.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "certifi", version = "2024.8.30", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.7'" },
-    { name = "urllib3", version = "2.2.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "certifi", source = { registry = "https://pypi.org/simple" }, marker = "python_version >= '3.7'" },
+    { name = "urllib3", source = { registry = "https://pypi.org/simple" } },
 ]
 
 [[package]]
