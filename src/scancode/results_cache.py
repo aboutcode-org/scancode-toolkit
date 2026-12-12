@@ -40,13 +40,17 @@ After scanning, the cache is updated.
 """
 
 
-def compute_results_cache_index(location, filename):
+def compute_results_cache_index(location, filename, scan_options=None):
     """
-    Compute results_cache_index value for a Resource at `location`.
+    Compute results_cache_index value for a Resource at `location` with
+    `filename` and optional `scan_options` mapping.
     """
     chunks = binary_chunks(location=location)
     sha256_hasher = hasher_from_chunks(chunks=chunks, name='sha256')
     sha256_hasher.update(filename.encode('utf-8', 'surrogateescape'))
+    if scan_options:
+        serialized_options = json.dumps(scan_options, sort_keys=True, default=str)
+        sha256_hasher.update(serialized_options.encode('utf-8', 'surrogateescape'))
     return sha256_hasher.hexdigest()
 
 
