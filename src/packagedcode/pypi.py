@@ -1042,15 +1042,28 @@ class UvLockHandler(BaseUvPythonLayout):
                 if not dep_name:
                     continue
                 dep_purl = PackageURL(type=cls.default_package_type, name=dep_name)
+                # A dependency entry in a uv.lock file carries the exact
+                # resolved version and optionally an environment marker.
+                # The marker is an environment condition, not a version
+                # requirement: keep it in ``extra_data`` and use the
+                # resolved version as the requirement instead.
+                dep_version = dep.get('version')
+                extracted_requirement = None
+                if dep_version:
+                    extracted_requirement = f'=={dep_version}'
+                extra_data = {}
+                if dep.get('marker'):
+                    extra_data['marker'] = dep['marker']
                 dependencies_for_resolved.append(
                     models.DependentPackage(
                         purl=dep_purl.to_string(),
-                        extracted_requirement=dep.get('marker'),
+                        extracted_requirement=extracted_requirement,
                         scope='dependencies',
                         is_runtime=True,
                         is_optional=False,
                         is_direct=True,
                         is_pinned=False,
+                        extra_data=extra_data,
                     ).to_dict()
                 )
 
