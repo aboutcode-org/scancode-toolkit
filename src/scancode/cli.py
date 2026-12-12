@@ -1277,11 +1277,12 @@ def run_scanners(
             verbose=verbose, file=sys.stderr)
 
     # TODO: add CLI option to bypass cache entirely?
+    scan_options = json.dumps(kwargs, sort_keys=True, default=str) if use_cached_results else None
     scan_success = scan_codebase(
         codebase, scanners, processes, timeout,
         with_timing=timing, progress_manager=progress_manager,
         use_cached_results=use_cached_results,
-        scan_options=kwargs)
+        scan_options=scan_options)
 
     # TODO: add progress indicator
     # run the process codebase of each scan plugin (most often a no-op)

@@ -49,7 +49,10 @@ def compute_results_cache_index(location, filename, scan_options=None):
     sha256_hasher = hasher_from_chunks(chunks=chunks, name='sha256')
     sha256_hasher.update(filename.encode('utf-8', 'surrogateescape'))
     if scan_options:
-        serialized_options = json.dumps(scan_options, sort_keys=True, default=str)
+        if isinstance(scan_options, str):
+            serialized_options = scan_options
+        else:
+            serialized_options = json.dumps(scan_options, sort_keys=True, default=str)
         sha256_hasher.update(serialized_options.encode('utf-8', 'surrogateescape'))
     return sha256_hasher.hexdigest()
 
