@@ -211,8 +211,8 @@ class MozillaExtensionHandler(models.NonAssemblableDatafileHandler):
 class ChromeExtensionHandler(models.NonAssemblableDatafileHandler):
     datasource_id = 'chrome_crx'
     path_patterns = ('*.crx',)
-    filetypes = ('zip archive',)
-    default_package_type = 'chrome'
+    filetypes = ('zip archive', 'google chrome extension')
+    default_package_type = 'chrome-extension'
     default_primary_language = 'JavaScript'
     description = 'Chrome extension'
     documentation_url = 'https://chrome.google.com/extensions'
