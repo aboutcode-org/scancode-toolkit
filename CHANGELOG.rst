@@ -4,6 +4,14 @@ Changelog
 Next release
 --------------
 
+- Fix the results cache being reused across scans run with different scan
+  options. The cache index only covered the file content and name, so a scan
+  run with ``--license-text`` silently reused license results cached by a scan
+  without it, and the same applied to the other option-dependent scanners.
+  The index now also covers a fingerprint of the options the scan plugins
+  declare. Existing cache entries are not reused: the cache is rebuilt on the
+  next run.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
