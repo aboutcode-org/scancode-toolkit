@@ -26,6 +26,10 @@ Next release
   ``ValueError: did not find any 'pre_scan' hooks``.
   https://github.com/aboutcode-org/scancode-toolkit/issues/5363
 
+- Set the ``is_private`` flag for Python packages with a ``Private``
+  classifier.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3968
+
 v33.0.0rc1 - 2026-05-14
 ------------------------
 
