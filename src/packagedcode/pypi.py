@@ -1663,12 +1663,13 @@ def get_pinned_version(specifiers: SpecifierSet):
     A ``==1.*`` wildcard is a prefix match on many versions, not a pin.
     """
     if not specifiers or len(specifiers) != 1:
-        return
+        return None
     specifier = list(specifiers)[0]
     if specifier.operator == '===' or (
         specifier.operator == '==' and not specifier.version.endswith('.*')
     ):
         return specifier.version
+    return None
 
 
 class PipfileHandler(BaseDependencyFileHandler):
