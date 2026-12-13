@@ -1266,6 +1266,22 @@ def run_scanners(
     if not scanners:
         return True
 
+    # Results cached by a scan run with one set of scan options must not be
+    # reused by a scan run using different options. Only the options declared
+    # by the scan plugins are part of the fingerprint: the other options do not
+    # change scan results.
+    scan_option_names = {
+        clio.name
+        for plugin in plugins
+        for clio in (plugin.options or [])
+    }
+    scan_options = {
+        name: value
+        for name, value in kwargs.items()
+        if name in scan_option_names
+    }
+    scan_options_fingerprint = results_cache.compute_scan_options_fingerprint(scan_options)
+
     scan_names = ', '.join(s.name for s in scanners)
 
     progress_manager = None
@@ -1280,7 +1296,8 @@ def run_scanners(
     scan_success = scan_codebase(
         codebase, scanners, processes, timeout,
         with_timing=timing, progress_manager=progress_manager,
-        use_cached_results=use_cached_results)
+        use_cached_results=use_cached_results,
+        scan_options_fingerprint=scan_options_fingerprint)
 
     # TODO: add progress indicator
     # run the process codebase of each scan plugin (most often a no-op)
@@ -1319,6 +1336,7 @@ def scan_codebase(
     progress_manager=None,
     echo_func=echo_stderr,
     use_cached_results=False,
+    scan_options_fingerprint=None,
 ):
     """
     Run the `scanners` Scanner objects on the `codebase` Codebase. Return True
@@ -1350,6 +1368,7 @@ def scan_codebase(
         with_timing=with_timing,
         with_threading=use_threading,
         use_cached_results=use_cached_results,
+        scan_options_fingerprint=scan_options_fingerprint,
     )
 
     if TRACE:
@@ -1483,6 +1502,7 @@ def scan_resource(
     with_timing=False,
     with_threading=True,
     use_cached_results=False,
+    scan_options_fingerprint=None,
 ):
     """
     Given a ``location_path`` tuple pf (location, path), return a tuple of:
@@ -1525,7 +1545,11 @@ def scan_resource(
     if use_cached_results and is_file:
         # compute results_cache_index
         filename = commoncode.fileutils.file_name(location)
-        results_cache_index = results_cache.compute_results_cache_index(location=location, filename=filename)
+        results_cache_index = results_cache.compute_results_cache_index(
+            location=location,
+            filename=filename,
+            scan_options_fingerprint=scan_options_fingerprint,
+        )
 
         # update `results` with cached data or add scanner to scanners_to_run if no
         # cache data is available
