@@ -26,6 +26,10 @@ Next release
   ``ValueError: did not find any 'pre_scan' hooks``.
   https://github.com/aboutcode-org/scancode-toolkit/issues/5363
 
+- Add parser for pip wheel cache ``origin.json`` files to collect package
+  metadata from pip wheel cache directories.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4220
+
 v33.0.0rc1 - 2026-05-14
 ------------------------
 
