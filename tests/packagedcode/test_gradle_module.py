@@ -85,6 +85,16 @@ class TestGradleModule(PackageTester):
         packages = gradle_module.GradleModuleMetadataHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_variant_dependency_constraints(self):
+        test_file = self.get_test_loc(
+            'gradle_module/variant-dependency-constraints/variant-dependency-constraints.module'
+        )
+        expected_loc = self.get_test_loc(
+            'gradle_module/variant-dependency-constraints/variant-dependency-constraints.module.package.json'
+        )
+        packages = gradle_module.GradleModuleMetadataHandler.parse(test_file)
+        self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_multiplatform(self):
         test_file = self.get_test_loc('gradle_module/multiplatform/multiplatform.module')
         expected_loc = self.get_test_loc(
@@ -249,6 +259,24 @@ class TestGradleModule(PackageTester):
             'name': 'capabilities-demo-other',
             'version': '1.0.0',
         }
+
+    def test_parse_variant_dependency_constraints_assertions(self):
+        test_file = self.get_test_loc(
+            'gradle_module/variant-dependency-constraints/variant-dependency-constraints.module'
+        )
+        package = next(gradle_module.GradleModuleMetadataHandler.parse(test_file))
+        data = package.to_dict()
+        assert data['purl'] == 'pkg:maven/com.example/constraints-demo@1.0.0'
+        variants = data['extra_data']['variants']
+        assert variants['apiElements']['dependency_constraints'] == [
+            {
+                'group': 'com.example',
+                'module': 'constrained-lib',
+                'reason': 'align with the platform BOM',
+                'version': {'requires': '2.0.0'},
+            }
+        ]
+        assert 'dependency_constraints' not in variants.get('runtimeElements', {})
 
     def test_parse_multiplatform_assertions(self):
         test_file = self.get_test_loc('gradle_module/multiplatform/multiplatform.module')

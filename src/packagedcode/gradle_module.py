@@ -177,6 +177,9 @@ class GradleModuleMetadataHandler(models.DatafileHandler):
             files = variant.get('files')
             if files:
                 variant_extra['files'] = files
+            variant_constraints = variant.get('dependencyConstraints')
+            if variant_constraints:
+                variant_extra['dependency_constraints'] = variant_constraints
             if variant_extra:
                 variants_extra[variant_name] = variant_extra
         if variants_extra:
