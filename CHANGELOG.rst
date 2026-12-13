@@ -10,6 +10,10 @@ Next release
 
 - Improve copyright detection for statements with parens or trailing "authors"
 
+- Add parser for pip wheel cache ``origin.json`` files to collect package
+  metadata from pip wheel cache directories.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4220
+
 - Add experimental option for using cached results during scan time. When the
   ``--use-cached-results`` option is enabled in the ScanCode CLI, during scan
   time for a given Resource, we iterate through the active scanners and see if we
@@ -25,10 +29,6 @@ Next release
   hookspecs used by ``plugincode`` and scancode fails at import time with
   ``ValueError: did not find any 'pre_scan' hooks``.
   https://github.com/aboutcode-org/scancode-toolkit/issues/5363
-
-- Add parser for pip wheel cache ``origin.json`` files to collect package
-  metadata from pip wheel cache directories.
-  https://github.com/aboutcode-org/scancode-toolkit/issues/4220
 
 v33.0.0rc1 - 2026-05-14
 ------------------------
