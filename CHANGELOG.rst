@@ -13,6 +13,11 @@ v33.0.0 - 2026-10-30
 
 - Improve copyright detection for statements with parens or trailing "authors"
 
+- Fix copyright and holder detection cut off when a holder list has a name
+  followed by a company such as "Mikael Grev, MiG InfoCom AB." and an
+  obfuscated email like "(foo (at) bar (dot) com)".
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5574
+
 - Add experimental option for using cached results during scan time. When the
   ``--use-cached-results`` option is enabled in the ScanCode CLI, during scan
   time for a given Resource, we iterate through the active scanners and see if we

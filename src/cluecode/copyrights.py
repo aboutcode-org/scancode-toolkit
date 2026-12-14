@@ -1262,9 +1262,6 @@ PATTERNS = [
     # by PaX Team
     (r"PaX$", 'NN'),
 
-    # short mixed caps with trailing cap: ZoY
-    (r"[A-Z][a-z][A-Z]$", 'JUNK'),
-
     (r'^Tokenizers?$', 'JUNK'),
     (r'^Analyzers?$', 'JUNK'),
     (r'^PostingsFormats?$', 'JUNK'),
@@ -2118,6 +2115,7 @@ PATTERNS = [
     (r'^and/or$', 'CC'),
     (r'^&$', 'CC'),
     (r'^at$', 'CC'),
+    (r'^\(at\)$', 'CC'),
     (r'^et$', 'CC'),
     (r'^Et$', 'CC'),
     (r'^ET$', 'CC'),
@@ -2371,6 +2369,8 @@ PATTERNS = [
 
     # dot in: fooo at bar dot com
     (r'^dot$', 'DOT'),
+    # obfuscated emails with parens: fooo (at) bar (dot) com
+    (r'^\(dot\)$', 'DOT'),
 
     # moment/moment is an odd name
     (r'moment/moment$', 'NAME'),

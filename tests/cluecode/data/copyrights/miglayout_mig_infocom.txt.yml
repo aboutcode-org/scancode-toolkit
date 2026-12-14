@@ -1,0 +1,11 @@
+what:
+  - copyrights
+  - holders
+  - holders_summary
+copyrights:
+  - Copyright (c) 2004, Mikael Grev, MiG InfoCom AB. (miglayout (at) miginfocom (dot) com)
+holders:
+  - Mikael Grev, MiG InfoCom AB.
+holders_summary:
+  - value: Mikael Grev, MiG InfoCom AB.
+    count: 1
