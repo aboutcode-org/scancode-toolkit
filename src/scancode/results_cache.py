@@ -40,13 +40,32 @@ After scanning, the cache is updated.
 """
 
 
-def compute_results_cache_index(location, filename):
+def compute_scan_options_fingerprint(scan_options):
+    """
+    Return a fingerprint for a mapping of scan `scan_options`.
+
+    Scanner results depend on the options they run with: for instance a license
+    scan run with ``--license-text`` returns matched text that a scan without it
+    does not. The fingerprint is mixed into the results cache index so that
+    results cached by a scan run with one set of options are not reused by a
+    scan run using different options.
+    """
+    payload = json.dumps(scan_options, sort_keys=True, default=str)
+    return hashlib.sha256(payload.encode('utf-8', 'surrogateescape')).hexdigest()
+
+
+def compute_results_cache_index(location, filename, scan_options_fingerprint=None):
     """
     Compute results_cache_index value for a Resource at `location`.
+
+    Include the optional ``scan_options_fingerprint`` in the index so that
+    cached results are only reused by scans run with the same scan options.
     """
     chunks = binary_chunks(location=location)
     sha256_hasher = hasher_from_chunks(chunks=chunks, name='sha256')
     sha256_hasher.update(filename.encode('utf-8', 'surrogateescape'))
+    if scan_options_fingerprint:
+        sha256_hasher.update(scan_options_fingerprint.encode('utf-8', 'surrogateescape'))
     return sha256_hasher.hexdigest()
 
 

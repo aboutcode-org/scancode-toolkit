@@ -25,6 +25,38 @@ class TestResultsCache(FileDrivenTesting):
         results_cache_index = results_cache.compute_results_cache_index(location=test_file_loc, filename='package.json')
         assert results_cache_index == self.test_results_cache_index
 
+    def test_compute_scan_options_fingerprint_is_stable(self):
+        options = {'license_text': True, 'license_score': 0}
+        same_options_other_order = {'license_score': 0, 'license_text': True}
+        assert results_cache.compute_scan_options_fingerprint(options) == results_cache.compute_scan_options_fingerprint(same_options_other_order)
+
+    def test_compute_scan_options_fingerprint_changes_with_options(self):
+        without_text = results_cache.compute_scan_options_fingerprint({'license_text': False})
+        with_text = results_cache.compute_scan_options_fingerprint({'license_text': True})
+        assert without_text != with_text
+
+    def test_compute_results_cache_index_includes_scan_options(self):
+        test_file_loc = self.get_test_loc('results_cache/package.json')
+        with_text = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options_fingerprint=results_cache.compute_scan_options_fingerprint({'license_text': True}),
+        )
+        without_text = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options_fingerprint=results_cache.compute_scan_options_fingerprint({'license_text': False}),
+        )
+        assert with_text != without_text
+
+    def test_compute_results_cache_index_without_scan_options_is_unchanged(self):
+        test_file_loc = self.get_test_loc('results_cache/package.json')
+        results_cache_index = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+        )
+        assert results_cache_index == self.test_results_cache_index
+
     def test_get_results_cache_directory_location(self):
         results_cache_directory_location = results_cache.get_results_cache_directory_location(
             results_cache_index=self.test_results_cache_index,
@@ -101,4 +133,3 @@ class TestResultsCache(FileDrivenTesting):
             results_cache_dir=temp_dir,
         )
         assert result == {}
-
