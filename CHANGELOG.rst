@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Add support for Yarn v2+ Plug and Play manifests (``.pnp.cjs``) for parsing npm dependencies.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/2728
+
 v33.0.0 - 2026-10-30
 ------------------------
 
