@@ -13,6 +13,10 @@ v33.0.0 - 2026-10-30
 
 - Improve copyright detection for statements with parens or trailing "authors"
 
+- Set the ``is_private`` flag for Python packages with a ``Private``
+  classifier.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3968
+
 - Add experimental option for using cached results during scan time. When the
   ``--use-cached-results`` option is enabled in the ScanCode CLI, during scan
   time for a given Resource, we iterate through the active scanners and see if we
