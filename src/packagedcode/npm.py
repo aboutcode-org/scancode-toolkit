@@ -19,6 +19,7 @@ from functools import partial
 from itertools import islice
 
 from packageurl import PackageURL
+import yaml
 
 from packagedcode import models
 from packagedcode.utils import normalize_vcs_url
@@ -1172,7 +1173,18 @@ class BasePnpmLockHandler(BaseNpmHandler):
         """
 
         with open(location) as yl:
-            lock_data = saneyaml.load(yl.read())
+            documents = [
+                doc
+                for doc in yaml.load_all(yl.read(), Loader=saneyaml.SaneLoader)
+                if doc
+            ]
+
+        if not documents:
+            return
+
+        # Recent pnpm versions emit a leading YAML document locking pnpm itself
+        # (packageManagerDependencies) followed by the project lockfile document.
+        lock_data = documents[-1]
 
         lockfile_version = lock_data.get("lockfileVersion")
         is_shrinkwrap = False
