@@ -131,3 +131,16 @@ then:
 
 Note that ``matched_text_diagnostics`` also includes "tagged" gaps or extra
 unmatched words highlighted between the matched words.
+
+
+Why are file hashes ``null`` (``None``) for empty files?
+--------------------------------------------------------
+
+By design, ScanCode returns ``null`` in JSON output (and ``None`` in the Python
+API) for the ``sha1``, ``md5``, ``sha256``, and ``sha1_git`` checksums of empty
+(0-byte) files, to avoid generating dummy checksums for empty inputs.
+
+For SPDX outputs (``--spdx-rdf`` and ``--spdx-tv``), ScanCode writes the
+standard empty-file SHA-1 checksum
+(``da39a3ee5e6b4b0d3255bfef95601890afd80709``) for ``FileChecksum`` so the
+generated SPDX document remains compliant with the SPDX specification.
