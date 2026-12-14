@@ -15,6 +15,7 @@ import sys
 from commoncode.filetype import get_last_modified_date
 from commoncode.hash import multi_checksums
 from scancode import ScancodeError
+from textcode.analysis import is_binary_data
 from typecode.contenttype import get_type
 
 TRACE = os.environ.get('SCANCODE_DEBUG_API', False)
@@ -360,6 +361,7 @@ def get_file_info(location, **kwargs):
     result['file_type'] = collector.filetype_file or None
     result['programming_language'] = collector.programming_language or None
     result['is_binary'] = bool(collector.is_binary)
+    result['is_binary_data'] = bool(collector.is_text) and is_binary_data(location)
     result['is_text'] = bool(collector.is_text)
     result['is_archive'] = bool(collector.is_archive)
     result['is_media'] = bool(collector.is_media)
