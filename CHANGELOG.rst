@@ -13,6 +13,12 @@ v33.0.0 - 2026-10-30
 
 - Improve copyright detection for statements with parens or trailing "authors"
 
+- Consider POM XML comments when normalizing Maven declared licenses: a
+  license stated only in a top-level XML comment (such as the Apache license
+  header of log4j POMs) is now included in the package extracted license
+  statement and detected as a declared license.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/1525
+
 - Add experimental option for using cached results during scan time. When the
   ``--use-cached-results`` option is enabled in the ScanCode CLI, during scan
   time for a given Resource, we iterate through the active scanners and see if we

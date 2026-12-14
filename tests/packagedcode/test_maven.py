@@ -538,6 +538,18 @@ class TestMavenGetLicenseDetections(testcase.FileBasedTesting):
         expected = 'lgpl-2.0-plus AND lgpl-2.1-plus'
         assert result == expected
 
+    def test_get_license_detections_and_expression_with_license_in_comments_only(self):
+        # a license stated only in a POM XML comment is carried in the
+        # "comments" field of the extracted license statement. See #1525
+        extracted_license_statement = [
+            {'license': {'comments': 'Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0'}},
+        ]
+        _detections, result = get_license_detections_and_expression(
+            extracted_license_statement=extracted_license_statement,
+            datasource_id=maven.MavenPackageData.datasource_id,
+        )
+        assert result == 'apache-2.0'
+
 
 class TestMavenLicenseDetectionInPOM(BaseMavenCase):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
@@ -545,6 +557,81 @@ class TestMavenLicenseDetectionInPOM(BaseMavenCase):
     def test_package_dependency_not_missing(self):
         test_file = self.get_test_loc('maven2/log4j/log4j-pom.xml')
         self.check_parse_to_package(test_file, regen=REGEN_TEST_FIXTURES)
+
+
+class TestMavenPomXmlComments(BaseMavenCase):
+    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def test_pom_top_level_license_comment_is_collected(self):
+        # the license header lives in a top-level XML comment, before the
+        # <project> tag: it must still be collected. See #1525
+        test_file = self.get_test_loc('maven_misc/license-in-xml-comment.pom')
+        pom = maven.MavenPom(test_file)
+        assert len(pom.comments) == 2
+        assert any(
+            'Licensed to the Apache Software Foundation' in comment
+            for comment in pom.comments
+        )
+
+    def test_get_license_related_comments_keeps_only_license_comments(self):
+        comments = [
+            'Licensed under the Apache License, Version 2.0',
+            'TODO: fix the build',
+            'see the NOTICE file',
+        ]
+        assert maven.get_license_related_comments(comments) == [
+            'Licensed under the Apache License, Version 2.0',
+        ]
+
+    def test_filter_comments_with_detected_licenses(self):
+        # only comments in which a license is actually detected are kept: a
+        # comment that merely mentions a license file, or a commented-out
+        # empty <licenses> template, is not a license statement
+        comments = [
+            'Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0',
+            '- Copy LICENSE.txt and NOTICE.txt so that they are included - in the -javadoc jar file for the component.',
+            '<licenses><license><name></name><url></url></license></licenses>',
+        ]
+        assert maven.filter_comments_with_detected_licenses(comments) == [
+            comments[0],
+        ]
+
+    def test_get_license_related_comments_ignores_commented_out_license_template(self):
+        # a commented-out <licenses> template block with empty name and URL
+        # is not a license statement, even though its tag names contain the
+        # word "licenses": it must not become an "unknown" declared license
+        comments = [
+            '<distributionManagement>\n    <repository>\n      <id></id>\n'
+            '      <name></name>\n      <url></url>\n    </repository>\n'
+            '  </distributionManagement>\n\n  <licenses>\n    <license>\n'
+            '      <name></name>\n      <url></url>\n    </license>\n  </licenses>',
+        ]
+        assert maven.get_license_related_comments(comments) == []
+
+    def test_parse_to_package_with_license_only_in_xml_comment(self):
+        # the POM has no <licenses> tag: the license comes only from the
+        # top-level XML comment. See #1525
+        test_file = self.get_test_loc('maven_misc/license-in-xml-comment.pom')
+        self.check_parse_to_package(test_file, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_pom_with_only_non_license_comment_has_no_declared_license(self):
+        pom_text = (
+            '<project>'
+            '<modelVersion>4.0.0</modelVersion>'
+            '<groupId>example</groupId>'
+            '<artifactId>example</artifactId>'
+            '<version>1.0</version>'
+            '<!-- TODO: fix the build -->'
+            '</project>'
+        )
+        package = maven._parse(
+            datasource_id=maven.MavenPackageData.datasource_id,
+            package_type='maven',
+            primary_language='Java',
+            text=pom_text,
+        )
+        assert package.extracted_license_statement is None
+        assert package.declared_license_expression is None
 
 
 class TestPlainGetLicenseDetections(testcase.FileBasedTesting):

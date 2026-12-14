@@ -10,6 +10,7 @@
 import logging
 import os.path
 from pprint import pformat
+import re
 
 import javaproperties
 import lxml
@@ -432,6 +433,13 @@ class MavenPom(pom.Pom):
                 xml_text = analysis.unicode_text(location)
         else:
             xml_text = text
+
+        # Collect XML comments from the full POM text first: strip_namespace()
+        # below discards everything before the <project> tag, and that is
+        # exactly where license headers commonly live in a POM (see #1525).
+        # If the full text cannot be parsed, fall back to the comments found
+        # in the stripped tree below.
+        self.comments = self._get_comments_from_text(xml_text)
         xml_text = strip_namespace(xml_text)
         xml_text = xml_text.encode('utf-8')
         if TRACE:
@@ -439,8 +447,10 @@ class MavenPom(pom.Pom):
 
         self._pom_data = lxml.etree.fromstring(xml_text, parser=pom.POM_PARSER)  # NOQA
 
-        # collect and then remove XML comments from the XML elements tree
-        self.comments = self._get_comments()
+        if not self.comments:
+            # collect comments from the XML elements tree
+            self.comments = self._get_comments()
+        # remove XML comments from the XML elements tree
         lxml.etree.strip_tags(self._pom_data, lxml.etree.Comment)  # NOQA
 
         # FIXME: we do not use a client for now.
@@ -761,6 +771,23 @@ class MavenPom(pom.Pom):
         if xml is None:
             xml = self.pom_data
         comments = [c.text for c in xml.xpath('//comment()')]
+        return [c.strip() for c in comments if c and c.strip()]
+
+    @staticmethod
+    def _get_comments_from_text(xml_text):
+        """
+        Return a list of XML comment texts found in the ``xml_text`` string,
+        including comments before the <project> tag (typically a license
+        header) and after it. Return an empty list if the text cannot be
+        parsed as XML.
+        """
+        try:
+            tree = lxml.etree.fromstring(
+                xml_text.encode('utf-8'), parser=pom.POM_PARSER
+            )
+        except (lxml.etree.XMLSyntaxError, ValueError):
+            return []
+        comments = [c.text for c in tree.xpath('//comment()')]
         return [c.strip() for c in comments if c and c.strip()]
 
     def _find_licenses(self):
@@ -1255,7 +1282,24 @@ def _parse(
             # complex defeinition in Maven
             qualifiers['type'] = extension
 
-    extracted_license_statement = clean_licenses(pom.licenses) or None
+    extracted_license_statement = clean_licenses(pom.licenses) or []
+    # Consider POM XML comments too: a license is commonly stated only in a
+    # top-level XML comment (see #1525). Only comments that mention a license
+    # are kept, so that other comments (build notes, TODOs, ...) do not
+    # become spurious "unknown" declared licenses.
+    license_comments = get_license_related_comments(pom.comments)
+    if not package_only:
+        # Only keep comments in which a license is actually detected: a
+        # comment that merely mentions a license file (e.g. "Copy LICENSE.txt
+        # ...") is not a license statement and would otherwise become a
+        # spurious "unknown" declared license. Skipped for package-only
+        # scans, where no license detection runs and no license index should
+        # be loaded.
+        license_comments = filter_comments_with_detected_licenses(license_comments)
+    extracted_license_statement.extend(
+        {"license": {"comments": comment}} for comment in license_comments
+    )
+    extracted_license_statement = extracted_license_statement or None
 
     group_id = pom.group_id
     artifact_id = pom.artifact_id
@@ -1385,6 +1429,53 @@ class MavenPackageData(models.PackageData):
         # matches with the correct name match
 
         return detections
+
+
+def filter_comments_with_detected_licenses(comments):
+    """
+    Return the subset of POM XML ``comments`` in which a license is actually
+    detected, using plain license detection on each comment text. This is how
+    the results of the plain-text scan of the comments are combined into the
+    manifest license result, as suggested in
+    https://github.com/aboutcode-org/scancode-toolkit/issues/1525
+    """
+    from packagedcode.licensing import get_license_detections_for_extracted_license_statement
+
+    detected = []
+    for comment in comments or []:
+        detections = get_license_detections_for_extracted_license_statement(
+            extracted_license_statement=comment,
+        )
+        # Only a detection of an actual license counts: a comment that merely
+        # matches an "unknown license" rule is not a license statement.
+        if any(
+            "unknown" not in detection.license_expression
+            for detection in detections
+        ):
+            detected.append(comment)
+    return detected
+
+
+def get_license_related_comments(comments):
+    """
+    Return the subset of POM XML ``comments`` that look like they state a
+    license. Only comments mentioning "licens" (license, licensed, licence,
+    licenses) are kept: other comments are not license statements and
+    including them in the extracted license statement would create spurious
+    "unknown" declared licenses.
+    XML markup commented out inside a comment is ignored when checking for
+    the word "license": a commented-out <licenses> template block with empty
+    name and URL is not a license statement, even though its tag names
+    contain the word "licenses".
+    See https://github.com/aboutcode-org/scancode-toolkit/issues/1525
+    """
+    license_related = []
+    for comment in comments or []:
+        # strip XML tags: only the plain text of the comment counts
+        text = re.sub(r"<[^>]*>", " ", comment)
+        if "licens" in text.lower():
+            license_related.append(comment)
+    return license_related
 
 
 def clean_licenses(licenses):
