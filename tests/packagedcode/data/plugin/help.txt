@@ -125,7 +125,7 @@ Package type:  chef
   description:       Chef cookbook metadata.rb
   path_patterns:    '*/metadata.rb'
 --------------------------------------------
-Package type:  chrome
+Package type:  chrome-extension
   datasource_id:     chrome_crx
   documentation URL: https://chrome.google.com/extensions
   primary language:  JavaScript
