@@ -18,8 +18,11 @@ Prerequisites
 Before installing ScanCode make sure you have  installed these prerequisites.
 The main one is to have Python installed version 3.10, 3.11, 3.12, 3.13 or 3.14.
 
-- For Linux(Ubuntu):
-  ``sudo apt install python3.10-dev bzip2 xz-utils zlib1g libxml2-dev libxslt1-dev``
+- For Linux(Ubuntu)::
+
+    sudo apt install python3.10-dev bzip2 xz-utils zlib1g libxml2-dev \
+        libxslt1-dev libpopt0 libgomp1
+
 - For MacOS: Install Python 3.x from https://www.python.org/
 - For Windows: Install Python 3.x from https://www.python.org/  using the 64 bits amd64 variant
 - For FreeBSD: (this needs to be documented)

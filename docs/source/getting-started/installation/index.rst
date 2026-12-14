@@ -100,11 +100,13 @@ For Ubuntu, it is ``sudo apt install python3-dev``
 
 - On Ubuntu 16, 18, 20 ,22 and 24 run::
 
-    sudo apt install python-dev bzip2 xz-utils zlib1g libxml2-dev libxslt1-dev libpopt0
+    sudo apt install python3-dev bzip2 xz-utils zlib1g libxml2-dev \
+        libxslt1-dev libpopt0 libgomp1
 
 - On Debian and Debian-based distros run::
 
-    sudo apt-get install python3-dev libbz2-1.0 xz-utils zlib1g libxml2-dev libxslt1-dev libpopt0
+    sudo apt-get install python3-dev libbz2-1.0 xz-utils zlib1g libxml2-dev \
+        libxslt1-dev libpopt0 libgomp1
 
 - On RPM-based distros run::
 
