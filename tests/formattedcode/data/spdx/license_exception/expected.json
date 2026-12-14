@@ -1,0 +1,64 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
+    "creationInfo": {
+        "created": "2026-12-09T03:48:20Z",
+        "creators": [
+            "Tool: scancode-toolkit 33.0.0"
+        ],
+        "licenseListVersion": "3.28"
+    },
+    "dataLicense": "CC0-1.0",
+    "hasExtractedLicensingInfos": [
+        {
+            "comment": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/mysql-linking-exception-2018.LICENSE\n",
+            "extractedText": "See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/mysql-linking-exception-2018.LICENSE\n",
+            "licenseId": "LicenseRef-scancode-mysql-linking-exception-2018",
+            "name": "MySQL linking exception 2018"
+        }
+    ],
+    "name": "SPDX Document created by ScanCode Toolkit",
+    "spdxVersion": "SPDX-2.2",
+    "documentNamespace": "http://spdx.org/spdxdocs/scan-948e990c-7c68-4bbd-bbff-f4404538f8f2",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-001",
+            "copyrightText": "Copyright (c) 2000, 2018, Oracle and/or its affiliates\n",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": true,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": [
+                "GPL-2.0-only WITH LicenseRef-scancode-mysql-linking-exception-2018"
+            ],
+            "name": "scan",
+            "packageVerificationCode": {
+                "packageVerificationCodeValue": "2ca7965e8fde5faace550eff20e97fe70e3c8f45"
+            }
+        }
+    ],
+    "files": [
+        {
+            "SPDXID": "SPDXRef-2",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "d1d25357aa36e2d61b83c6387135bb9a2569d6ad"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000, 2018, Oracle and/or its affiliates\n",
+            "fileName": "./scan/mysql.h",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "GPL-2.0-only WITH LicenseRef-scancode-mysql-linking-exception-2018"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-2",
+            "relationshipType": "CONTAINS"
+        }
+    ]
+}

@@ -525,6 +525,88 @@ def test_spdx_rdf_tree():
     check_rdf_scan(expected_file, result_file)
 
 
+def test_get_license_units_keeps_license_with_exception_together():
+    # See https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+    from license_expression import Licensing
+    from formattedcode.output_spdx import get_license_units
+
+    licensing = Licensing()
+    expression = licensing.parse(
+        'gpl-2.0 WITH mysql-linking-exception-2018 '
+        'AND (mit OR gpl-2.0) '
+        'AND gpl-2.0 WITH universal-foss-exception-1.0 '
+        'AND mit'
+    )
+    results = [str(unit) for unit in get_license_units(expression)]
+    expected = [
+        'gpl-2.0 WITH mysql-linking-exception-2018',
+        'mit',
+        'gpl-2.0',
+        'gpl-2.0 WITH universal-foss-exception-1.0',
+    ]
+    assert results == expected
+
+
+def test_get_license_units_with_single_license():
+    from license_expression import Licensing
+    from formattedcode.output_spdx import get_license_units
+
+    licensing = Licensing()
+    results = [str(unit) for unit in get_license_units(licensing.parse('mit'))]
+    assert results == ['mit']
+
+
+@pytest.mark.scanslow
+def test_spdx_tv_with_license_exception():
+    # See https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('tv')
+    expected_file = test_env.get_test_loc('spdx/license_exception/expected.tv')
+    run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
+    check_tv_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_license_exception():
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_exception/expected.json')
+    run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+def test_spdx_tv_with_license_exception_has_valid_license_expressions():
+    # A detected "license WITH exception" must not be split into a license and
+    # a standalone exception, which spdx-tools rejects as invalid SPDX.
+    # See https://github.com/aboutcode-org/scancode-toolkit/issues/5546
+    from spdx_tools.spdx.parser.parse_anything import parse_file
+    from spdx_tools.spdx.validation.license_expression_validator import (
+        validate_license_expressions,
+    )
+
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('spdx')
+    run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
+
+    document = parse_file(result_file)
+    messages = []
+    for package in document.packages:
+        messages.extend(validate_license_expressions(
+            package.license_info_from_files, document, package.spdx_id
+        ))
+    for spdx_file in document.files:
+        messages.extend(validate_license_expressions(
+            spdx_file.license_info_in_file, document, spdx_file.spdx_id
+        ))
+    assert [m.validation_message for m in messages] == []
+
+    license_info_in_file = [str(lic) for lic in document.files[0].license_info_in_file]
+    assert license_info_in_file == [
+        'GPL-2.0-only WITH LicenseRef-scancode-mysql-linking-exception-2018'
+    ]
+
+
 @pytest.mark.scanslow
 def test_spdx_json_tree():
     test_dir = test_env.get_test_loc('spdx/tree/scan')
