@@ -4,6 +4,13 @@ Changelog
 Next release
 --------------
 
+- Update the pinned parallel test runner to execute worker tests in the main
+  thread, as required by the POSIX signal-based timeout tests.
+
+- Skip email and URL regular expression matching on lines without the
+  required markers, while preserving detections and source line numbers.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/595
+
 v33.0.0 - 2026-10-30
 ------------------------
 
