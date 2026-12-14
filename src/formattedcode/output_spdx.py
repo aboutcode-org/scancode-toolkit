@@ -229,7 +229,6 @@ def _process_codebase(
     output_format=FileFormat.TAG_VALUE,
     **kwargs,
 ):
-    check_sha1(codebase)
     files = spdx_plugin.get_files(codebase, **kwargs)
     header = codebase.get_or_create_current_header()
     tool_name = header.tool_name
@@ -263,17 +262,20 @@ def build_package_name(input_path):
     return 'scancode-toolkit-analyzed-package'
 
 
-def check_sha1(codebase):
-    has_sha1 = hasattr(codebase.root, 'sha1')
-    if not has_sha1:
-        import click
-
-        click.secho(
-            'WARNING: Files are missing a SHA1 attribute. '
-            'Incomplete SPDX document created.',
-            err=True,
-            fg='red',
-        )
+def raise_missing_sha1_error(missing):
+    """Raise an error if non-empty files have no SHA1 checksum value."""
+    import click
+    msg = (
+        f'Cannot write SPDX: {len(missing)} file(s) are missing a SHA1 checksum.\n'
+        'For filesystem scans, ensure ScanCode has permission to read the files.\n'
+        'When using --from-json, the input JSON must already contain SHA1 checksums.\n'
+        'Examples of affected files:\n'
+    )
+    for path in missing[:10]:
+        msg += f'  {path}\n'
+    if len(missing) > 10:
+        msg += f'  ... and {len(missing) - 10} more.\n'
+    raise click.UsageError(msg)
 
 
 def write_spdx(
@@ -344,9 +346,17 @@ def write_spdx(
     all_files_have_no_license = True
     all_files_have_no_copyright = True
 
+    has_sha1 = True
+    missing_sha1 = []
+
     # FIXME: this should walk the codebase instead!!!
     for sid, file_data in enumerate(files, 1):
-
+        # The `sha1` field is only populated when `--info` is used.
+        # Its absence means no file-level checksums are available,
+        # so we fall back to writing a package-only SPDX document.
+        if 'sha1' not in file_data:
+            has_sha1 = False
+            break
         # Skip directories.
         if file_data.get('type') != 'file':
             continue
@@ -358,8 +368,13 @@ def write_spdx(
         if file_data.get('file_type') == 'empty':
             checksum = Checksum(ChecksumAlgorithm.SHA1, "da39a3ee5e6b4b0d3255bfef95601890afd80709")
         else:
-            # FIXME: this sets the checksum of a file to the empty string hash if unknown; tracked in https://github.com/nexB/scancode-toolkit/issues/3453
-            checksum = Checksum(ChecksumAlgorithm.SHA1, file_data.get('sha1') or 'da39a3ee5e6b4b0d3255bfef95601890afd80709')
+            sha1 = file_data.get('sha1')
+            # `--info` was used, but this file could not be hashed
+            # (e.g. unreadable).
+            if not sha1:
+                missing_sha1.append(file_data.get('path'))
+                continue
+            checksum = Checksum(ChecksumAlgorithm.SHA1, sha1)
 
         file_entry = File(
             spdx_id=f'SPDXRef-{sid}',
@@ -444,28 +459,49 @@ def write_spdx(
         relationship = Relationship(package.spdx_id, RelationshipType.CONTAINS, file_entry.spdx_id)
         doc.relationships.append(relationship)
 
-    # Remove duplicate licenses from the list for the package.
-    package.license_info_from_files = list(set(package.license_info_from_files))
-    if not package.license_info_from_files:
-        if all_files_have_no_license:
-            package.license_info_from_files = [SpdxNone()]
-        else:
-            package.license_info_from_files = [SpdxNoAssertion()]
+    if not has_sha1:
+        import click
+        click.secho(
+            'WARNING: No "sha1" field exists (typically because --info was not used). '
+            'Writing package-only SPDX with FilesAnalyzed: false. '
+            'File-level information and the package verification code are omitted. '
+            'Enable --info to include them.',
+            err=True,
+            fg='red',
+        )
+        doc.files.clear()
+        doc.relationships.clear()
+        doc.extracted_licensing_info.clear()
+        package.files_analyzed = False
+        package.verification_code = None
+        package.license_info_from_files = []
+        package.copyright_text = SpdxNoAssertion()
     else:
-        # List license identifiers alphabetically for the package.
-        package.license_info_from_files = sorted(package.license_info_from_files)
+        if missing_sha1:
+            raise_missing_sha1_error(missing_sha1)
 
-    if not package_copyright_texts:
-        if all_files_have_no_copyright:
-            package.copyright_text = SpdxNone()
+        # Remove duplicate licenses from the list for the package.
+        package.license_info_from_files = list(set(package.license_info_from_files))
+        if not package.license_info_from_files:
+            if all_files_have_no_license:
+                package.license_info_from_files = [SpdxNone()]
+            else:
+                package.license_info_from_files = [SpdxNoAssertion()]
         else:
-            package.copyright_text = SpdxNoAssertion()
-    else:
-        # Create a text of alphabetically sorted copyright
-        # statements for the package.
-        package.copyright_text = '\n'.join(sorted(package_copyright_texts)) + '\n'
+            # List license identifiers alphabetically for the package.
+            package.license_info_from_files = sorted(package.license_info_from_files)
 
-    package.verification_code = calculate_package_verification_code(doc.files)
+        if not package_copyright_texts:
+            if all_files_have_no_copyright:
+                package.copyright_text = SpdxNone()
+            else:
+                package.copyright_text = SpdxNoAssertion()
+        else:
+            # Create a text of alphabetically sorted copyright
+            # statements for the package.
+            package.copyright_text = '\n'.join(sorted(package_copyright_texts)) + '\n'
+
+        package.verification_code = calculate_package_verification_code(doc.files)
     package.license_declared = SpdxNoAssertion()
     package.license_concluded = SpdxNoAssertion()
 
