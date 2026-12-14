@@ -10,7 +10,14 @@
 import os
 import pytest
 from pathlib import Path
+import json
+import shutil
+from types import SimpleNamespace
 
+import yaml
+
+from licensedcode.models import licenses_data_dir
+from licensedcode.models import load_licenses
 from licensedcode.license_db import generate
 from commoncode.testcase import FileBasedTesting
 from commoncode.testcase import FileDrivenTesting
@@ -52,3 +59,72 @@ class LicenseDBScanTest(FileDrivenTesting):
         license_dump_dir = self.get_temp_dir()
         args = ['--get-license-data', license_dump_dir]
         run_scan_click(args)
+
+
+def test_generate_deprecated_license_yaml(tmp_path, monkeypatch):
+    """
+    Check that a deprecated license is exported as valid YAML
+    without losing its license text or metadata.
+    """
+    license_key = "lgpl-2.0-fltk"
+
+    source = Path(licenses_data_dir) / f"{license_key}.LICENSE"
+
+    input_dir = tmp_path / "licenses"
+    input_dir.mkdir()
+
+    output_dir = tmp_path / "license_dump"
+
+    shutil.copy2(source, input_dir / source.name)
+
+    original_license = load_licenses(
+        licenses_data_dir=str(input_dir),
+        with_deprecated=True,
+    )[license_key]
+
+    # Avoid building the full license detection index.
+    monkeypatch.setattr(
+        "licensedcode.cache.get_cache",
+        lambda: SimpleNamespace(
+            has_additional_licenses=False
+        ),
+    )
+
+    generate(
+        build_location=str(output_dir),
+        licenses_data_dir=str(input_dir),
+        test=True,
+    )
+    
+    index_yaml = yaml.safe_load(
+        (output_dir / "index.yml").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    index_json = json.loads(
+        (output_dir / "index.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert index_yaml == index_json
+    assert len(index_yaml) == 1
+    assert index_yaml[0]["license_key"] == license_key
+    assert index_yaml[0]["is_deprecated"] is True
+
+    license_yaml = yaml.safe_load(
+        (output_dir / f"{license_key}.yml").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    license_json = json.loads(
+        (output_dir / f"{license_key}.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert license_yaml == license_json
+    assert license_yaml["text"] == original_license.text
+
