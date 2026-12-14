@@ -13,6 +13,9 @@ v33.0.0 - 2026-10-30
 
 - Improve copyright detection for statements with parens or trailing "authors"
 
+- Add a regression test for ts-jest false positive license detection.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4221
+
 - Add experimental option for using cached results during scan time. When the
   ``--use-cached-results`` option is enabled in the ScanCode CLI, during scan
   time for a given Resource, we iterate through the active scanners and see if we
