@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Fix incorrect ``mpl-1.1`` expression in the RabbitMQ Java client triple-license
+  rule. The rule text declares "Mozilla Public License 2.0" but the expression was
+  ``mpl-1.1 OR gpl-2.0 OR apache-2.0``. Corrected to ``mpl-2.0 OR gpl-2.0 OR apache-2.0``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5229
+
 v33.0.0 - 2026-10-30
 ------------------------
 
