@@ -1,0 +1,47 @@
+name: flutter_oss_licenses
+description: A tool for generating detail and better OSS license list using pubspec.lock.
+homepage: https://github.com/espresso3389/flutter_oss_licenses
+version: "1.0.1"
+
+environment:
+  sdk: '>=3.9.0 <3.15.0'
+ 
+executables:
+  generate:
+
+dependencies:
+  flutter_spinkit:
+    git: https://github.com/jogboms/flutter_spinkit.git
+  get:
+    git: git@github.com:jonataslaw/getx.git
+  logger:
+    git:
+      url: git@github.com:SourceHorizon/logger.git
+      ref: 3.0.0
+  equatable:
+    git:
+      url: https://github.com/felangel/equatable.git
+      ref: release/v3.0.0
+  uuid:
+    git:
+      url: git@github.com:Daegalus/dart-uuid.git
+      tag_pattern: v{{version}}
+    version: ^2.0.1
+  flutter_screenutil:
+    git:
+      url: https://github.com/OpenFlutter/flutter_screenutil.git
+      tag_pattern: v{{version}}
+    version: ^5.0.1
+  flutter_bloc:
+    git:
+      url: git@github.com:felangel/bloc.git
+      path: packages/flutter_bloc
+  riverpod:
+    git:
+      url: https://github.com/rrousselGit/riverpod.git
+      path: packages/riverpod
+
+  d_objects:
+    git: https://codeberg.org/ridley/DObjects.git
+
+dev_dependencies:

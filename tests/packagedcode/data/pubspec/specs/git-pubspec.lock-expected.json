@@ -1,0 +1,236 @@
+[
+  {
+    "type": "pub",
+    "namespace": null,
+    "name": null,
+    "version": null,
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "dart",
+    "description": null,
+    "release_date": null,
+    "parties": [],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {},
+    "dependencies": [
+      {
+        "purl": "pkg:git/codeberg.org/ridley/DObjects@1.0.0",
+        "extracted_requirement": "1.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "ref": "HEAD",
+            "resolved-ref": "2db1f6fcf18a4e91c70b3d42f9a6e815c4d2b709",
+            "url": "https://codeberg.org/ridley/DObjects.git"
+          },
+          "source": "git",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "purl": "pkg:github/felangel/equatable@3.0.0",
+        "extracted_requirement": "3.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "ref": "release/v3.0.0",
+            "resolved-ref": "7e4a92c1b08d53f6a19c4e82d7b503f91e6a2c48",
+            "url": "https://github.com/felangel/equatable.git"
+          },
+          "source": "git",
+          "version": "3.0.0"
+        }
+      },
+      {
+        "purl": "pkg:github/felangel/bloc@9.0.0",
+        "extracted_requirement": "9.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": "packages/flutter_bloc",
+            "ref": "HEAD",
+            "resolved-ref": "9c3f18d4e72a65b0f81d3c94a5e72b60d1f84a32",
+            "url": "git@github.com:felangel/bloc.git"
+          },
+          "source": "git",
+          "version": "9.0.0"
+        }
+      },
+      {
+        "purl": "pkg:github/openflutter/flutter_screenutil@5.9.0",
+        "extracted_requirement": "5.9.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "resolved-ref": "4b8d27e9f13c60a5d82e4b71c9a05f38e2d61b94",
+            "tag-pattern": "v{{version}}",
+            "url": "https://github.com/OpenFlutter/flutter_screenutil.git"
+          },
+          "source": "git",
+          "version": "5.9.0"
+        }
+      },
+      {
+        "purl": "pkg:github/jogboms/flutter_spinkit@5.2.2",
+        "extracted_requirement": "5.2.2",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "ref": "HEAD",
+            "resolved-ref": "a5e193c8d47b20f6e93a5c81b4d70e29f6a83c15",
+            "url": "https://github.com/jogboms/flutter_spinkit.git"
+          },
+          "source": "git",
+          "version": "5.2.2"
+        }
+      },
+      {
+        "purl": "pkg:github/jonataslaw/getx@4.6.6",
+        "extracted_requirement": "4.6.6",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "ref": "HEAD",
+            "resolved-ref": "f2d684a1c95e37b0d48f2a96c1e53b87d0f94a61",
+            "url": "git@github.com:jonataslaw/getx.git"
+          },
+          "source": "git",
+          "version": "4.6.6"
+        }
+      },
+      {
+        "purl": "pkg:github/sourcehorizon/logger@3.0.0",
+        "extracted_requirement": "3.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "ref": "3.0.0",
+            "resolved-ref": "c81b50f3e94a72d6b18c5e04a7d93f21b6e80c57",
+            "url": "git@github.com:SourceHorizon/logger.git"
+          },
+          "source": "git",
+          "version": "3.0.0"
+        }
+      },
+      {
+        "purl": "pkg:github/rrousselgit/riverpod@3.0.0",
+        "extracted_requirement": "3.0.0",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": "packages/riverpod",
+            "ref": "HEAD",
+            "resolved-ref": "3a7e91b5d28c46f0e91a3d75b8c24f69e0a51d83",
+            "url": "https://github.com/rrousselGit/riverpod.git"
+          },
+          "source": "git",
+          "version": "3.0.0"
+        }
+      },
+      {
+        "purl": "pkg:github/daegalus/dart-uuid@2.2.2",
+        "extracted_requirement": "2.2.2",
+        "scope": "direct main",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "path": ".",
+            "resolved-ref": "6d9c24f8a15e73b0c48d6f12a9e53c78b1d04f92",
+            "tag-pattern": "v{{version}}",
+            "url": "git@github.com:Daegalus/dart-uuid.git"
+          },
+          "source": "git",
+          "version": "2.2.2"
+        }
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "pubspec_lock",
+    "purl": null
+  }
+]
