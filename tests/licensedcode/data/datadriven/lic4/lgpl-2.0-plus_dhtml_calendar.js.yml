@@ -1,0 +1,5 @@
+license_expressions:
+  - lgpl-2.0-plus
+notes: |
+    License notice from the DHTML Calendar by Mihai Bazon (dynarch.com) as
+    reported in https://github.com/aboutcode-org/scancode-toolkit/issues/5540

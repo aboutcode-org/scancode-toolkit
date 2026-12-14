@@ -1,0 +1,10 @@
+---
+license_expression: lgpl-2.0-plus
+is_license_notice: yes
+relevance: 100
+ignorable_urls:
+    - http://www.gnu.org/licenses/lgpl.html
+---
+
+This script is distributed under the {{GNU Lesser General Public License}}.
+Read the entire license text here: http://www.gnu.org/licenses/lgpl.html
