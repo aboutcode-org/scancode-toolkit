@@ -121,6 +121,21 @@ class TestConda(PackageTester):
         expected_loc = self.get_test_loc('conda/conda-yaml/test/environment_host_port.yml-expected.json')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_conda_yaml_with_build_strings(self):
+        test_file = self.get_test_loc('conda/conda-yaml/test/environment_build_strings.yaml')
+        package = conda.CondaYamlHandler.parse(test_file)
+        expected_loc = self.get_test_loc('conda/conda-yaml/test/environment_build_strings.yaml-expected.json')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_split_conda_pin_and_edge_cases(self):
+        assert conda.split_conda_pin('bzip2=1.0.8=hda65f42_10') == ('bzip2', '1.0.8', '=1.0.8=hda65f42_10')
+        assert conda.split_conda_pin('bzip2=1.0.8') == ('bzip2', '1.0.8', '=1.0.8')
+        assert conda.split_conda_pin('bzip2=') == ('bzip2', None, '=')
+
+        deps = conda.get_conda_yaml_dependencies({'dependencies': ['bzip2 1.0.8', 'zlib=']})
+        assert [d['purl'] for d in deps] == ['pkg:conda/bzip2%201.0.8', 'pkg:conda/zlib']
+        assert [d['is_pinned'] for d in deps] == [False, False]
+
     def test_conda_get_conda_meta_json(self):
         meta_yaml_path = 'conda/pkgs/requests-2.32.3-py312h06a4308_1/info/recipe/meta.yaml'
         conda_meta_json_path = 'conda/conda-meta/requests-2.32.3-py312h06a4308_1.json'
