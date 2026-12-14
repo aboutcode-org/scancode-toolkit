@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Improve author detection for compact declarations and dotted author names.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4229
+
 v33.0.0 - 2026-10-30
 ------------------------
 
