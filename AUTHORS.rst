@@ -68,6 +68,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Pierre Tardy @tardyp
 - Pranamika Pandey @Pihu1998
 - Pratik Dey @Pratikrocks
+- Prashanna Dahal @SLASH217
 - Qingmin Duanmu @qduanmu
 - Rakesh Balusa @balusarakesh
 - Ranvir Singh @singh1114

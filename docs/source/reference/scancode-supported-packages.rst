@@ -585,6 +585,13 @@ parsers in scancode-toolkit during documentation builds.
      - ``etc_os_release``
      - None
      - https://www.freedesktop.org/software/systemd/man/os-release.html
+   * - LuaRocks rockspec file
+     - ``*.rockspec``
+     - ``luarocks``
+     - ``linux``, ``win``, ``mac``
+     - ``luarocks_rockspec``
+     - Lua
+     - https://github.com/luarocks/luarocks/blob/main/docs/rockspec_format.md
    * - Gradle build script
      - ``*/build.gradle``
        ``*/build.gradle.kts``
