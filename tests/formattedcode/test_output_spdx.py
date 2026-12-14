@@ -20,6 +20,9 @@ import yaml
 
 from commoncode import testcase as testcase_module
 from commoncode.testcase import FileDrivenTesting
+from spdx_tools.spdx.formats import FileFormat
+
+from formattedcode.output_spdx import write_spdx
 
 from scancode.cli_test_utils import run_scan_click
 from scancode.cli_test_utils import run_scan_plain
@@ -812,3 +815,64 @@ def test_output_spdx_xml_sha1_of_empty_file():
     with io.open(_safe_test_path(result_file, roots=('temp',)), encoding='utf-8') as res:
         results = res.read()
     assert 'da39a3ee5e6b4b0d3255bfef95601890afd80709' in results
+
+
+def test_spdx_preserves_original_copyright_order():
+    files = [
+        {
+            'path': 'first.txt',
+            'type': 'file',
+            'sha1': 'a' * 40,
+            'license_detections': [],
+            'copyrights': [
+                {'copyright': 'Copyright (c) Zebra Corp.'},
+                {'copyright': 'Copyright (c) Alpha Inc.'},
+                {'copyright': 'Copyright (c) Zebra Corp.'},
+            ],
+        },
+        {
+            'path': 'second.txt',
+            'type': 'file',
+            'sha1': 'b' * 40,
+            'license_detections': [],
+            'copyrights': [
+                {'copyright': 'Copyright (c) Middle LLC'},
+                {'copyright': 'Copyright (c) Alpha Inc.'},
+                {'copyright': 'Copyright (c) Beta Org'},
+            ],
+        },
+    ]
+
+    expected_copyright_text = (
+        'Copyright (c) Zebra Corp.\n'
+        'Copyright (c) Alpha Inc.\n'
+        'Copyright (c) Middle LLC\n'
+        'Copyright (c) Beta Org\n'
+    )
+
+    json_output = io.StringIO()
+    write_spdx(
+        codebase=None,
+        output_file=json_output,
+        files=files,
+        tool_name='scancode-toolkit',
+        tool_version='33.0.0',
+        notice='Test notice',
+        package_name='test-pkg',
+        output_format=FileFormat.JSON,
+    )
+    json_data = json.loads(json_output.getvalue())
+    assert json_data['packages'][0]['copyrightText'] == expected_copyright_text
+
+    tv_output = io.StringIO()
+    write_spdx(
+        codebase=None,
+        output_file=tv_output,
+        files=files,
+        tool_name='scancode-toolkit',
+        tool_version='33.0.0',
+        notice='Test notice',
+        package_name='test-pkg',
+        output_format=FileFormat.TAG_VALUE,
+    )
+    assert f'PackageCopyrightText: <text>{expected_copyright_text}</text>' in tv_output.getvalue()

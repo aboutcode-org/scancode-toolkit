@@ -338,8 +338,9 @@ def write_spdx(
         packages=[package],
     )
 
-    # Use a set of unique copyrights for the package.
-    package_copyright_texts = set()
+    # Use a dict to store unique copyrights for the package while preserving
+    # their original order.
+    package_copyright_texts = {}
 
     all_files_have_no_license = True
     all_files_have_no_copyright = True
@@ -426,7 +427,7 @@ def write_spdx(
             for file_copyright in file_copyrights:
                 copyrights.append(file_copyright.get('copyright'))
 
-            package_copyright_texts.update(copyrights)
+            package_copyright_texts.update(dict.fromkeys(copyrights))
 
             # Create a text of copyright statements in the order they appear in
             # the file. Maintaining the order might be useful for provenance
@@ -461,9 +462,9 @@ def write_spdx(
         else:
             package.copyright_text = SpdxNoAssertion()
     else:
-        # Create a text of alphabetically sorted copyright
-        # statements for the package.
-        package.copyright_text = '\n'.join(sorted(package_copyright_texts)) + '\n'
+        # Create a text of unique copyright statements in their original order
+        # for the package.
+        package.copyright_text = '\n'.join(package_copyright_texts) + '\n'
 
     package.verification_code = calculate_package_verification_code(doc.files)
     package.license_declared = SpdxNoAssertion()
