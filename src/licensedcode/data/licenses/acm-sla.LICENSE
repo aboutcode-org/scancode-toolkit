@@ -12,8 +12,6 @@ ignorable_copyrights:
     - copyrighted by ACM
 ignorable_holders:
     - ACM
-ignorable_authors:
-    - the original work and others
 ignorable_emails:
     - permissions@acm.org
 ---

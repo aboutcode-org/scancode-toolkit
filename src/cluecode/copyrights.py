@@ -2713,6 +2713,9 @@ GRAMMAR = """
     # and other contributors
     NAME: {<AUTHS>? <CC> <NN>? <CONTRIBUTORS>}        #644
 
+    # The PNG Reference Library Authors.
+    NAME: {<CAPS> <NN>+ <AUTHS|AUTHDOT|CONTRIBUTORS>}        #655
+
     NAME: {<NNP|CAPS>+ <AUTHS|AUTHDOT|CONTRIBUTORS>}        #660
 
     NAME: {<VAN|OF> <NAME>}        #680
