@@ -13,6 +13,9 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Add support for Yarn v2+ Plug and Play manifests (``.pnp.cjs``) for parsing npm dependencies.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/2728
+
 
 v33.0.0 - 2026-10-30
 ------------------------
