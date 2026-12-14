@@ -8,7 +8,10 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
+import json
 import os.path
+import subprocess
+import sys
 
 import cluecode_test_utils  # NOQA
 from commoncode.testcase import FileBasedTesting
@@ -540,3 +543,392 @@ class TestCopyrightLinesDetection(FileBasedTesting):
             copyrights.CopyrightDetection('(c) 2007-2008 Cyril Brulebois <kibi@debian.org>', 33, 33),
         ]
         check_full_detections(expected, test_file)
+
+
+_REF_YR_SCRIPT = r"""
+import json, re, string, sys
+_YEAR = r'(19[6-9][0-9]|20[0-3][0-9])'
+_YEAR_SHORT = r'([6-9][0-9]|[0-][0-9])'
+_YEAR_YEAR = (
+    r'('
+    r'(19[6-9][0-9][\.,\-]_)+[6-9][0-9]'
+    r'|(19[6-9][0-9][\.,\-])+[0-9]'
+    r'|(20[0-3][0-9][\.,\-])+[0-2][0-9]'
+    r'|(20[0-3][0-9][\.,\-])+[0-9]'
+    r'|(20[0-3][0-9][\.,\-])+20[0-3][0-9]'
+    r'|(20[0-3][0-9][\.,\-])+20[0-3]x'
+    r'|(20[0-3][0-9][\.,\-])+20[0-3][0-9]a'
+    r')'
+)
+_PUNCT = fr'([{re.escape(string.punctuation)}i]|\\&nbsp)*'
+_YEAR_OR_YEAR_YEAR = fr'({_YEAR}{_PUNCT}|{_YEAR_YEAR}{_PUNCT})'
+_YEAR_THEN_SHORT = fr'({_YEAR_OR_YEAR_YEAR}({_YEAR_SHORT}{_PUNCT})*)'
+_YEAR_SHORT_PUNCT = _YEAR_SHORT + _PUNCT
+_YR1 = re.compile(
+    rf'^{_PUNCT}{_YEAR_OR_YEAR_YEAR}+({_YEAR_OR_YEAR_YEAR}|{_YEAR_THEN_SHORT})*$'
+).match
+_YR2 = re.compile(
+    rf'^{_PUNCT}{_YEAR_OR_YEAR_YEAR}+'
+    rf'({_YEAR_OR_YEAR_YEAR}|{_YEAR_THEN_SHORT}|{_YEAR_SHORT_PUNCT})*$'
+).match
+_YR3 = re.compile(rf'^({_YEAR_YEAR})+$').match
+tokens = json.loads(sys.stdin.read())
+sys.stdout.write(json.dumps([bool(_YR1(t) or _YR2(t) or _YR3(t)) for t in tokens]))
+"""
+
+
+class TestYearRangeMatcher(FileBasedTesting):
+    base_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def _lex_labels(self, text):
+        detector = copyrights.CopyrightDetector()
+        tokens = list(copyrights.get_tokens([(1, text)]))
+        return [(tok.value, tok.label) for tok in detector.lexer.lex_tokens(tokens)]
+
+    def test_yr_valid_year_ranges_and_punctuation(self):
+        valid_tokens = [
+            '1960',
+            '1999',
+            '2000',
+            '2039',
+            '(1999)',
+            '[2001-2005],',
+            '1994/1995.',
+            '1987,88,89,90,91,92,93,94,95,96,98,99,2000,2001,2002,2003,2004,2006',
+            '1999,2000,01,03,06',
+            r'\&nbsp2001\&nbsp',
+            'i2001i',
+        ]
+        for token in valid_tokens:
+            assert copyrights.is_year_or_year_range(token), token
+            labels = self._lex_labels(f'Copyright {token} Example')
+            assert (token, 'YR') in labels, (token, labels)
+
+    def test_yr_short_year_suffixes(self):
+        short_tokens = [
+            '1994/95.',
+            '2002-04',
+            '1991-9',
+            '2001-4',
+            '2001-16',
+            '2012-04',
+            '1960-_99',
+            '1998-9',
+            '1999-00',
+            '2001-999',
+        ]
+        for token in short_tokens:
+            assert copyrights.is_year_or_year_range(token), token
+
+        detections = [
+            d.copyright
+            for d in copyrights.detect_copyrights_from_lines(
+                [(1, 'Copyright (c) 1991-9, 2002-04 Example Corp')]
+            )
+            if isinstance(d, copyrights.CopyrightDetection)
+        ]
+        assert detections == ['Copyright (c) 1991-9, 2002-04 Example Corp']
+
+    def test_yr_unusual_copyright_fixtures(self):
+        unusual_tokens = [
+            '2001-201x',
+            '2010-2011a',
+            '1991-9',
+            '2004i-2010',
+            '19680000',
+            '2001-2002-201x',
+            '2000-2001-2012a',
+            '1960-_1961-_65',
+        ]
+        for token in unusual_tokens:
+            assert copyrights.is_year_or_year_range(token), token
+            labels = self._lex_labels(f'Copyright {token} Acme')
+            assert (token, 'YR') in labels, (token, labels)
+
+        detections = [
+            d.copyright
+            for d in copyrights.detect_copyrights_from_lines(
+                [(1, 'Copyright (c) 2001-201x, 2004i-2010, 2010-2011a, 19680000 Acme')]
+            )
+            if isinstance(d, copyrights.CopyrightDetection)
+        ]
+        assert detections == ['Copyright (c) 2001-201x, 2004i-2010, 2010-2011a, 19680000 Acme']
+
+    def test_yr_invalid_years_rejected(self):
+        invalid_tokens = [
+            '',
+            '195',
+            '1959',
+            '2040',
+            '0000',
+            '99',
+            '-9',
+            '(1959)',
+            '2001-204x',
+            '2001-2040a',
+            '1999-1999a',
+            r'\&nbsp',
+            '1999-1959',
+            '2000-2040',
+        ]
+        for token in invalid_tokens:
+            assert not copyrights.is_year_or_year_range(token), token
+
+        for bad_year in ('1959', '2040'):
+            labels = self._lex_labels(f'Copyright {bad_year} Example')
+            assert all(lbl != 'YR' for _, lbl in labels), (bad_year, labels)
+
+    def test_yr_long_consecutive_digit_sequences(self):
+        invalid_long = '2020' * 250 + '1959'
+        invalid_very_long = '2020' * 1000 + '1959'
+        valid_long = '2000' * 250
+
+        assert not copyrights.is_year_or_year_range(invalid_long)
+        assert not copyrights.is_year_or_year_range(invalid_very_long)
+        assert copyrights.is_year_or_year_range(valid_long)
+
+        detections = list(
+            copyrights.detect_copyrights_from_lines(
+                [(1, f'Copyright 2024 Example Corp {invalid_long}')]
+            )
+        )
+        assert any(isinstance(d, copyrights.CopyrightDetection) for d in detections)
+
+    def test_yr_brotli_style_digit_plus_word_tokens(self):
+        brotli_token = (
+            '201420152016201720182019202020212022202320242025202620272028202920302031203220332034'
+            '20352036203720132012201120102009200820072006200520042003200220012000'
+            '19991998199719961995199419931992199119901989198819871986198519841983198219811980'
+            '19791978197719761975197419731972197119701969196819671966196519641963196219611960'
+            '195919581957195619551954195319521951195010001024139400009999comomas'
+        )
+        assert not copyrights.is_year_or_year_range(brotli_token)
+        labels = self._lex_labels(f'(c) 2018 Google Inc {brotli_token}')
+        assert all(val != brotli_token or lbl != 'YR' for val, lbl in labels), labels
+
+        detections = [
+            d.copyright
+            for d in copyrights.detect_copyrights_from_lines(
+                [(1, f'Copyright (c) 2018 Google Inc {brotli_token}')]
+            )
+            if isinstance(d, copyrights.CopyrightDetection)
+        ]
+        assert detections
+
+    def test_yr_punctuation_separated_adversarial_sequences(self):
+        dashed_2000s = '-'.join(str(2000 + i) for i in range(40)) + '-1959'
+        dashed_1960s = '-'.join(str(1960 + i) for i in range(40)) + '-1959'
+        short_comma_trap = '1999-9,' * 100 + 'z'
+        valid_comma_seq = ','.join(str(1980 + i) for i in range(40))
+
+        assert not copyrights.is_year_or_year_range(dashed_2000s)
+        assert not copyrights.is_year_or_year_range(dashed_1960s)
+        assert not copyrights.is_year_or_year_range(short_comma_trap)
+        assert copyrights.is_year_or_year_range(valid_comma_seq)
+
+        labels = self._lex_labels(f'{dashed_2000s} {valid_comma_seq}')
+        assert (dashed_2000s, 'YR') not in labels
+        assert (valid_comma_seq, 'YR') in labels
+
+    def test_yr_matches_reference_regex_in_bounded_subprocess(self):
+        reference_tokens = [
+            '',
+            '195',
+            '1959',
+            '1960',
+            '1999',
+            '2000',
+            '2039',
+            '2040',
+            '(1999)',
+            '[2001-2005],',
+            '1994/95.',
+            '2002-04',
+            '1991-9',
+            '1991-9,',
+            '2001-4',
+            '2001-16',
+            '2001-201x',
+            '2001-201x,',
+            '2010-2011a',
+            '2010-2011a,',
+            '2004i-2010',
+            '19680000',
+            '1960-_99',
+            '1987,88,89,90',
+            '1999,2000,01,03,06',
+            '2001-2002-201x',
+            '2000-2001-2012a',
+            '2001-201x2001-2012a',
+            '2001-999',
+            '2039.9,',
+            r'1999.9/\&nbsp',
+            r'\&nbsp2001\&nbsp',
+            r'\&nbsp',
+            '1999-1959',
+            '2000-2040',
+        ]
+        proc = subprocess.run(
+            [sys.executable, '-c', _REF_YR_SCRIPT],
+            input=json.dumps(reference_tokens),
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
+        expected = json.loads(proc.stdout)
+        actual = [copyrights.is_year_or_year_range(tok) for tok in reference_tokens]
+        assert actual == expected
+
+
+_REF_EMAIL_SCRIPT = r"""
+import json
+import re
+import sys
+
+ref_re = re.compile(
+    r'\A(?:[A-Za-z])*[\<\(]?[a-zA-Z0-9]+[a-zA-Z0-9\+_\-\.\%]*'
+    r'(@|at)[a-zA-Z0-9][a-zA-Z0-9\+_\-\.\%]+\.[a-zA-Z]{2,3}[\>\)\.\,]*\Z'
+)
+tokens = json.loads(sys.stdin.read())
+sys.stdout.write(json.dumps([bool(ref_re.match(tok)) for tok in tokens]))
+"""
+
+
+class TestEmailMatcher:
+
+    def test_email_matcher_accepts_valid_forms(self):
+        valid_tokens = [
+            'a@bc.de',
+            'user@example.com',
+            'first.last+tag_1-2%3@sub-1.example.org',
+            '123@456.io',
+            '<a@bc.de>',
+            '(a@bc.de)',
+            '<user@example.com>,',
+            '(user@example.com)).,',
+            'user@example.com..',
+            'a@b.c.de',
+            'a@b+.de',
+            'mailto<a@bc.de>',
+            'Email(user@example.com).',
+            'aatbc.de',
+            'foo.baratbaz.org',
+            'atatbc.de',
+            'fooat+atbc.de',
+            'fooat.batcd.de',
+        ]
+        for tok in valid_tokens:
+            assert copyrights.is_email(tok) is True, tok
+
+    def test_email_matcher_rejects_invalid_forms(self):
+        invalid_tokens = [
+            '',
+            'a',
+            'a@b.c',
+            'a@b.cd',
+            'a@bc.d',
+            'a@bc.abcd',
+            '@bc.de',
+            '<@bc.de>',
+            'atbc.de',
+            'aatb.de',
+            'a@@bc.de',
+            'a@b@c.de',
+            'mailto:foo@bar.com',
+            'foo(bar)@baz.com',
+            '1<a@bc.de',
+            'mail1<a@bc.de',
+            'a@.c.de',
+            'fooat.bar.de',
+            'fooat.batc.de',
+            'fooATbar.com',
+            'a@bc.12',
+            'a@bc.d1',
+            'a@bc..',
+            'é@bc.de',
+            'a@bc.dé',
+            'a@bc.de\n',
+        ]
+        for tok in invalid_tokens:
+            assert copyrights.is_email(tok) is False, tok
+
+    def test_email_matcher_matches_reference_regex(self):
+        reference_tokens = [
+            '', 'a', 'a@b.c', 'a@b.cd', 'a@bc.d', 'a@bc.de', 'a@bc.def', 'a@bc.defg',
+            '<a@bc.de>', '(a@bc.de)', '<a@bc.de>,', '(a@bc.de)).,', 'a@bc.de..', 'a@bc..de',
+            'mailto<a@bc.de>', 'Email(user@example.com).', 'A<a@bc.de>', '1<a@bc.de>',
+            'mail1<a@bc.de>', '<@bc.de>', '@bc.de', 'a@@bc.de', 'a@b@c.de',
+            'user+tag_1-2.3%4@sub-1.example.org', '123@456.io', 'a@1b.de', 'a@12.de',
+            'a@.c.de', 'a@b+.de', 'a@b.c.de', 'a@bc.12', 'a@bc.d1', 'a@bc.1d',
+            'aatbc.de', 'aatb.de', 'atbc.de', 'atatbc.de', 'fooat.bar.de',
+            'fooat.batc.de', 'fooat.batcd.de', 'fooatatbc.de', 'fooat+atbc.de',
+            'fooATbar.com', 'foo.baratbaz.org', 'mailto:foo@bar.com', '<foo@bar.info>',
+            'é@bc.de', 'a@bc.dé', 'foo(bar)@baz.com', 'abc<def<a@bc.de', '<<a@bc.de',
+            'a@bc..', 'foo_at_bar.com', 'foo+atbar.com', '1at23.ab', 'aat+c.de', 'a@+b.de',
+        ]
+        proc = subprocess.run(
+            [sys.executable, '-c', _REF_EMAIL_SCRIPT],
+            input=json.dumps(reference_tokens),
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=True,
+        )
+        expected = json.loads(proc.stdout)
+        actual = [copyrights.is_email(tok) for tok in reference_tokens]
+        assert actual == expected
+
+    def test_email_matcher_lexer_labels_and_copyright_detection(self):
+        detector = copyrights.CopyrightDetector()
+        sample_line = (
+            'user@example.com <patrik@fimml.at> fooatbar.com '
+            'mailto:me@ex.org bcdfg fooat.bar.de'
+        )
+        tokens = list(copyrights.get_tokens([(1, sample_line)]))
+        lexed = [(tok.value, tok.label) for tok in detector.lexer.lex_tokens(tokens)]
+        assert lexed == [
+            ('user@example.com', 'EMAIL'),
+            ('<patrik@fimml.at>', 'EMAIL'),
+            ('fooatbar.com', 'EMAIL'),
+            ('mailto:me@ex.org', 'EMAIL'),
+            ('bcdfg', 'NN'),
+            ('fooat.bar.de', 'URL2'),
+        ]
+
+        numbered_lines = [
+            (1, 'bcdfg' * 200),
+            (2, 'Copyright 2024 Alice Example <alice@example.org>'),
+            (3, 'foo' * 200 + 'at' + 'bar' * 200),
+        ]
+        detections = list(copyrights.detect_copyrights_from_lines(numbered_lines))
+        assert detections == [
+            copyrights.CopyrightDetection(
+                copyright='Copyright 2024 Alice Example <alice@example.org>',
+                start_line=2,
+                end_line=2,
+            ),
+            copyrights.HolderDetection(
+                holder='Alice Example',
+                start_line=2,
+                end_line=2,
+            ),
+        ]
+
+    def test_email_matcher_handles_adversarial_inputs(self):
+        adversarial_non_matches = [
+            'bcdfg' * 400,
+            'abaataba' * 300,
+            'a' * 2000 + 'b' * 2000 + '.com',
+            '(' + 'a' * 2000 + 'b' * 2000 + '.com',
+            'a' * 2000 + '@' + 'b' * 2000 + '@c.de',
+            'foo' * 500 + 'at.' + 'bar' * 500 + '.de',
+        ]
+        adversarial_match = 'a' * 2000 + 'bat' + 'c' * 2000 + '.com'
+
+        for tok in adversarial_non_matches:
+            assert copyrights.is_email(tok) is False
+        assert copyrights.is_email(adversarial_match) is True
+        detections = list(copyrights.detect_copyrights_from_lines([(1, 'bcdfg' * 2000)]))
+
+        assert detections == []

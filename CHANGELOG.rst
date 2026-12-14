@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Replace the backtracking ``YR`` and ``EMAIL`` copyright lexer regexes with
+  deterministic linear-time matchers to prevent scan timeouts on binary and
+  minified files.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4223
+
 v33.0.0 - 2026-10-30
 ------------------------
 
