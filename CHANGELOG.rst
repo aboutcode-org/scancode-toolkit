@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Parse Go module require and exclude blocks containing blank or comment-only
+  lines without losing their dependencies or raising an exception.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
