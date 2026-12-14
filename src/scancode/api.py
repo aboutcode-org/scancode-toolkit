@@ -155,6 +155,7 @@ def get_licenses(
     license_diagnostics=False,
     deadline=sys.maxsize,
     unknown_licenses=False,
+    approximate=True,
     **kwargs,
 ):
     """
@@ -175,6 +176,9 @@ def get_licenses(
     This is used to determine if a file contains mostly licensing.
 
     If ``unknown_licenses`` is True, also detect unknown licenses.
+
+    If ``approximate`` is True, perform approximate sequence matching as a last
+    matching step. Otherwise, only perform hash, exact, and expression matching.
     """
     from licensedcode.cache import build_spdx_license_expression
     from licensedcode.cache import get_cache
@@ -192,6 +196,7 @@ def get_licenses(
         min_score=min_score,
         deadline=deadline,
         unknown_licenses=unknown_licenses,
+        approximate=approximate,
         **kwargs,
     )
 

@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Add ``--license-no-sequence`` CLI option (and explicit ``approximate``
+  argument in ``detect_licenses`` and ``api.get_licenses``) to disable
+  approximate sequence matching in license detection for faster exact-only scans.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4945
+
 v33.0.0 - 2026-10-30
 ------------------------
 

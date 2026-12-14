@@ -196,3 +196,55 @@ def test_detection_is_correct_in_legacy_npm_package_json():
     expected_file = test_env.get_test_loc('plugin_license/package/package.expected.json')
     run_scan_click(['-lp', '--json-pp', result_file, test_dir])
     check_json_scan(expected_file, result_file, remove_uuid=True, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+
+
+def test_license_no_sequence_option_disables_approximate_matching():
+    import json
+    import shutil
+
+    test_dir = test_env.get_temp_dir('license_no_sequence')
+    shutil.copy(
+        test_env.get_test_loc('plugin_license/license_url/scan/apache-1.0.txt'),
+        os.path.join(test_dir, 'apache-1.0.txt'),
+    )
+    shutil.copy(
+        test_env.get_test_loc('approx/mit/mit4.c'),
+        os.path.join(test_dir, 'mit4.c'),
+    )
+
+    result_default = test_env.get_temp_file('default.json')
+    run_scan_click(['--license', '--strip-root', '--json-pp', result_default, test_dir])
+    with open(result_default) as rf:
+        default_data = json.load(rf)
+
+    default_by_path = {f['path']: f for f in default_data['files']}
+    assert default_by_path['mit4.c']['detected_license_expression'] == 'mit'
+    assert default_by_path['apache-1.0.txt']['detected_license_expression'] == 'apache-1.0'
+    assert '--license-no-sequence' not in default_data['headers'][0]['options']
+
+    result_no_seq = test_env.get_temp_file('no_seq.json')
+    run_scan_click([
+        '--license',
+        '--license-no-sequence',
+        '--strip-root',
+        '--json-pp', result_no_seq,
+        test_dir,
+    ])
+    with open(result_no_seq) as rf:
+        no_seq_data = json.load(rf)
+
+    assert no_seq_data['headers'][0]['options']['--license-no-sequence'] is True
+    no_seq_by_path = {f['path']: f for f in no_seq_data['files']}
+    assert no_seq_by_path['mit4.c']['detected_license_expression'] is None
+    assert no_seq_by_path['mit4.c']['license_detections'] == []
+    assert no_seq_by_path['apache-1.0.txt']['detected_license_expression'] == 'apache-1.0'
+
+
+def test_license_no_sequence_option_requires_license():
+    test_file = test_env.get_test_loc('approx/mit/mit4.c')
+    result_file = test_env.get_temp_file('json')
+    result = run_scan_click(
+        ['--license-no-sequence', '--json-pp', result_file, test_file],
+        expected_rc=2,
+    )
+    assert 'requires the option(s) --license' in result.output

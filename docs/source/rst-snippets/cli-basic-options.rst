@@ -18,6 +18,7 @@ documenting a program's options. For example:
                              - ``--license-text``
                              - ``--license-text-diagnostics``
                              - ``--license-diagnostics``
+                             - ``--license-no-sequence``
                              - ``--license-url-template TEXT``
                              - ``--license-score INT``
                              - ``--license-clarity-score``
@@ -132,6 +133,13 @@ documenting a program's options. For example:
 
           In license detections, include diagnostic details to figure out the
           license detection post processing steps applied.
+
+          Sub-option of: ``--license``
+
+--license-no-sequence
+
+          Disable approximate sequence matching in license detection. Only exact,
+          hash, and SPDX expression matches are used.
 
           Sub-option of: ``--license``
 
