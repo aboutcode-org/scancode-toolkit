@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Do not report a ``==X.*`` PyPI requirement as pinned. Its purl now has no
+  version, for example ``pkg:pypi/attrs`` where it used to be
+  ``pkg:pypi/attrs@23.%2A``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5621
+
 v33.0.0 - 2026-10-30
 ------------------------
 
