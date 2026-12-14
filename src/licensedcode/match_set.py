@@ -145,11 +145,67 @@ def multiset_counter(mset):
     return sum(mset.values())
 
 
+# Cache of {len_legalese: intbitset of range(len_legalese)}.
+_legalese_tids_sets = {}
+
+
 def high_tids_set_subset(tids_set, len_legalese):
     """
     Return a subset of a set of token ids that are only legalese tokens.
     """
-    return intbitset([i for i in tids_set if i < len_legalese])
+    legalese_tids = _legalese_tids_sets.get(len_legalese)
+    if legalese_tids is None:
+        legalese_tids = _legalese_tids_sets[len_legalese] = intbitset(range(len_legalese))
+    # A single C-level intersection instead of a Python loop over the set.
+    return tids_set & legalese_tids
+
+
+# Cache of {id(idx): (idx, list of intbitset)}: see get_rids_by_legalese_tid().
+_rids_by_legalese_tid_by_index = {}
+
+
+def get_rids_by_legalese_tid(idx):
+    """
+    Return a list, indexed by legalese token id, of the intbitset of the rule
+    ids whose token ids set contains that token, for the `idx` index. The list
+    is built on first use and cached for the life of the index.
+    """
+    cached = _rids_by_legalese_tid_by_index.get(id(idx))
+    if cached is not None and cached[0] is idx:
+        return cached[1]
+
+    len_legalese = idx.len_legalese
+    rids_by_tid = [[] for _ in range(len_legalese)]
+    for rid, tids_set in enumerate(idx.sets_by_rid):
+        if not tids_set:
+            continue
+        # intbitset iterates in increasing order: legalese ids come first
+        for tid in tids_set:
+            if tid >= len_legalese:
+                break
+            rids_by_tid[tid].append(rid)
+
+    rids_by_legalese_tid = [intbitset(rids) for rids in rids_by_tid]
+    _rids_by_legalese_tid_by_index[id(idx)] = (idx, rids_by_legalese_tid)
+    return rids_by_legalese_tid
+
+
+def get_rids_sharing_legalese(qset, idx, matchable_rids):
+    """
+    Return an intbitset of the rule ids from `matchable_rids` whose token ids
+    set shares at least one legalese token id with the `qset` query token ids
+    set. compare_token_sets() with filter_non_matching=True rejects every other
+    rule, as their high (legalese) intersection with the query is empty.
+    """
+    rids_by_legalese_tid = get_rids_by_legalese_tid(idx)
+    len_legalese = idx.len_legalese
+    rids = intbitset()
+    # intbitset iterates in increasing order: legalese ids come first
+    for tid in qset:
+        if tid >= len_legalese:
+            break
+        rids |= rids_by_legalese_tid[tid]
+    return intbitset([rid for rid in rids if rid in matchable_rids])
 
 
 def high_tids_multiset_subset(mset, len_legalese):
@@ -273,10 +329,13 @@ def compute_candidates(query_run, idx, matchable_rids, top=50,
     sortable_candidates_append = sortable_candidates.append
 
     sets_by_rid = idx.sets_by_rid
+    rules_by_rid = idx.rules_by_rid
 
-    for rid, rule in enumerate(idx.rules_by_rid):
-        if rid not in matchable_rids:
-            continue
+    # Only rules sharing a legalese token with the query can pass the
+    # filter_non_matching checks of compare_token_sets(): skip the others
+    # rather than comparing the query with every rule of the index.
+    for rid in get_rids_sharing_legalese(qset, idx, matchable_rids):
+        rule = rules_by_rid[rid]
 
         scores_vectors, high_set_intersection = compare_token_sets(
             qset=qset,
