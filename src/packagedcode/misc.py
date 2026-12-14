@@ -183,6 +183,17 @@ class AndroidAppArchiveHandler(models.NonAssemblableDatafileHandler):
     documentation_url = 'https://en.wikipedia.org/wiki/Apk_(file_format)'
 
 
+# see https://developer.android.com/guide/app-bundle/app-bundle-format
+class AndroidAppBundleHandler(models.NonAssemblableDatafileHandler):
+    datasource_id = 'android_aab'
+    default_package_type = 'android'
+    default_primary_language = 'Java'
+    path_patterns = ('*.aab',)
+    filetypes = ('zip archive',)
+    description = 'Android app bundle'
+    documentation_url = 'https://developer.android.com/guide/app-bundle'
+
+
 # see http://tools.android.com/tech-docs/new-build-system/aar-formats
 class AndroidLibraryHandler(models.NonAssemblableDatafileHandler):
     datasource_id = 'android_aar_library'

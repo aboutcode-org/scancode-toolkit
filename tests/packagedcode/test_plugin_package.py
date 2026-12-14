@@ -23,6 +23,43 @@ from commoncode.system import on_linux
 class TestPlugins(PackageTester):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
 
+    def test_package_command_scan_android_aab(self):
+        # see https://github.com/aboutcode-org/scancode-toolkit/issues/3640
+        # Build a minimal .aab (a ZIP with the standard Android App Bundle
+        # layout) at test time with fixed entry timestamps, so the fixture
+        # bytes -- and therefore the scanned file hashes -- are stable.
+        import zipfile
+        test_dir = self.get_temp_dir('android_aab')
+        aab_path = os.path.join(test_dir, 'basic.aab')
+        with zipfile.ZipFile(aab_path, 'w', zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr(
+                zipfile.ZipInfo('BundleConfig.pb', date_time=(1980, 1, 1, 0, 0, 0)),
+                b'',
+            )
+            zf.writestr(
+                zipfile.ZipInfo(
+                    'base/manifest/AndroidManifest.xml',
+                    date_time=(1980, 1, 1, 0, 0, 0),
+                ),
+                b'\x03\x00\x08\x00',
+            )
+            zf.writestr(
+                zipfile.ZipInfo(
+                    'base/dex/classes.dex', date_time=(1980, 1, 1, 0, 0, 0)
+                ),
+                b'dex\n035\x00',
+            )
+            zf.writestr(
+                zipfile.ZipInfo(
+                    'base/assets/asset.txt', date_time=(1980, 1, 1, 0, 0, 0)
+                ),
+                b'hello',
+            )
+        result_file = self.get_temp_file('json')
+        expected_file = self.get_test_loc('plugin/android-aab-package-expected.json')
+        run_scan_click(['--package', '--strip-root', '--processes', '-1', test_dir, '--json', result_file])
+        check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
     def test_package_command_scan_about(self):
         test_dir = self.get_test_loc('about/aboutfiles/')
         result_file = self.get_temp_file('json')

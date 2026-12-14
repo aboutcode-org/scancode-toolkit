@@ -77,6 +77,57 @@ class TestModels(PackageTester):
         ]
         assert list(pd.to_dict().items()) == expected
 
+    def test_Package_creation_and_dump_android_aab(self):
+        # see https://github.com/aboutcode-org/scancode-toolkit/issues/3640
+        pd = misc.AndroidAppBundleHandler.create_default_package_data(
+            name='someAndroidPAcakge',
+        )
+        expected = [
+            ('type', 'android'),
+            ('namespace', None),
+            ('name', 'someAndroidPAcakge'),
+            ('version', None),
+            ('qualifiers', {}),
+            ('subpath', None),
+            ('primary_language', 'Java'),
+            ('description', None),
+            ('release_date', None),
+            ('parties', []),
+            ('keywords', []),
+            ('homepage_url', None),
+            ('download_url', None),
+            ('size', None),
+            ('sha1', None),
+            ('md5', None),
+            ('sha256', None),
+            ('sha512', None),
+            ('bug_tracking_url', None),
+            ('code_view_url', None),
+            ('vcs_url', None),
+            ('copyright', None),
+            ('holder', None),
+            ('declared_license_expression', None),
+            ('declared_license_expression_spdx', None),
+            ('license_detections', []),
+            ('other_license_expression', None),
+            ('other_license_expression_spdx', None),
+            ('other_license_detections', []),
+            ('extracted_license_statement', None),
+            ('notice_text', None),
+            ('source_packages', []),
+            ('file_references', []),
+            ('is_private', False),
+            ('is_virtual', False),
+            ('extra_data', {}),
+            ('dependencies', []),
+            ('repository_homepage_url', None),
+            ('repository_download_url', None),
+            ('api_data_url', None),
+            ('datasource_id', 'android_aab'),
+            ('purl', 'pkg:android/someAndroidPAcakge'),
+        ]
+        assert list(pd.to_dict().items()) == expected
+
     def test_Package_simple(self):
         package_mapping = dict(
             datasource_id = 'rpm_archive',
