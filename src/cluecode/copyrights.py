@@ -2524,6 +2524,9 @@ GRAMMAR = """
     # Android Open Source Project, 3Dfx Interactive, Inc.
     COMPANY: {<NN>? <NN> <NNP> <COMP>}        #205
 
+    # Copyright (c) OASIS Open 2016
+    COMPANY: {<CAPS> <NN> <YR-RANGE>}        #205.1
+
     NAME: {<NNP> <NNP> <COMP> <CONTRIBUTORS> <URL|URL2>} #206
 
     # Thai Open Source Software Center Ltd
