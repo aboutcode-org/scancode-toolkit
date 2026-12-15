@@ -281,6 +281,7 @@ generated = "summarycode.generated:GeneratedCodeDetector"
 # module for details and doc.
 [project.entry-points.scancode_post_scan]
 summary = "summarycode.summarizer:ScanSummary"
+package-summary = "packagedcode.plugin_package:PackageSummary"
 tallies = "summarycode.tallies:Tallies"
 tallies-with-details = "summarycode.tallies:TalliesWithDetails"
 tallies-key-files = "summarycode.tallies:KeyFilesTallies"
