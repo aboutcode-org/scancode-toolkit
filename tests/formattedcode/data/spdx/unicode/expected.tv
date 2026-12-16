@@ -3,7 +3,7 @@ SPDXVersion: SPDX-2.2
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: SPDX Document created by ScanCode Toolkit
-DocumentNamespace: http://spdx.org/spdxdocs/unicode-703eb435-de95-4bbd-a476-aa83f77c0220
+DocumentNamespace: http://spdx.org/spdxdocs/unicode-31ed8931-7c46-4834-8242-75848c689600
 DocumentComment: <text>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -15,7 +15,7 @@ SPDX License List: 3.28</text>
 ## Creation Information
 LicenseListVersion: 3.28
 Creator: Tool: scancode-toolkit 33.0.0
-Created: 2026-12-03T09:53:20Z
+Created: 2026-12-16T07:41:48Z
 
 ## Package Information
 PackageName: unicode
@@ -85,4 +85,6 @@ LicenseName: Agere BSD
 LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/agere-bsd.LICENSE
 </text>
 
+## Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-001
 

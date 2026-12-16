@@ -9,7 +9,7 @@ ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</comment>
 	<creationInfo>
-		<created>2026-12-03T09:53:12Z</created>
+		<created>2026-12-16T07:41:43Z</created>
 		<creators>Tool: scancode-toolkit 33.0.0</creators>
 		<licenseListVersion>3.28</licenseListVersion>
 	</creationInfo>
@@ -202,7 +202,7 @@ Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</ext
 	</hasExtractedLicensingInfos>
 	<name>SPDX Document created by ScanCode Toolkit</name>
 	<spdxVersion>SPDX-2.2</spdxVersion>
-	<documentNamespace>http://spdx.org/spdxdocs/scan-d061a56a-8b55-4ca2-a1a4-b98af2b030dc</documentNamespace>
+	<documentNamespace>http://spdx.org/spdxdocs/scan-2ffee7da-41a2-4198-a10b-43646ecdcab2</documentNamespace>
 	<packages>
 		<SPDXID>SPDXRef-001</SPDXID>
 		<copyrightText>Copyright (c) 2017 nexB Inc. and others
@@ -237,6 +237,11 @@ Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</ext
 		<licenseInfoInFiles>LicenseRef-scancode-other-permissive</licenseInfoInFiles>
 		<licenseInfoInFiles>LicenseRef-scancode-other-copyleft</licenseInfoInFiles>
 	</files>
+	<relationships>
+		<spdxElementId>SPDXRef-DOCUMENT</spdxElementId>
+		<relatedSpdxElement>SPDXRef-001</relatedSpdxElement>
+		<relationshipType>DESCRIBES</relationshipType>
+	</relationships>
 	<relationships>
 		<spdxElementId>SPDXRef-001</spdxElementId>
 		<relatedSpdxElement>SPDXRef-2</relatedSpdxElement>

@@ -4,50 +4,59 @@
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 >
-  <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#SPDXRef-001">
-    <spdx:packageVerificationCode>
-      <spdx:PackageVerificationCode rdf:nodeID="N027a3466845e479f8d0c83ff92d7fbe3">
-        <spdx:packageVerificationCodeValue>b49eeefd776fb76555378d07fd05d986a249a2b3</spdx:packageVerificationCodeValue>
-      </spdx:PackageVerificationCode>
-    </spdx:packageVerificationCode>
-    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
-    <spdx:name>scan</spdx:name>
-    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#SPDXRef-DOCUMENT">
+    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
     <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="Nd70060bb29f34d12a7363bb3148e2ad5">
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+      <spdx:Relationship rdf:nodeID="N92bfb74c6f5e4b7da77520a8aaeefa60">
         <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#SPDXRef-2">
+          <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#SPDXRef-001">
+            <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
             <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
 </spdx:copyrightText>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="Nf7be69b1064f4f38931bdd65a29b1ec5">
-                <spdx:checksumValue>f9c28fa2714ad0c2e36d3e5561afb0031fa76831</spdx:checksumValue>
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-              </spdx:Checksum>
-            </spdx:checksum>
-            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-            <spdx:fileName>./scan/NOTICE</spdx:fileName>
-          </spdx:File>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
+            <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
+            <spdx:relationship>
+              <spdx:Relationship rdf:nodeID="N27491cb7524b45d0b0b0537f0127efbe">
+                <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+                <spdx:relatedSpdxElement>
+                  <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#SPDXRef-2">
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-scancode-acknowledgment"/>
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-copyleft"/>
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LicenseRef-scancode-other-permissive"/>
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+                    <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
+</spdx:copyrightText>
+                    <spdx:checksum>
+                      <spdx:Checksum rdf:nodeID="N2663e507a1ab42beaf6e218adb74e05c">
+                        <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+                        <spdx:checksumValue>f9c28fa2714ad0c2e36d3e5561afb0031fa76831</spdx:checksumValue>
+                      </spdx:Checksum>
+                    </spdx:checksum>
+                    <spdx:fileName>./scan/NOTICE</spdx:fileName>
+                    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+                  </spdx:File>
+                </spdx:relatedSpdxElement>
+              </spdx:Relationship>
+            </spdx:relationship>
+            <spdx:name>scan</spdx:name>
+            <spdx:packageVerificationCode>
+              <spdx:PackageVerificationCode rdf:nodeID="N9e0bd320e07b4b12b0f4805bbbc3deb5">
+                <spdx:packageVerificationCodeValue>b49eeefd776fb76555378d07fd05d986a249a2b3</spdx:packageVerificationCodeValue>
+              </spdx:PackageVerificationCode>
+            </spdx:packageVerificationCode>
+          </spdx:Package>
         </spdx:relatedSpdxElement>
+        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_describes"/>
       </spdx:Relationship>
     </spdx:relationship>
-    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:copyrightText>Copyright (c) 2017 nexB Inc. and others
-</spdx:copyrightText>
-  </spdx:Package>
-  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#SPDXRef-DOCUMENT">
     <rdfs:comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -56,27 +65,7 @@ ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</rdfs:comment>
     <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#LicenseRef-scancode-scancode-acknowledgment">
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
-</rdfs:comment>
-        <spdx:licenseId>LicenseRef-scancode-scancode-acknowledgment</spdx:licenseId>
-        <spdx:name>ScanCode acknowledgment</spdx:name>
-        <spdx:extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
-</spdx:extractedText>
-      </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#LicenseRef-scancode-other-copyleft">
-        <spdx:licenseId>LicenseRef-scancode-other-copyleft</spdx:licenseId>
-        <spdx:name>Other Copyleft Licenses</spdx:name>
-        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
-</rdfs:comment>
-        <spdx:extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
-</spdx:extractedText>
-      </spdx:ExtractedLicensingInfo>
-    </spdx:hasExtractedLicensingInfo>
-    <spdx:hasExtractedLicensingInfo>
-      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-f48d95c3-acc7-4208-b3a8-36bbe3ed32d8#LicenseRef-scancode-other-permissive">
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#LicenseRef-scancode-other-permissive">
         <spdx:name>Other Permissive Licenses</spdx:name>
         <spdx:licenseId>LicenseRef-scancode-other-permissive</spdx:licenseId>
         <spdx:extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
@@ -85,15 +74,33 @@ SPDX License List: 3.28</rdfs:comment>
 </rdfs:comment>
       </spdx:ExtractedLicensingInfo>
     </spdx:hasExtractedLicensingInfo>
-    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
+    <spdx:hasExtractedLicensingInfo>
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#LicenseRef-scancode-other-copyleft">
+        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+</rdfs:comment>
+        <spdx:licenseId>LicenseRef-scancode-other-copyleft</spdx:licenseId>
+        <spdx:extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+</spdx:extractedText>
+        <spdx:name>Other Copyleft Licenses</spdx:name>
+      </spdx:ExtractedLicensingInfo>
+    </spdx:hasExtractedLicensingInfo>
+    <spdx:hasExtractedLicensingInfo>
+      <spdx:ExtractedLicensingInfo rdf:about="http://spdx.org/spdxdocs/scan-b2f1a5ab-98ec-4259-8bef-5f011f53646a#LicenseRef-scancode-scancode-acknowledgment">
+        <spdx:licenseId>LicenseRef-scancode-scancode-acknowledgment</spdx:licenseId>
+        <rdfs:comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+</rdfs:comment>
+        <spdx:name>ScanCode acknowledgment</spdx:name>
+        <spdx:extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+</spdx:extractedText>
+      </spdx:ExtractedLicensingInfo>
+    </spdx:hasExtractedLicensingInfo>
+    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
     <spdx:creationInfo>
-      <spdx:CreationInfo rdf:nodeID="N7a1ca005d15d44d3935273939addd2f8">
-        <spdx:created>2026-12-03T09:53:05Z</spdx:created>
+      <spdx:CreationInfo rdf:nodeID="N114a1d28816b44b5b14821d8bb825a7a">
         <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
+        <spdx:created>2026-12-16T07:41:38Z</spdx:created>
         <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
       </spdx:CreationInfo>
     </spdx:creationInfo>
-    <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
   </spdx:SpdxDocument>
 </rdf:RDF>

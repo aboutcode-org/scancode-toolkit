@@ -77,6 +77,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Ritiek Malhotra @ritiek
 - Rohit Potter @rpotter12
 - Sankha Das @sankha555
+- Sahil Kumar @Samyra312007
 - Saravanan G @SaravananOffl
 - Sarita Singh @itssingh
 - Savino Sguera @savinos
