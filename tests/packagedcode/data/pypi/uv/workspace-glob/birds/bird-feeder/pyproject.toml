@@ -1,0 +1,13 @@
+# Modeled on the UV workspace documentation example:
+# https://docs.astral.sh/uv/concepts/projects/workspaces/
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "bird-feeder"
+version = "0.1.0"
+description = "A workspace member which depends on another workspace member."
+requires-python = ">=3.12"
+dependencies = ["anyio>=4", "owl"]
+
+[tool.uv.sources]
+owl = { workspace = true }

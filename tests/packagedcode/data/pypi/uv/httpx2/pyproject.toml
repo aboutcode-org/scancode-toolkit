@@ -1,0 +1,35 @@
+# Trimmed copy of https://github.com/pydantic/httpx2/blob/main/pyproject.toml
+# for testing UV package manager workspace support.
+# Original source is BSD-3-Clause licensed.
+# SPDX-License-Identifier: BSD-3-Clause
+
+[tool.uv]
+package = false
+default-groups = ["dev", "docs", "bench"]
+required-version = ">=0.8.6"
+exclude-newer = "7 days"
+exclude-newer-package = { certifi = "2026-10-21T00:00:00Z" }
+
+[tool.uv.workspace]
+members = ["src/httpx2", "src/httpcore2"]
+
+[tool.uv.sources]
+httpcore2 = { workspace = true }
+httpx2 = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "httpx2[brotli,cli,http2,socks,ws,zstd]",
+  "httpcore2[asyncio,trio,http2,socks]",
+  # Tests
+  "pytest>=9.1.0",
+  "pytest-codspeed>=5.0.3",
+  # Linting
+  "mypy>=2.3.1",
+  "ruff>=0.16.4",
+]
+docs = ["zensical>=0.0.57", "mkdocstrings[python]>=1.0.6"]
+bench = [
+  "aiohttp>=3.14.3",
+  "pyinstrument>=5.1.3",
+]

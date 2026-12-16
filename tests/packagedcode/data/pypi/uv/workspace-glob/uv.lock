@@ -1,0 +1,38 @@
+# Modeled on the UV workspace documentation example:
+# https://docs.astral.sh/uv/concepts/projects/workspaces/
+# SPDX-License-Identifier: Apache-2.0
+
+version = 1
+requires-python = ">=3.12"
+
+[[package]]
+name = "albatross"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "bird-feeder" },
+    { name = "anyio" },
+]
+
+[[package]]
+name = "bird-feeder"
+version = "0.1.0"
+source = { editable = "birds/bird-feeder" }
+dependencies = [
+    { name = "owl" },
+    { name = "anyio" },
+]
+
+[[package]]
+name = "owl"
+version = "0.1.0"
+source = { editable = "birds/owl" }
+
+[[package]]
+name = "anyio"
+version = "4.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/13/8d64c88ed05f5bb63eff7ffb08dbabd73f4567e79e59339f31b889bac569/anyio-4.3.0.tar.gz", hash = "sha256:f75253795a87df48568485fd18cdd2a3fa5c4f7c5be8e5e36637733fce06fed6", size = 159642 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bf/af/22e1f27a623fabe726f-information/anyio-4.3.0-py3-none-any.whl", hash = "sha256:048e05d0f6caeed70d731f3db756d35dcc1f35747c8c403364a8332c630441b8", size = 85584 },
+]
