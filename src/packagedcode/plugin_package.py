@@ -13,16 +13,15 @@ import os
 
 import attr
 import click
+from plugincode.post_scan import PostScanPlugin, post_scan_impl
 
-from commoncode.cliutils import PluggableCommandLineOption
+from commoncode.cliutils import PluggableCommandLineOption, POST_SCAN_GROUP
 from commoncode.cliutils import DOC_GROUP
-from commoncode.cliutils import SCAN_GROUP, POST_SCAN_GROUP
+from commoncode.cliutils import SCAN_GROUP
 from commoncode.resource import Resource
 from commoncode.resource import strip_first_path_segment
 from plugincode.scan import scan_impl
-from plugincode.post_scan import post_scan_impl
 from plugincode.scan import ScanPlugin
-from plugincode.post_scan import PostScanPlugin
 
 from licensedcode.cache import build_spdx_license_expression
 from licensedcode.cache import get_cache
@@ -58,6 +57,7 @@ if TRACE or TRACE_LICENSE or TRACE_ASSEMBLY:
     logging.basicConfig(stream=sys.stdout)
     logger.setLevel(logging.DEBUG)
 
+
     def logger_debug(*args):
         return logger.debug(' '.join(isinstance(a, str) and a or repr(a) for a in args))
 
@@ -81,14 +81,13 @@ def print_packages(ctx, param, value):
 
 
 def get_available_package_parsers(docs=False):
-
     from packagedcode import ALL_DATAFILE_HANDLERS
 
     all_data_packages = []
 
     for cls in sorted(
-        ALL_DATAFILE_HANDLERS,
-        key=lambda pc: (pc.default_package_type or '', pc.datasource_id),
+            ALL_DATAFILE_HANDLERS,
+            key=lambda pc: (pc.default_package_type or '', pc.datasource_id),
     ):
         if cls.datasource_id is None:
             raise Exception(cls)
@@ -107,7 +106,7 @@ def get_available_package_parsers(docs=False):
                 data_packages['package_type'] = cls.default_package_type
             data_packages['datasource_id'] = f"``{cls.datasource_id}``"
             supported_oses = ', '.join(f"``{os_type}``" for os_type in supported_oses)
-            
+
         else:
             path_patterns = ', '.join(repr(p) for p in cls.path_patterns)
             supported_oses = ', '.join(repr(os_type) for os_type in supported_oses)
@@ -215,12 +214,12 @@ class PackageScanner(ScanPlugin):
         return package or system_package or package_in_compiled or package_only
 
     def get_scanner(
-        self,
-        package=True,
-        system_package=False,
-        package_in_compiled=False,
-        package_only=False,
-        **kwargs
+            self,
+            package=True,
+            system_package=False,
+            package_in_compiled=False,
+            package_only=False,
+            **kwargs
     ):
         """
         Return a scanner callable to scan a file for package data.
@@ -286,7 +285,8 @@ class PackageScanner(ScanPlugin):
             # the references, look for license detections and add them back
             modified = list(add_referenced_license_matches_for_package(resource, codebase))
             if TRACE_LICENSE and modified:
-                logger_debug(f'packagedcode: process_codebase: add_referenced_license_matches_for_package: modified: {modified}')
+                logger_debug(
+                    f'packagedcode: process_codebase: add_referenced_license_matches_for_package: modified: {modified}')
 
             # If there is a LICENSE file on the same level as the manifest, and no license
             # is detected in the package_data, we add the license from the file
@@ -304,12 +304,15 @@ class PackageScanner(ScanPlugin):
                 # we check if the referenced file is present beside the package manifest for the package
                 modified = add_referenced_license_detection_from_package_manifest_siblings(resource, codebase)
                 if TRACE_LICENSE and modified:
-                    logger_debug(f'packagedcode: process_codebase: add_referenced_license_detection_from_package_manifest_siblings: modified: {modified}')
+                    logger_debug(
+                        f'packagedcode: process_codebase: add_referenced_license_detection_from_package_manifest_siblings: modified: {modified}')
 
                 # If there is a unknown reference to a package we add the license
                 # from the package license detection
                 modified = list(add_referenced_license_detection_from_package(resource, codebase))
                 if TRACE_LICENSE and modified:
+                    logger_debug(
+                        f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
                     logger_debug(f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
 
 
