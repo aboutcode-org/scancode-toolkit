@@ -23,6 +23,7 @@ from licensedcode.legalese import common_license_words
 from licensedcode import match
 from licensedcode import match_aho
 from licensedcode import match_hash
+from licensedcode import match_notice
 from licensedcode import match_seq
 from licensedcode import match_set
 from licensedcode import match_spdx_lid
@@ -981,13 +982,19 @@ class LicenseIndex(object):
         """
 
         whole_query_run = qry.whole_query_run()
+        notice_match = None
+        if not as_expression and match_notice.is_notice_file(qry.location):
+            notice_match = match_notice.match_notice(idx=self, qry=qry)
+
         if not whole_query_run or not whole_query_run.matchables:
-            return []
+            return [notice_match] if notice_match else []
 
         if not _skip_hash_match:
             matches = match_hash.hash_match(self, whole_query_run)
             if matches:
                 match.set_matched_lines(matches, qry.line_by_pos)
+                if notice_match:
+                    matches.append(notice_match)
                 return matches
 
         get_spdx_id_matches = partial(
@@ -1118,7 +1125,7 @@ class LicenseIndex(object):
             matches.extend(weak_matches)
 
         if not matches:
-            return []
+            return [notice_match] if notice_match else []
 
         if TRACE:
             logger_debug()
@@ -1135,6 +1142,9 @@ class LicenseIndex(object):
             filter_false_positive=True,
             merge=True,
         )
+
+        if notice_match:
+            matches.append(notice_match)
 
         matches.sort()
 

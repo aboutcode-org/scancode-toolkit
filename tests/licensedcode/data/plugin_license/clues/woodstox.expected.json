@@ -1,36 +1,13 @@
 {
   "license_detections": [
     {
-      "identifier": "apache_2_0-aef5c472-cdfd-dc5f-c152-40e3d96f140e",
+      "identifier": "apache_2_0-5cfe427a-39f3-1c1c-f545-e4494d3213f8",
       "license_expression": "apache-2.0",
       "license_expression_spdx": "Apache-2.0",
       "detection_count": 1,
-      "detection_log": [],
-      "reference_matches": [
-        {
-          "license_expression": "apache-2.0",
-          "license_expression_spdx": "Apache-2.0",
-          "from_file": "woodstox/ASL2.0",
-          "start_line": 2,
-          "end_line": 4,
-          "matcher": "1-hash",
-          "score": 100.0,
-          "matched_length": 12,
-          "match_coverage": 100.0,
-          "rule_relevance": 100,
-          "rule_identifier": "apache-2.0_791.RULE",
-          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_791.RULE",
-          "matched_text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/",
-          "matched_text_diagnostics": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/"
-        }
-      ]
-    },
-    {
-      "identifier": "apache_2_0-e6c6a798-7f38-0f45-701a-6f3304caf1ee",
-      "license_expression": "apache-2.0",
-      "license_expression_spdx": "Apache-2.0",
-      "detection_count": 1,
-      "detection_log": [],
+      "detection_log": [
+        "apache-section-4-notice"
+      ],
       "reference_matches": [
         {
           "license_expression": "apache-2.0",
@@ -47,6 +24,65 @@
           "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_jna1.RULE",
           "matched_text": "This copy of Woodstox XML processor is licensed under the\nApache (Software) License, version 2.0 (\"the License\").\nSee the License for details about distribution rights, and the\nspecific rights regarding derivate works.\n\nYou may obtain a copy of the License at:\n\nhttp://www.apache.org/licenses/\n\nA copy is also included in the downloadable source code package\ncontaining Woodstox, in file \"ASL2.0\", under the same directory",
           "matched_text_diagnostics": "is licensed under the\nApache (Software) License, version 2.0 (\"the License\").\nSee the License for details about distribution rights, and the\nspecific rights regarding derivate works.\n\nYou may obtain a copy of the License at:\n\nhttp://www.apache.org/licenses/\n\nA copy is also included in the downloadable source code package\ncontaining"
+        },
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": "woodstox/NOTICE",
+          "start_line": 1,
+          "end_line": 8,
+          "matcher": "7-notice",
+          "score": 100.0,
+          "matched_length": 43,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "license-detection-notice-037f41b88a18f5fc3d1062aeb22f67a5882eff7c",
+          "rule_url": null,
+          "matched_text": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file.",
+          "matched_text_diagnostics": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file."
+        }
+      ]
+    },
+    {
+      "identifier": "apache_2_0-a6d52441-eed5-d0ef-68d3-309aeaca5ce7",
+      "license_expression": "apache-2.0",
+      "license_expression_spdx": "Apache-2.0",
+      "detection_count": 1,
+      "detection_log": [
+        "apache-section-4-notice"
+      ],
+      "reference_matches": [
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": "woodstox/ASL2.0",
+          "start_line": 2,
+          "end_line": 4,
+          "matcher": "1-hash",
+          "score": 100.0,
+          "matched_length": 12,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "apache-2.0_791.RULE",
+          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_791.RULE",
+          "matched_text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/",
+          "matched_text_diagnostics": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/"
+        },
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": "woodstox/NOTICE",
+          "start_line": 1,
+          "end_line": 8,
+          "matcher": "7-notice",
+          "score": 100.0,
+          "matched_length": 43,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "license-detection-notice-037f41b88a18f5fc3d1062aeb22f67a5882eff7c",
+          "rule_url": null,
+          "matched_text": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file.",
+          "matched_text_diagnostics": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file."
         }
       ]
     }
@@ -224,6 +260,35 @@
       "ignorable_urls": [],
       "ignorable_emails": [],
       "text": "This product currently only contains code developed by authors of specific components, as identified by the source code files."
+    },
+    {
+      "license_expression": "apache-2.0",
+      "identifier": "license-detection-notice-037f41b88a18f5fc3d1062aeb22f67a5882eff7c",
+      "language": "en",
+      "rule_url": null,
+      "is_license_text": false,
+      "is_license_notice": true,
+      "is_license_reference": false,
+      "is_license_tag": false,
+      "is_license_intro": false,
+      "is_license_clue": false,
+      "is_required_phrase": false,
+      "skip_for_required_phrase_generation": false,
+      "is_continuous": false,
+      "is_builtin": true,
+      "is_from_license": false,
+      "is_synthetic": true,
+      "length": 43,
+      "relevance": 100,
+      "minimum_coverage": 0,
+      "referenced_filenames": [],
+      "notes": "Apache Section 4 NOTICE file.",
+      "ignorable_copyrights": [],
+      "ignorable_holders": [],
+      "ignorable_authors": [],
+      "ignorable_urls": [],
+      "ignorable_emails": [],
+      "text": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file."
     }
   ],
   "files": [
@@ -252,10 +317,28 @@
               "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_791.RULE",
               "matched_text": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/",
               "matched_text_diagnostics": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/"
+            },
+            {
+              "license_expression": "apache-2.0",
+              "license_expression_spdx": "Apache-2.0",
+              "from_file": "woodstox/NOTICE",
+              "start_line": 1,
+              "end_line": 8,
+              "matcher": "7-notice",
+              "score": 100.0,
+              "matched_length": 43,
+              "match_coverage": 100.0,
+              "rule_relevance": 100,
+              "rule_identifier": "license-detection-notice-037f41b88a18f5fc3d1062aeb22f67a5882eff7c",
+              "rule_url": null,
+              "matched_text": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file.",
+              "matched_text_diagnostics": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file."
             }
           ],
-          "detection_log": [],
-          "identifier": "apache_2_0-aef5c472-cdfd-dc5f-c152-40e3d96f140e"
+          "detection_log": [
+            "apache-section-4-notice"
+          ],
+          "identifier": "apache_2_0-a6d52441-eed5-d0ef-68d3-309aeaca5ce7"
         }
       ],
       "license_clues": [],
@@ -287,10 +370,28 @@
               "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_jna1.RULE",
               "matched_text": "This copy of Woodstox XML processor is licensed under the\nApache (Software) License, version 2.0 (\"the License\").\nSee the License for details about distribution rights, and the\nspecific rights regarding derivate works.\n\nYou may obtain a copy of the License at:\n\nhttp://www.apache.org/licenses/\n\nA copy is also included in the downloadable source code package\ncontaining Woodstox, in file \"ASL2.0\", under the same directory",
               "matched_text_diagnostics": "is licensed under the\nApache (Software) License, version 2.0 (\"the License\").\nSee the License for details about distribution rights, and the\nspecific rights regarding derivate works.\n\nYou may obtain a copy of the License at:\n\nhttp://www.apache.org/licenses/\n\nA copy is also included in the downloadable source code package\ncontaining"
+            },
+            {
+              "license_expression": "apache-2.0",
+              "license_expression_spdx": "Apache-2.0",
+              "from_file": "woodstox/NOTICE",
+              "start_line": 1,
+              "end_line": 8,
+              "matcher": "7-notice",
+              "score": 100.0,
+              "matched_length": 43,
+              "match_coverage": 100.0,
+              "rule_relevance": 100,
+              "rule_identifier": "license-detection-notice-037f41b88a18f5fc3d1062aeb22f67a5882eff7c",
+              "rule_url": null,
+              "matched_text": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file.",
+              "matched_text_diagnostics": "This product currently only contains code developed by authors\nof specific components, as identified by the source code files.\n\nSince product implements StAX API, it has dependencies to StAX API\nclasses.\n\nFor additional credits (generally to people who reported problems)\nsee CREDITS file."
             }
           ],
-          "detection_log": [],
-          "identifier": "apache_2_0-e6c6a798-7f38-0f45-701a-6f3304caf1ee"
+          "detection_log": [
+            "apache-section-4-notice"
+          ],
+          "identifier": "apache_2_0-5cfe427a-39f3-1c1c-f545-e4494d3213f8"
         }
       ],
       "license_clues": [],

@@ -2554,6 +2554,7 @@ class Rule(BasicRule):
         rule_subclass_by_identifier_prefix = {
             "spdx-license-identifier": SpdxRule,
             "license-detection-unknown": UnknownRule,
+            NOTICE_RULE_IDENTIFIER_PREFIX: NoticeRule,
             "package-manifest": UnDetectedRule,
         }
 
@@ -2797,6 +2798,40 @@ class UnknownRule(SynthethicRule):
         self.notes = 'Unknown license based on a composite of license words.'
         self.is_synthetic = True
         self.setup()
+
+
+NOTICE_RULE_IDENTIFIER_PREFIX = 'license-detection-notice'
+
+
+@attr.s(slots=True, repr=False)
+class NoticeRule(SynthethicRule):
+    """
+    A specialized rule object that is used for Apache Section 4 NOTICE files.
+
+    These rules are built dynamically at matching time from the complete text of
+    a NOTICE file and are not backed by a static .RULE file.
+    """
+
+    @property
+    def _unique_id(self):
+        # Hash only the NOTICE text so the identifier stays invariant when
+        # license_expression is updated from None to 'apache-2.0' in post-processing.
+        return sha1(repr(self.text).encode('utf-8')).hexdigest()
+
+    def __attrs_post_init__(self, *args, **kwargs):
+        self.identifier = f'{NOTICE_RULE_IDENTIFIER_PREFIX}-{self._unique_id}'
+        self.is_license_notice = True
+        self.is_small = False
+        self.relevance = 100
+        self.has_stored_relevance = True
+        self.is_synthetic = True
+        self.notes = 'Apache Section 4 NOTICE file.'
+        self.setup()
+
+    def spdx_license_expression(self):
+        if not self.license_expression:
+            return None
+        return super(NoticeRule, self).spdx_license_expression()
 
 
 @attr.s(slots=True, repr=False)

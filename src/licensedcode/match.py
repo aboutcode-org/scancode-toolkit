@@ -598,6 +598,10 @@ class LicenseMatch(object):
         in the matched range (including unknowns and unmatched) and the matched
         rule relevance.
         """
+        from licensedcode.match_notice import MATCH_NOTICE
+        if self.matcher == MATCH_NOTICE:
+            return float(self.rule.relevance)
+
         # relevance is a number between 0 and 100. Divide by 100
         relevance = self.rule.relevance / 100
         if not relevance:
@@ -773,6 +777,10 @@ class LicenseMatch(object):
         if TRACE_MATCHED_TEXT and not TRACE_REPR_ALL_MATCHED_TEXTS:
             logger_debug(f'LicenseMatch.matched_text: self.query: {self.query}')
 
+        from licensedcode.match_notice import MATCH_NOTICE
+        if self.matcher == MATCH_NOTICE and self.rule.text:
+            return self.rule.text
+
         query = self.query
         if not query:
             # TODO: should we raise an exception instead???
@@ -806,14 +814,22 @@ class LicenseMatch(object):
         """
         Return a "result" scan data built from a LicenseMatch object.
         """
+        from licensedcode.match_notice import MATCH_NOTICE
+
         matched_text = None
         matched_text_diagnostics = None
+        is_notice_match = self.matcher == MATCH_NOTICE
 
-        if include_text:
+        if include_text or is_notice_match:
             if license_text_diagnostics:
-                matched_text_diagnostics = self.matched_text(whole_lines=False, highlight=True)
+                if is_notice_match:
+                    matched_text_diagnostics = self.rule.text
+                else:
+                    matched_text_diagnostics = self.matched_text(whole_lines=False, highlight=True)
 
-            if whole_lines:
+            if is_notice_match:
+                matched_text = self.rule.text
+            elif whole_lines:
                 matched_text = self.matched_text(whole_lines=True, highlight=False)
             else:
                 matched_text = self.matched_text(whole_lines=False, highlight=False)
@@ -833,7 +849,7 @@ class LicenseMatch(object):
         result['rule_identifier'] = self.rule.identifier
         result['rule_url'] = self.rule.rule_url
 
-        if include_text:
+        if include_text or is_notice_match:
             result['matched_text'] = matched_text
         if license_text_diagnostics:
             result['matched_text_diagnostics'] = matched_text_diagnostics

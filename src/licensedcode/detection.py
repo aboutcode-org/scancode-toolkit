@@ -30,6 +30,8 @@ from licensedcode.cache import get_index
 from licensedcode.cache import get_licensing
 from licensedcode.match import LicenseMatch
 from licensedcode.match import set_matched_lines
+from licensedcode.match_notice import is_notice_file
+from licensedcode.match_notice import MATCH_NOTICE
 from licensedcode.models import compute_relevance
 from licensedcode.models import Rule
 from licensedcode.models import UnDetectedRule
@@ -117,6 +119,7 @@ class DetectionCategory(Enum):
     FALSE_POSITVE = 'possible-false-positive'
     UNDETECTED_LICENSE = 'undetected-license'
     LOW_RELEVANCE = 'low-relevance'
+    APACHE_SECTION_4_NOTICE = 'apache-section-4-notice'
 
 
 class DetectionRule(Enum):
@@ -144,6 +147,7 @@ class DetectionRule(Enum):
     PACKAGE_UNKNOWN_REFERENCE_TO_LOCAL_FILE = 'package-unknown-reference-to-local-file'
     PACKAGE_ADD_FROM_SIBLING_FILE = 'from-package-sibling-file'
     PACKAGE_ADD_FROM_FILE = 'from-package-file'
+    APACHE_SECTION_4_NOTICE = 'apache-section-4-notice'
 
 
 @attr.s
@@ -471,6 +475,8 @@ class LicenseDetection:
 
         matched_tokens_length = len(Span().union(*qspans))
         query_tokens_length = self.query.tokens_length(with_unknown=True)
+        if not query_tokens_length:
+            return 0
         return round((matched_tokens_length / query_tokens_length) * 100, 2)
 
     def to_dict(
@@ -708,7 +714,7 @@ class LicenseMatchFromResult(LicenseMatch):
         if rule_details:
             result["rule_notes"] = self.rule.notes
             result["referenced_filenames"] = self.rule.referenced_filenames
-        if include_text and self.text:
+        if (include_text or self.matcher == MATCH_NOTICE) and self.text:
             result['matched_text'] = self.text
         if license_text_diagnostics and self.matched_text_diagnostics:
             result['matched_text_diagnostics'] = self.matched_text_diagnostics
@@ -852,16 +858,48 @@ def collect_license_detections(codebase, include_license_clues=True):
                 # TODO: implement the correct consistency check
                 # based on which datafile path the license came from
                 resource_path = resource_paths[0]
-            resource = codebase.get_resource(path=resource_path)
+            direct_resource = codebase.get_resource(path=resource_path)
+            resource = direct_resource or _resolve_codebase_path(path=resource_path, codebase=codebase)
             resource_packages = getattr(resource, 'package_data', None)
-            if not resource_packages or len(resource_packages) > 1:
+            if not resource_packages:
                 continue
 
-            resource_package = resource_packages[0]
-            if license_expression_package != resource_package["declared_license_expression"]:
+            if len(resource_packages) == 1:
+                resource_package = resource_packages[0]
+            elif direct_resource is None or any(
+                m.get("matcher") == MATCH_NOTICE
+                for rp in resource_packages
+                for d in (rp.get("license_detections") or [])
+                for m in (d.get("matches") or [])
+            ):
+                package_datasource_ids = set(package.get("datasource_ids") or [])
+                package_purl = package.get("purl")
+                matching_resource_packages = [
+                    rp for rp in resource_packages
+                    if (
+                        (not package_datasource_ids or rp.get("datasource_id") in package_datasource_ids)
+                        and (not package_purl or rp.get("purl") == package_purl)
+                    )
+                ]
+                if len(matching_resource_packages) != 1:
+                    continue
+                resource_package = matching_resource_packages[0]
+            else:
+                continue
+
+            if (
+                direct_resource is not None
+                and len(resource_packages) == 1
+                and license_expression_package != resource_package["declared_license_expression"]
+            ):
                 package["license_detections"] = resource_package["license_detections"]
                 package["declared_license_expression"] = resource_package["declared_license_expression"]
                 package["declared_license_expression_spdx"] = resource_package["declared_license_expression_spdx"]
+            elif (
+                license_expression_package == resource_package["declared_license_expression"]
+                and package["license_detections"] != resource_package["license_detections"]
+            ):
+                package["license_detections"] = resource_package["license_detections"]
 
     return all_license_detections
 
@@ -1078,16 +1116,18 @@ def is_correct_detection_non_unknown(license_matches):
 def is_correct_detection(license_matches):
     """
     Return True if all the matches in ``license_matches`` List of LicenseMatch
-    are perfect license detections.
+    are perfect license detections (optionally combined with MATCH_NOTICE, never
+    standalone MATCH_NOTICE).
     """
-    matchers = (license_match.matcher for license_match in license_matches)
+    matchers = [license_match.matcher for license_match in license_matches]
     is_match_coverage_perfect = [
         license_match.coverage() == 100
         for license_match in license_matches
     ]
 
     return (
-        all(matcher in ("1-hash", "1-spdx-id", "2-aho") for matcher in matchers)
+        any(matcher in ("1-hash", "1-spdx-id", "2-aho") for matcher in matchers)
+        and all(matcher in ("1-hash", "1-spdx-id", "2-aho", MATCH_NOTICE) for matcher in matchers)
         and all(is_match_coverage_perfect)
     )
 
@@ -2242,8 +2282,11 @@ def detect_licenses(
     if TRACE:
         logger_debug(f"detection: detect_licenses: location: {location}: query_string: {query_string}")
 
+    notice_matches = [m for m in license_matches if m.matcher == MATCH_NOTICE]
+    regular_matches = [m for m in license_matches if m.matcher != MATCH_NOTICE]
+
     detections = []
-    for group_of_matches in group_matches(license_matches=license_matches):
+    for group_of_matches in group_matches(license_matches=regular_matches):
         detections.append(
             LicenseDetection.from_matches(
                 matches=group_of_matches,
@@ -2253,4 +2296,390 @@ def detect_licenses(
             )
         )
 
-    yield from process_detections(detections=detections, licensing=licensing)
+    if detections:
+        yield from process_detections(detections=detections, licensing=licensing)
+
+    for notice_match in notice_matches:
+        yield LicenseDetection(matches=[notice_match], license_expression=None)
+
+
+def has_apache_2_0_license(license_expression, licensing=None):
+    """
+    Return True if ``license_expression`` contains the ``apache-2.0`` license key.
+    """
+    if not license_expression:
+        return False
+    if not licensing:
+        licensing = get_licensing()
+    return 'apache-2.0' in licensing.license_keys(expression=license_expression)
+
+
+def get_notice_match_from_resource(notice_resource):
+    """
+    Return a copy of the MATCH_NOTICE LicenseMatch mapping from
+    ``notice_resource`` if present, with ``from_file`` populated, or None.
+    """
+    if not notice_resource or not notice_resource.is_file:
+        return None
+
+    for match in getattr(notice_resource, 'license_clues', []) or []:
+        if match.get('matcher') == MATCH_NOTICE:
+            notice_match = dict(match)
+            if not notice_match.get('from_file'):
+                notice_match['from_file'] = notice_resource.path
+            return notice_match
+
+    return None
+
+
+def _notice_priority_key(resource):
+    name_lower = resource.name.lower()
+    priority = {'notice': 0, 'notice.txt': 1, 'notice.md': 2}.get(name_lower, 3)
+    return (priority, name_lower, resource.name)
+
+
+def _find_notice_child_in_dir(dir_resource, codebase, required_packages=None):
+    """
+    Return the highest-priority compatible NOTICE child resource inside
+    ``dir_resource``, or None.
+    """
+    if not dir_resource or dir_resource.is_file:
+        return None
+
+    candidates = []
+    for child in dir_resource.children(codebase):
+        if not child.is_file or not is_notice_file(child.name):
+            continue
+        if not get_notice_match_from_resource(child):
+            continue
+
+        child_packages = set(getattr(child, 'for_packages', []) or [])
+        if required_packages is not None:
+            if child_packages and not (required_packages & child_packages):
+                continue
+        else:
+            if child_packages:
+                continue
+
+        candidates.append(child)
+
+    if not candidates:
+        return None
+
+    candidates.sort(key=_notice_priority_key)
+    return candidates[0]
+
+
+def _resolve_codebase_path(path, codebase):
+    """
+    Resolve ``path`` (handling both full codebase paths and ``--strip-root``
+    relative paths) to a Resource in ``codebase``, or None if not found.
+    """
+    if not path:
+        return None
+    resource = codebase.get_resource(path=path)
+    if resource:
+        return resource
+    root_path = as_posixpath(codebase.root.path)
+    posix_path = as_posixpath(path)
+    if not posix_path.startswith(f'{root_path}/') and posix_path != root_path:
+        return codebase.get_resource(path=posixpath.join(root_path, posix_path))
+    return None
+
+
+def _get_package_manifest_dirs_by_uid(package_uids, codebase):
+    """
+    Return a mapping of ``{package_uid: set_of_manifest_dir_paths}`` for
+    packages in ``codebase.attributes.packages`` matching ``package_uids``.
+    """
+    codebase_packages = getattr(codebase.attributes, 'packages', []) or []
+    if not package_uids or not codebase_packages:
+        return {}
+
+    dirs_by_uid = defaultdict(set)
+    for package in codebase_packages:
+        uid = package.get('package_uid')
+        if uid not in package_uids:
+            continue
+        for path in package.get('datafile_paths') or []:
+            datafile_resource = _resolve_codebase_path(path=path, codebase=codebase)
+            if datafile_resource and datafile_resource.parent_path():
+                dirs_by_uid[uid].add(datafile_resource.parent_path())
+
+    return dirs_by_uid
+
+
+def _resolve_package_uid_for_package_data(pkg_data, resource, codebase):
+    """
+    Return the matching top-level ``package_uid`` for a ``pkg_data`` mapping on
+    ``resource``, or None if it cannot be uniquely identified.
+    """
+    resource_packages = set(getattr(resource, 'for_packages', []) or [])
+    if not resource_packages:
+        return None
+    if len(resource_packages) == 1 and len(getattr(resource, 'package_data', []) or []) == 1:
+        return next(iter(resource_packages))
+
+    codebase_packages = getattr(codebase.attributes, 'packages', []) or []
+    dsid = pkg_data.get('datasource_id')
+    purl = pkg_data.get('purl')
+    res_posix = as_posixpath(resource.path)
+
+    matches = []
+    for package in codebase_packages:
+        uid = package.get('package_uid')
+        if uid not in resource_packages:
+            continue
+        if dsid and dsid not in (package.get('datasource_ids') or []):
+            continue
+        if purl and package.get('purl') != purl:
+            continue
+        datafile_resources = [
+            _resolve_codebase_path(path=dfp, codebase=codebase)
+            for dfp in (package.get('datafile_paths') or [])
+        ]
+        if any(df and as_posixpath(df.path) == res_posix for df in datafile_resources):
+            matches.append(uid)
+
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def _get_effective_notice_scope(resource, codebase, package_uid=None):
+    """
+    Determine the innermost package scope for ``resource`` to prevent nested
+    subpackages from inheriting a parent package's NOTICE file.
+
+    Return ``(effective_packages, effective_manifest_dirs, boundary_dir_path)``
+    where ``effective_packages`` is None for unpackaged resources.
+    """
+    if package_uid:
+        effective_packages = {package_uid}
+        dirs_by_uid = _get_package_manifest_dirs_by_uid(
+            package_uids=effective_packages,
+            codebase=codebase,
+        )
+        effective_manifest_dirs = dirs_by_uid.get(package_uid, set())
+        boundary_dir_path = None
+        for ancestor in reversed(resource.ancestors(codebase)[:-1]):
+            if ancestor.path in effective_manifest_dirs:
+                boundary_dir_path = ancestor.path
+                break
+        return effective_packages, effective_manifest_dirs, boundary_dir_path
+
+    resource_packages = set(getattr(resource, 'for_packages', []) or [])
+    if not resource_packages:
+        return None, set(), None
+
+    dirs_by_uid = _get_package_manifest_dirs_by_uid(
+        package_uids=resource_packages,
+        codebase=codebase,
+    )
+    if not dirs_by_uid:
+        return resource_packages, set(), None
+
+    for ancestor in reversed(resource.ancestors(codebase)[:-1]):
+        boundary_uids = {
+            uid for uid, dirs in dirs_by_uid.items()
+            if ancestor.path in dirs
+        }
+        if boundary_uids:
+            effective_manifest_dirs = set().union(*(dirs_by_uid[uid] for uid in boundary_uids))
+            return boundary_uids, effective_manifest_dirs, ancestor.path
+
+    all_manifest_dirs = set().union(*dirs_by_uid.values())
+    return resource_packages, all_manifest_dirs, None
+
+
+def find_notice_resource(resource, codebase, package_uid=None):
+    """
+    Return the NOTICE Resource associated with ``resource`` within its
+    directory or innermost package scope, or None if no compatible NOTICE exists.
+    """
+    if not resource or not resource.is_file:
+        return None
+
+    if is_notice_file(resource.name) and get_notice_match_from_resource(resource):
+        if package_uid:
+            child_packages = set(getattr(resource, 'for_packages', []) or [])
+            if not child_packages or package_uid in child_packages:
+                return resource
+        else:
+            return resource
+
+    effective_packages, effective_manifest_dirs, boundary_dir_path = _get_effective_notice_scope(
+        resource=resource,
+        codebase=codebase,
+        package_uid=package_uid,
+    )
+
+    if effective_packages is not None:
+        if boundary_dir_path is not None:
+            for ancestor in reversed(resource.ancestors(codebase)[:-1]):
+                notice_res = _find_notice_child_in_dir(
+                    dir_resource=ancestor,
+                    codebase=codebase,
+                    required_packages=effective_packages,
+                )
+                if notice_res:
+                    return notice_res
+                if ancestor.path == boundary_dir_path:
+                    break
+        else:
+            notice_res = _find_notice_child_in_dir(
+                dir_resource=resource.parent(codebase),
+                codebase=codebase,
+                required_packages=effective_packages,
+            )
+            if notice_res:
+                return notice_res
+
+        for pkg_dir_path in sorted(effective_manifest_dirs):
+            pkg_dir = codebase.get_resource(path=pkg_dir_path)
+            notice_res = _find_notice_child_in_dir(
+                dir_resource=pkg_dir,
+                codebase=codebase,
+                required_packages=effective_packages,
+            )
+            if notice_res:
+                return notice_res
+
+        return None
+
+    for ancestor in reversed(resource.ancestors(codebase)[:-1]):
+        notice_res = _find_notice_child_in_dir(
+            dir_resource=ancestor,
+            codebase=codebase,
+            required_packages=None,
+        )
+        if notice_res:
+            return notice_res
+
+    return None
+
+
+def combine_apache_detection_with_notice(detection_mapping, notice_match, licensing=None):
+    """
+    Combine ``notice_match`` (from a NOTICE file) into ``detection_mapping`` if it
+    is an Apache-2.0 detection that does not already include a MATCH_NOTICE match.
+    Return True if ``detection_mapping`` was modified, False otherwise.
+    """
+    if not detection_mapping or not notice_match:
+        return False
+
+    license_expression = detection_mapping.get('license_expression')
+    if not has_apache_2_0_license(license_expression, licensing=licensing):
+        return False
+
+    matches = detection_mapping.get('matches')
+    if matches is None:
+        return False
+    if any(m.get('matcher') == MATCH_NOTICE for m in matches):
+        return False
+
+    combined_notice_match = dict(notice_match)
+    combined_notice_match['license_expression'] = 'apache-2.0'
+    combined_notice_match['license_expression_spdx'] = 'Apache-2.0'
+
+    matches.append(combined_notice_match)
+
+    if 'detection_log' in detection_mapping:
+        if DetectionRule.APACHE_SECTION_4_NOTICE.value not in detection_mapping['detection_log']:
+            detection_mapping['detection_log'].append(DetectionRule.APACHE_SECTION_4_NOTICE.value)
+
+    detection_mapping['identifier'] = get_new_identifier_from_detections(
+        initial_detection=detection_mapping,
+        detections_added=[{'identifier': combined_notice_match['rule_identifier']}],
+        license_expression=license_expression,
+    )
+    return True
+
+
+def add_apache_notice_matches_to_detections(resource, codebase):
+    """
+    Combine Apache-2.0 license detections on ``resource`` (and its ``package_data``)
+    with the associated NOTICE file match in scope, if any.
+    Return the updated ``resource`` if modified, or None otherwise.
+    """
+    if not resource.is_file:
+        return
+
+    license_detections = getattr(resource, 'license_detections', []) or []
+    package_data = getattr(resource, 'package_data', []) or []
+    if not license_detections and not package_data:
+        return
+
+    licensing = get_licensing()
+    modified = False
+    if any(
+        has_apache_2_0_license(d.get('license_expression'), licensing=licensing)
+        for d in license_detections
+    ):
+        notice_resource = find_notice_resource(resource=resource, codebase=codebase)
+        notice_match = get_notice_match_from_resource(notice_resource)
+        if notice_match:
+            for detection_mapping in license_detections:
+                if combine_apache_detection_with_notice(
+                    detection_mapping=detection_mapping,
+                    notice_match=notice_match,
+                    licensing=licensing,
+                ):
+                    modified = True
+
+    package_modified = False
+    for pkg in package_data:
+        pkg_detections = pkg.get('license_detections') or []
+        if not any(
+            has_apache_2_0_license(d.get('license_expression'), licensing=licensing)
+            for d in pkg_detections
+        ):
+            continue
+        pkg_uid = _resolve_package_uid_for_package_data(
+            pkg_data=pkg,
+            resource=resource,
+            codebase=codebase,
+        )
+        pkg_notice_resource = find_notice_resource(
+            resource=resource,
+            codebase=codebase,
+            package_uid=pkg_uid,
+        )
+        pkg_notice_match = get_notice_match_from_resource(pkg_notice_resource)
+        if not pkg_notice_match:
+            continue
+        for detection_mapping in pkg_detections:
+            if combine_apache_detection_with_notice(
+                detection_mapping=detection_mapping,
+                notice_match=pkg_notice_match,
+                licensing=licensing,
+            ):
+                package_modified = True
+
+    if modified:
+        return update_expressions_from_license_detections(
+            resource=resource,
+            codebase=codebase,
+        )
+    elif package_modified:
+        codebase.save_resource(resource)
+        return resource
+
+
+def remove_uncombined_notice_clues(codebase):
+    """
+    Remove temporary MATCH_NOTICE matches from resource.license_clues across ``codebase``.
+    """
+    for resource in codebase.walk():
+        if not resource.is_file:
+            continue
+        license_clues = getattr(resource, 'license_clues', None)
+        if not license_clues:
+            continue
+        filtered_clues = [
+            clue for clue in license_clues
+            if clue.get('matcher') != MATCH_NOTICE
+        ]
+        if len(filtered_clues) != len(license_clues):
+            resource.license_clues = filtered_clues
+            codebase.save_resource(resource)
