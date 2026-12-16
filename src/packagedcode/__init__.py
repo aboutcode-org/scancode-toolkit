@@ -112,6 +112,7 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     maven.MavenPomPropertiesHandler,
     maven.JavaJarManifestHandler,
     maven.JavaOSGiManifestHandler,
+    maven.GradleModuleMetadataHandler,
 
     misc.AndroidAppArchiveHandler,
     misc.AndroidLibraryHandler,
