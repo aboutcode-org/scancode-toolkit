@@ -1,5 +1,5 @@
 ---
-license_expression: openssl-ssleay OR bsd-new OR gpl-1.0-plus
+license_expression: openssl-ssleay OR bsd-3-clause-cryptogams OR gpl-1.0-plus
 is_license_notice: yes
 minimum_coverage: 95
 ignorable_urls:
