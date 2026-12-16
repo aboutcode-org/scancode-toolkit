@@ -431,6 +431,12 @@ def get_tokens(numbered_lines, splitter=re.compile(r'[\t =;]+').split):
         # space before in some cases: exclude (digit , (s , (c , (-
         # this allows to recover from words like KISA(Korean
         line = re.sub(pattern=r'(\([^rsc\-\d])', repl=r' \g<1>', string=line)
+
+        line = re.sub(
+            pattern=r'(?i)\b(authors?|contributors?):(?=[A-Z])',
+            repl=lambda m: m.group(1) + ': ',
+            string=line,
+        )
         for tok in splitter(line):
             # strip trailing quotes+comma
             if tok.endswith("',"):
