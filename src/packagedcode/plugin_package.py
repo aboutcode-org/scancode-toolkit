@@ -333,7 +333,9 @@ def get_package_resources(codebase):
 @post_scan_impl
 class PackageSummary(PostScanPlugin):
     """
-    Summary at the Package Level.
+    Summarize scans by providing License Clarity Score
+    and populating other license/copyright attributes for
+    package instances from their key files and other files.
     """
 
     run_order = 8
