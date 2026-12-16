@@ -246,6 +246,16 @@ class TestNpm(PackageTester):
         packages = npm.NpmPackageJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_package_json_optional_dependency_overrides_requirement(self):
+        test_file = self.get_test_loc('npm/optional_dependency_override/package.json')
+        package, = npm.NpmPackageJsonHandler.parse(test_file, package_only=True)
+        dependency, = package.dependencies
+
+        assert dependency.purl == 'pkg:npm/left-pad'
+        assert dependency.scope == 'optionalDependencies'
+        assert dependency.is_optional
+        assert dependency.extracted_requirement == '^1.3.0'
+
     def test_parse_package_json_is_private(self):
         test_file = self.get_test_loc('npm/private/react-devtools-fusebox.package.json')
         expected_loc = self.get_test_loc(
