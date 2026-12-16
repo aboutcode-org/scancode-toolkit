@@ -490,8 +490,9 @@ def write_spdx(
                 for symbol in licensing.license_symbols(
                     updated_detected_license_expr,
                     unique=True,
+                    decompose=False,
                 ):
-                    package_license_ids.add(symbol.key)
+                    package_license_ids.add(str(symbol))
 
             if file_license_expressions:
                 combined_expression = ' AND '.join(

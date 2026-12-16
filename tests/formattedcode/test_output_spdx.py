@@ -1180,3 +1180,73 @@ def test_spdx_tv_combine_license_expressions():
             f'(MIT AND LicenseRef-scancode-public-domain-{second_uuid})'
         )
     ]
+
+
+def test_spdx_tv_package_license_info_from_files_with_exception():
+    fake_uuid = '11111111-2222-3333-4444-555555555555'
+    files = [
+        {
+            'type': 'file',
+            'path': 'test1.c',
+            'license_detections': [
+                {
+                    'identifier': f'lgpl_2_1_with_exception-{fake_uuid}',
+                    'license_expression': (
+                        'lgpl-2.1 WITH openssl-exception-gpl-2.0'
+                    ),
+                    'license_expression_spdx': (
+                        'LGPL-2.1-only WITH x11vnc-openssl-exception'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': (
+                                'lgpl-2.1 WITH openssl-exception-gpl-2.0'
+                            ),
+                            'matched_text': 'LGPL-2.1 with OpenSSL exception.',
+                        },
+                    ],
+                },
+            ],
+        },
+        {
+            'type': 'file',
+            'path': 'test2.c',
+            'license_detections': [
+                {
+                    'identifier': f'mit_and_gpl_exception-{fake_uuid}',
+                    'license_expression': (
+                        'mit AND gpl-2.0 WITH openssl-exception-gpl-2.0'
+                    ),
+                    'license_expression_spdx': (
+                        'MIT AND GPL-2.0-only WITH x11vnc-openssl-exception'
+                    ),
+                    'matches': [
+                        {
+                            'license_expression': 'mit',
+                            'matched_text': 'MIT text.',
+                        },
+                        {
+                            'license_expression': (
+                                'gpl-2.0 WITH openssl-exception-gpl-2.0'
+                            ),
+                            'matched_text': 'GPL-2.0 with OpenSSL exception.',
+                        },
+                    ],
+                },
+            ],
+        },
+    ]
+
+    result = write_test_spdx(files)
+    package_section = result.split('FileName:', 1)[0]
+
+    package_license_lines = [
+        line for line in package_section.splitlines()
+        if line.startswith('PackageLicenseInfoFromFiles:')
+    ]
+
+    assert package_license_lines == [
+        'PackageLicenseInfoFromFiles: GPL-2.0-only WITH x11vnc-openssl-exception',
+        'PackageLicenseInfoFromFiles: LGPL-2.1-only WITH x11vnc-openssl-exception',
+        'PackageLicenseInfoFromFiles: MIT',
+    ]
