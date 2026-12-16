@@ -1,0 +1,82 @@
+[
+  {
+    "type": "pypi",
+    "namespace": null,
+    "name": "albatross",
+    "version": "0.1.0",
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "Python",
+    "description": "A workspace root package depending on a workspace member.",
+    "release_date": null,
+    "parties": [],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "python_requires": ">=3.12",
+      "workspace_members": [
+        "birds/*"
+      ],
+      "workspace_exclude": [
+        "birds/penguin"
+      ],
+      "uv_sources": {
+        "bird-feeder": {
+          "workspace": true
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:pypi/bird-feeder",
+        "extracted_requirement": null,
+        "scope": "install",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/anyio",
+        "extracted_requirement": ">=3",
+        "scope": "install",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": "https://pypi.org/project/albatross",
+    "repository_download_url": "https://pypi.org/packages/source/a/albatross/albatross-0.1.0.tar.gz",
+    "api_data_url": "https://pypi.org/pypi/albatross/0.1.0/json",
+    "datasource_id": "pypi_uv_pyproject_toml",
+    "purl": "pkg:pypi/albatross@0.1.0"
+  }
+]

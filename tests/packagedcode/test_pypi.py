@@ -458,6 +458,101 @@ class TestUvHandler(PackageTester):
         check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
 
 
+class TestUvWorkspaceHandler(PackageTester):
+    # Test fixtures derived from pydantic/httpx2 (BSD-3-Clause licensed), a
+    # UV workspace with a virtual root (a pyproject.toml without a [project]
+    # table, declared with "package = false") and two workspace members:
+    #   https://github.com/pydantic/httpx2
+
+    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def test_is_pyproject_toml_uv_workspace(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        assert pypi.UvPyprojectTomlHandler.is_datafile(test_file)
+
+    def test_uv_workspace_pyproject_excluded_from_standard_pyproject_handler(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        assert not pypi.PyprojectTomlHandler.is_datafile(test_file)
+
+    def test_uv_workspace_member_pyproject_is_not_uv(self):
+        # A member pyproject.toml with only a ``[tool.uv-dynamic-versioning]``
+        # table is not a UV manifest and is handled by the standard handler.
+        test_file = self.get_test_loc('pypi/uv/httpx2/src/httpx2/pyproject.toml')
+        assert pypi.PyprojectTomlHandler.is_datafile(test_file)
+        assert not pypi.UvPyprojectTomlHandler.is_datafile(test_file)
+
+    def test_parse_pyproject_toml_uv_workspace_root(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        package = pypi.UvPyprojectTomlHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/httpx2-pyproject.toml-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_is_uv_lock(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/uv.lock')
+        assert pypi.UvLockHandler.is_datafile(test_file)
+
+    def test_parse_uv_lock_httpx2_workspace(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/uv.lock')
+        package = pypi.UvLockHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/httpx2-uv.lock-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_package_scan_uv_workspace_end_to_end(self):
+        test_dir = self.get_test_loc('pypi/uv/httpx2/')
+        result_file = self.get_temp_file('json')
+        expected_file = self.get_test_loc(
+            'pypi/uv/httpx2-package-assembly-expected.json',
+            must_exist=False,
+        )
+        run_scan_click(['--package', '--processes', '-1', test_dir, '--json-pp', result_file])
+        check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_pyproject_toml_uv_workspace_glob_root(self):
+        # Modeled on the UV workspace documentation example, with glob
+        # members, an excluded member and a root which is itself a package:
+        #   https://docs.astral.sh/uv/concepts/projects/workspaces/
+        test_file = self.get_test_loc('pypi/uv/workspace-glob/pyproject.toml')
+        package = pypi.UvPyprojectTomlHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/workspace-glob-pyproject.toml-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_parse_uv_lock_workspace_glob(self):
+        test_file = self.get_test_loc('pypi/uv/workspace-glob/uv.lock')
+        package = pypi.UvLockHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/workspace-glob-uv.lock-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_package_scan_uv_workspace_glob_end_to_end(self):
+        test_dir = self.get_test_loc('pypi/uv/workspace-glob/')
+        result_file = self.get_temp_file('json')
+        expected_file = self.get_test_loc(
+            'pypi/uv/workspace-glob-package-assembly-expected.json',
+            must_exist=False,
+        )
+        run_scan_click(['--package', '--processes', '-1', test_dir, '--json-pp', result_file])
+        check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+
 class TestPipInspectDeplockHandler(PackageTester):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
 

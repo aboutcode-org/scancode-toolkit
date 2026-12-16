@@ -1,0 +1,58 @@
+# Trimmed copy of https://github.com/pydantic/httpx2/blob/main/src/httpcore2/pyproject.toml
+# for testing UV package manager workspace support.
+# Original source is BSD-3-Clause licensed.
+# SPDX-License-Identifier: BSD-3-Clause
+
+[build-system]
+requires = [
+    "hatchling",
+    "hatch-fancy-pypi-readme",
+    "uv-dynamic-versioning>=0.14.1",
+]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+bump = true
+fallback-version = "0.0.0"
+
+[project]
+name = "httpcore2"
+dynamic = ["readme", "version"]
+description = "A minimal low-level HTTP client."
+license = "BSD-3-Clause"
+requires-python = ">=3.11"
+authors = [{ name = "Tom Christie", email = "tom@tomchristie.com" }]
+maintainers = [
+    { name = "Pydantic Services Inc.", email = "engineering@pydantic.dev" },
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = ["truststore>=0.10", "h11>=0.16"]
+
+[project.optional-dependencies]
+http2 = ["h2>=3,<5"]
+socks = ["socksio==1.*"]
+trio = ["trio>=0.34.0,<1.0"]
+asyncio = ["anyio>=4.5.0,<5.0"]
+
+[project.urls]
+Changelog = "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md"
+Homepage = "https://github.com/pydantic/httpx2"
+Source = "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
+
+[tool.hatch.build.targets.sdist]
+include = ["/httpcore2", "/CHANGELOG.md", "/LICENSE.md", "/README.md", "/tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["httpcore2"]
