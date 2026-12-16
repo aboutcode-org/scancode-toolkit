@@ -4,6 +4,8 @@ Changelog
 Next release
 --------------
 
+- Fix detection of Expat license notices to avoid reporting an
+  unknown license reference.
 v33.0.0 - 2026-10-30
 ------------------------
 
