@@ -17,6 +17,10 @@ import shutil
 import pytest
 import xmltodict
 import yaml
+from license_expression import Licensing
+from spdx_tools.spdx.parser.json import json_parser
+from spdx_tools.spdx.parser.tagvalue import tagvalue_parser
+from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
 
 from commoncode import testcase as testcase_module
 from commoncode.testcase import FileDrivenTesting
@@ -287,6 +291,19 @@ def check_xml_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES):
     check_spdx_scan(expected_file, result_file, load_and_clean_xml, regen=regen)
 
 
+def test_get_license_units_keeps_license_with_exception_together():
+    from formattedcode.output_spdx import get_license_units
+
+    licensing = Licensing()
+    expression = licensing.parse(
+        'gpl-2.0 WITH mysql-linking-exception-2018 AND mit'
+    )
+    assert [str(unit) for unit in get_license_units(expression)] == [
+        'gpl-2.0 WITH mysql-linking-exception-2018',
+        'mit',
+    ]
+
+
 def test_spdx_rdf_basic():
     test_file = test_env.get_test_loc('spdx/simple/test.txt')
     result_file = test_env.get_temp_file('rdf')
@@ -301,6 +318,10 @@ def test_spdx_tv_basic():
     expected_file = test_env.get_test_loc('spdx/simple/expected.tv')
     run_scan_click([test_file, '-clip', '--spdx-tv', result_file])
     check_tv_scan(expected_file, result_file)
+    with io.open(result_file, encoding='utf-8') as res:
+        results = res.read()
+    assert 'Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-001' in results
+    assert validate_full_spdx_document(tagvalue_parser.parse_from_file(result_file)) == []
 
 
 def test_spdx_json_basic():
@@ -325,6 +346,38 @@ def test_spdx_xml_basic():
     expected_file = test_env.get_test_loc('spdx/simple/expected.xml')
     run_scan_click([test_file, '-clip', '--spdx-xml', result_file])
     check_xml_scan(expected_file, result_file)
+
+
+@pytest.mark.scanslow
+@pytest.mark.scanslow
+def test_spdx_tv_with_license_exception():
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('tv')
+    expected_file = test_env.get_test_loc('spdx/license_exception/expected.tv')
+    run_scan_click([test_dir, '-clip', '--spdx-tv', result_file])
+    check_tv_scan(expected_file, result_file)
+    with io.open(result_file, encoding='utf-8') as res:
+        results = res.read()
+    assert (
+        'LicenseInfoInFile: GPL-2.0-only WITH '
+        'LicenseRef-scancode-mysql-linking-exception-2018'
+    ) in results
+    assert '\nLicenseInfoInFile: LicenseRef-scancode-mysql-linking-exception-2018' not in results
+    assert 'Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-001' in results
+    assert (
+        validate_full_spdx_document(tagvalue_parser.parse_from_file(result_file))
+        == []
+    )
+
+
+@pytest.mark.scanslow
+def test_spdx_json_with_license_exception():
+    test_dir = test_env.get_test_loc('spdx/license_exception/scan')
+    result_file = test_env.get_temp_file('json')
+    expected_file = test_env.get_test_loc('spdx/license_exception/expected.json')
+    run_scan_click([test_dir, '-clip', '--spdx-json', result_file])
+    check_json_scan(expected_file, result_file)
+    assert validate_full_spdx_document(json_parser.parse_from_file(result_file)) == []
 
 
 @pytest.mark.scanslow

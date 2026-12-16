@@ -13,12 +13,12 @@ comment: 'Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARR
 
   SPDX License List: 3.28'
 creationInfo:
-  created: '2026-12-03T09:53:45Z'
+  created: '2026-12-16T07:42:11Z'
   creators:
   - 'Tool: scancode-toolkit 33.0.0'
   licenseListVersion: '3.28'
 dataLicense: CC0-1.0
-documentNamespace: http://spdx.org/spdxdocs/unicode-1532736f-c822-49f5-9beb-0de9bb68ca90
+documentNamespace: http://spdx.org/spdxdocs/unicode-999c7380-9784-4fb3-8cc2-55125d088de7
 files:
 - SPDXID: SPDXRef-1
   checksums:
@@ -83,6 +83,9 @@ packages:
   packageVerificationCode:
     packageVerificationCodeValue: ce09fd939153fe02b82fefb764381ba40234e6ca
 relationships:
+- relatedSpdxElement: SPDXRef-001
+  relationshipType: DESCRIBES
+  spdxElementId: SPDXRef-DOCUMENT
 - relatedSpdxElement: SPDXRef-1
   relationshipType: CONTAINS
   spdxElementId: SPDXRef-001
