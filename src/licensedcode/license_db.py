@@ -13,13 +13,13 @@ import pathlib
 from datetime import datetime
 from os.path import dirname
 from os.path import join
-from distutils.dir_util import copy_tree
 
 import click
 import saneyaml
 
 from commoncode.cliutils import MISC_GROUP
 from commoncode.cliutils import PluggableCommandLineOption
+from commoncode.fileutils import copytree
 from jinja2 import Environment, FileSystemLoader
 from licensedcode.models import load_licenses
 from licensedcode.models import licenses_data_dir
@@ -66,7 +66,7 @@ def generate_indexes(output_path, environment, licenses, test=False):
     if not os.path.exists(static_dest_dir):
         os.makedirs(static_dest_dir)
 
-    copy_tree(STATIC_DIR, static_dest_dir)
+    copytree(STATIC_DIR, static_dest_dir)
 
     license_list_template = environment.get_template("license_list.html")
     index_html = license_list_template.render(
