@@ -13,8 +13,9 @@ import os
 
 import attr
 import click
+from plugincode.post_scan import PostScanPlugin, post_scan_impl
 
-from commoncode.cliutils import PluggableCommandLineOption
+from commoncode.cliutils import PluggableCommandLineOption, POST_SCAN_GROUP
 from commoncode.cliutils import DOC_GROUP
 from commoncode.cliutils import SCAN_GROUP
 from commoncode.resource import Resource
@@ -32,11 +33,12 @@ from packagedcode.licensing import add_referenced_license_detection_from_package
 from packagedcode.licensing import add_referenced_license_detection_from_package_manifest_siblings
 from packagedcode.licensing import add_license_from_sibling_file
 from packagedcode.licensing import get_license_expression_from_detection_mappings
-from packagedcode.models import add_to_package
+from packagedcode.models import add_to_package, get_files_for_packages
 from packagedcode.models import Dependency
 from packagedcode.models import Package
 from packagedcode.models import PackageData
 from packagedcode.models import PackageWithResources
+from summarycode.score import compute_license_score
 
 TRACE = os.environ.get('SCANCODE_DEBUG_PACKAGE_API', False)
 TRACE_ASSEMBLY = os.environ.get('SCANCODE_DEBUG_PACKAGE_ASSEMBLY', False)
@@ -54,6 +56,7 @@ if TRACE or TRACE_LICENSE or TRACE_ASSEMBLY:
 
     logging.basicConfig(stream=sys.stdout)
     logger.setLevel(logging.DEBUG)
+
 
     def logger_debug(*args):
         return logger.debug(' '.join(isinstance(a, str) and a or repr(a) for a in args))
@@ -78,14 +81,13 @@ def print_packages(ctx, param, value):
 
 
 def get_available_package_parsers(docs=False):
-
     from packagedcode import ALL_DATAFILE_HANDLERS
 
     all_data_packages = []
 
     for cls in sorted(
-        ALL_DATAFILE_HANDLERS,
-        key=lambda pc: (pc.default_package_type or '', pc.datasource_id),
+            ALL_DATAFILE_HANDLERS,
+            key=lambda pc: (pc.default_package_type or '', pc.datasource_id),
     ):
         if cls.datasource_id is None:
             raise Exception(cls)
@@ -104,7 +106,7 @@ def get_available_package_parsers(docs=False):
                 data_packages['package_type'] = cls.default_package_type
             data_packages['datasource_id'] = f"``{cls.datasource_id}``"
             supported_oses = ', '.join(f"``{os_type}``" for os_type in supported_oses)
-            
+
         else:
             path_patterns = ', '.join(repr(p) for p in cls.path_patterns)
             supported_oses = ', '.join(repr(os_type) for os_type in supported_oses)
@@ -212,12 +214,12 @@ class PackageScanner(ScanPlugin):
         return package or system_package or package_in_compiled or package_only
 
     def get_scanner(
-        self,
-        package=True,
-        system_package=False,
-        package_in_compiled=False,
-        package_only=False,
-        **kwargs
+            self,
+            package=True,
+            system_package=False,
+            package_in_compiled=False,
+            package_only=False,
+            **kwargs
     ):
         """
         Return a scanner callable to scan a file for package data.
@@ -266,7 +268,7 @@ class PackageScanner(ScanPlugin):
                     )
 
             if not has_licenses:
-                #TODO: Add the steps where we detect licenses from files for only a package scan
+                # TODO: Add the steps where we detect licenses from files for only a package scan
                 # in the multiprocessing get_package_data API function
                 continue
 
@@ -283,7 +285,8 @@ class PackageScanner(ScanPlugin):
             # the references, look for license detections and add them back
             modified = list(add_referenced_license_matches_for_package(resource, codebase))
             if TRACE_LICENSE and modified:
-                logger_debug(f'packagedcode: process_codebase: add_referenced_license_matches_for_package: modified: {modified}')
+                logger_debug(
+                    f'packagedcode: process_codebase: add_referenced_license_matches_for_package: modified: {modified}')
 
             # If there is a LICENSE file on the same level as the manifest, and no license
             # is detected in the package_data, we add the license from the file
@@ -301,13 +304,83 @@ class PackageScanner(ScanPlugin):
                 # we check if the referenced file is present beside the package manifest for the package
                 modified = add_referenced_license_detection_from_package_manifest_siblings(resource, codebase)
                 if TRACE_LICENSE and modified:
-                    logger_debug(f'packagedcode: process_codebase: add_referenced_license_detection_from_package_manifest_siblings: modified: {modified}')
+                    logger_debug(
+                        f'packagedcode: process_codebase: add_referenced_license_detection_from_package_manifest_siblings: modified: {modified}')
 
                 # If there is a unknown reference to a package we add the license
                 # from the package license detection
                 modified = list(add_referenced_license_detection_from_package(resource, codebase))
                 if TRACE_LICENSE and modified:
+                    logger_debug(
+                        f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
                     logger_debug(f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
+
+
+def get_package_resources(codebase):
+    """
+    Get resources for each package in the codebase.
+    """
+    package_resources = {}
+
+    for resource, package_uid in get_files_for_packages(codebase):
+        if package_uid not in package_resources:
+            package_resources[package_uid] = []
+        package_resources[package_uid].append(resource)
+
+    return package_resources
+
+
+@post_scan_impl
+class PackageSummary(PostScanPlugin):
+    """
+    Summarize scans by providing License Clarity Score
+    and populating other license/copyright attributes for
+    package instances from their key files and other files.
+    """
+
+    run_order = 8
+    sort_order = 8
+
+    options = [
+        PluggableCommandLineOption(
+            ('--package-summary',),
+            is_flag=True,
+            default=False,
+            help='Generate Package Level summary',
+            help_group=POST_SCAN_GROUP,
+        )
+    ]
+
+    def is_enabled(self, package_summary=False, **kwargs):
+        return package_summary
+
+    def process_codebase(self, codebase, package_summary=False, **kwargs):
+        """
+        Process the codebase to compute license clarity scores and summary
+        metadata for each detected package.
+        """
+        if not self.is_enabled(package_summary=package_summary):
+            return
+
+        packages = codebase.attributes.packages or []
+        if not packages:
+            return
+
+        package_resources = get_package_resources(codebase)
+
+        for package in packages:
+            package_uid = package.get('package_uid')
+            package_resource = package_resources.get(package_uid, [])
+
+            scoring_elements, package_attrs, _ = compute_license_score(
+                resources=package_resource
+            )
+            package['license_clarity_score'] = scoring_elements.to_dict()
+            package['copyright'] = package_attrs.copyright
+            package['holder'] = package_attrs.holder
+            package['notice_text'] = package_attrs.notice_text
+            package['other_license_expression'] = package_attrs.other_license_expression
+            package['other_license_expression_spdx'] = package_attrs.other_license_expression_spdx
 
 
 def add_license_from_file(resource, codebase):
