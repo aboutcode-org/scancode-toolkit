@@ -179,6 +179,7 @@ def get_licenses(
     from licensedcode.cache import build_spdx_license_expression
     from licensedcode.cache import get_cache
     from licensedcode.detection import detect_licenses
+    from licensedcode.match_notice import MATCH_NOTICE
     from packagedcode.utils import combine_expressions
 
     license_clues = []
@@ -196,9 +197,16 @@ def get_licenses(
     )
 
     all_qspans = []
-    detection = None
+    last_regular_detection = None
     for detection in detections:
-        all_qspans.extend(detection.qspans)
+        is_notice_clue = (
+            detection.license_expression is None
+            and len(detection.matches) == 1
+            and detection.matches[0].matcher == MATCH_NOTICE
+        )
+        if not is_notice_clue:
+            all_qspans.extend(detection.qspans)
+            last_regular_detection = detection
 
         if detection.license_expression is None:
             detection_mapping = detection.to_dict(
@@ -241,8 +249,8 @@ def get_licenses(
         detected_license_expression_spdx = str(detected_license_expression_spdx)
 
     percentage_of_license_text = 0
-    if detection:
-        percentage_of_license_text = detection.percentage_license_text_of_file(all_qspans)
+    if last_regular_detection and all_qspans:
+        percentage_of_license_text = last_regular_detection.percentage_license_text_of_file(all_qspans)
 
     return dict([
         ('detected_license_expression', detected_license_expression),

@@ -18,10 +18,12 @@ from commoncode.cliutils import SCAN_OPTIONS_GROUP
 from plugincode.scan import ScanPlugin
 from plugincode.scan import scan_impl
 
+from licensedcode.detection import add_apache_notice_matches_to_detections
 from licensedcode.detection import collect_license_detections
 from licensedcode.detection import get_referenced_filenames
 from licensedcode.detection import DetectionCategory
 from licensedcode.detection import LicenseDetectionFromResult
+from licensedcode.detection import remove_uncombined_notice_clues
 from licensedcode.detection import sort_unique_detections
 from licensedcode.detection import UniqueDetection
 from licensedcode.detection import update_detection_from_referenced_files
@@ -226,6 +228,14 @@ class LicenseScanner(ScanPlugin):
                     f'before: {license_expressions_before}\n'
                     f'after : {license_expressions_after}'
                 )
+
+        for resource in codebase.walk(topdown=False):
+            try:
+                add_apache_notice_matches_to_detections(resource, codebase)
+            except Exception as e:
+                raise Exception(f"Failed to process Apache NOTICE for resource: {resource!r}") from e
+
+        remove_uncombined_notice_clues(codebase=codebase)
 
         license_detections = collect_license_detections(
             codebase=codebase,
