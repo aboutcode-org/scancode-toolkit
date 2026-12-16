@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Report the npm ``optionalDependencies`` version range when a dependency is also
+  listed in ``dependencies``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5643
+
 v33.0.0 - 2026-10-30
 ------------------------
 

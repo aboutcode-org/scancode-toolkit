@@ -1863,6 +1863,7 @@ def deps_mapper(deps, package, field_name, is_direct=True):
 
         if overridable and field_name == 'optionalDependencies':
             overridable.purl = purl
+            overridable.extracted_requirement = requirement
             overridable.is_optional = True
             overridable.scope = field_name
         else:
