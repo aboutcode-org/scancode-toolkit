@@ -93,6 +93,20 @@ parsers in scancode-toolkit during documentation builds.
      - ``bazel_build``
      - None
      - https://bazel.build/
+   * - Bazel MODULE.bazel module manifest
+     - ``*/MODULE.bazel``
+     - ``bazel``
+     - ``linux``, ``win``, ``mac``
+     - ``bazel_module``
+     - None
+     - https://bazel.build/external/module
+   * - Bazel MODULE.bazel.lock dependencies lockfile
+     - ``*/MODULE.bazel.lock``
+     - ``bazel``
+     - ``linux``, ``win``, ``mac``
+     - ``bazel_module_lock``
+     - None
+     - https://bazel.build/external/lockfile
    * - Bower package
      - ``*/bower.json``
        ``*/.bower.json``

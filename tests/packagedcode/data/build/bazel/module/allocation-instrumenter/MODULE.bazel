@@ -1,0 +1,24 @@
+# Test fixture from https://github.com/google/allocation-instrumenter/blob/master/MODULE.bazel
+# This root module has no module() directive.
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "rules_java", version = "9.9.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
+bazel_dep(name = "google_bazel_common")
+git_override(
+    module_name = "google_bazel_common",
+    commit = "8ae1b9270ebb7562cfbd7d90e1159e582d89a36d",
+    remote = "https://github.com/google/bazel-common",
+)
+
+java_repository = use_extension("@rules_java//toolchains:extensions.bzl", "java_repository", dev_dependency = True)
+java_repository.remote(
+    name = "remotejdk27_linux",
+    prefix = "remotejdk",
+    sha256 = "1cf69a4848ffb728b3b260dfd45206a51566ab571a02a30092271d4c580bccbc",
+    strip_prefix = "jdk-27+35",
+    urls = ["https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27%2B35/OpenJDK27U-jdk_x64_linux_hotspot_27_35.tar.gz"],
+    version = "27",
+)
+use_repo(java_repository, "remotejdk27_linux_toolchain_config_repo")
+register_toolchains("@remotejdk27_linux_toolchain_config_repo//:all", dev_dependency = True)
