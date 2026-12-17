@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Add detection for the AIC and AEONSEMI firmware licenses from Linux-firmware.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5394
+
 v33.0.0 - 2026-10-30
 ------------------------
 
