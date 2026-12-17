@@ -4,6 +4,13 @@ Changelog
 Next release
 --------------
 
+- Rebuild the package manifest patterns cache when it was built by another
+  Python version or for other package handlers. The cache in the 33.0.0 wheel,
+  built on Python 3.14, failed to load on Python 3.10 to 3.13, and no packages
+  were detected when the cache directory was not writable. A rebuilt cache that
+  cannot be saved is now used for the current run.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5635
+
 v33.0.0 - 2026-10-30
 ------------------------
 
