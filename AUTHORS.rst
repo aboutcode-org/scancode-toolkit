@@ -2,6 +2,7 @@ The following organizations or individuals have contributed to ScanCode:
 
 - Abhigyan Kumar Singh @Abhigyankrsingh
 - Abhishek Kumar @Abhishek-Dev09
+- Aditya Vikram Mahendru @DeathSurfing
 - Aditya Viki @adityaviki
 - Adrian Braemer @abraemer
 - Agni Bhattacharyya @PyAgni
