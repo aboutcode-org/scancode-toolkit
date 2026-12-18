@@ -553,6 +553,14 @@ class NpmPackageJsonHandler(BaseNpmHandler):
         )
         package = models.PackageData.from_data(package_data, package_only)
         vcs_revision = json_data.get('gitHead') or None
+        optional_peer_names = set()
+        peer_metadata = json_data.get('peerDependenciesMeta')
+        if isinstance(peer_metadata, dict):
+            optional_peer_names = {
+                peer_name
+                for peer_name, metadata in peer_metadata.items()
+                if isinstance(metadata, dict) and metadata.get('optional') is True
+            }
 
         # mapping of top level package.json items to a function accepting as
         # arguments the package.json element value and returning an iterable of (key,
@@ -563,7 +571,9 @@ class NpmPackageJsonHandler(BaseNpmHandler):
             ('maintainers', partial(party_mapper, party_type='maintainer')),
             ('dependencies', partial(deps_mapper, field_name='dependencies')),
             ('devDependencies', partial(deps_mapper, field_name='devDependencies')),
-            ('peerDependencies', partial(deps_mapper, field_name='peerDependencies')),
+            ('peerDependencies', partial(
+                deps_mapper, field_name='peerDependencies', optional_names=optional_peer_names,
+            )),
             ('optionalDependencies', partial(deps_mapper, field_name='optionalDependencies')),
             ('bundledDependencies', bundle_deps_mapper),
             ('resolutions', partial(deps_mapper, field_name='resolutions')),
@@ -1806,7 +1816,7 @@ def bundle_deps_mapper(bundle_deps, package):
     return package
 
 
-def deps_mapper(deps, package, field_name, is_direct=True):
+def deps_mapper(deps, package, field_name, is_direct=True, *, optional_names=()):
     """
     Handle deps such as dependencies, devDependencies, peerDependencies, optionalDependencies
     return a tuple of (dep type, list of deps)
@@ -1874,6 +1884,8 @@ def deps_mapper(deps, package, field_name, is_direct=True):
                 is_direct=is_direct,
                 **dependency_attributes
             )
+            if fqname in optional_names:
+                dep.is_optional = True
             dependencies.append(dep)
 
     return package

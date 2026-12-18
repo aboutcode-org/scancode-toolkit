@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Report npm peer dependencies marked optional in ``peerDependenciesMeta`` as optional.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5654
+
 v33.0.0 - 2026-10-30
 ------------------------
 
