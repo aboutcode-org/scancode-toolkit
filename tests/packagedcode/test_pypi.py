@@ -806,3 +806,16 @@ def test_parse_setup_py(test_loc):
 def test_parse_more_setup_py(test_loc):
     check_setup_py_parsing(test_loc)
 
+
+def test_get_declared_license_string_containing_text():
+    declared_license, license_file = pypi.get_declared_license(
+        {'License': 'See license text in LICENSE'}
+    )
+    assert declared_license == {'license': 'See license text in LICENSE'}
+    assert license_file is None
+
+    declared_license, license_file = pypi.get_declared_license(
+        {'License': {'text': 'MIT', 'file': 'LICENSE'}}
+    )
+    assert declared_license == {'license': 'MIT'}
+    assert license_file == 'LICENSE'
