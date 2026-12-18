@@ -1,0 +1,16 @@
+{
+  "name": "demo",
+  "version": "1.0.0",
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "@demo/compat": "npm:@demo/react-compat@^1.0.0",
+    "react-is": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {"optional": true},
+    "react-dom": {"optional": false},
+    "@demo/compat": {"optional": true},
+    "left-pad": {"optional": true}
+  }
+}

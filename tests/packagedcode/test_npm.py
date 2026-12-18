@@ -108,6 +108,20 @@ class TestNpm(PackageTester):
         packages = npm.NpmPackageJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_optional_peer_dependencies(self):
+        test_file = self.get_test_loc('npm/optional_peers/package.json')
+        package, = npm.NpmPackageJsonHandler.parse(test_file, package_only=True)
+        dependencies = [
+            (dep.purl, dep.scope, dep.extracted_requirement, dep.is_optional)
+            for dep in package.dependencies
+        ]
+        assert dependencies == [
+            ('pkg:npm/react', 'peerDependencies', '^18.0.0', True),
+            ('pkg:npm/react-dom', 'peerDependencies', '^18.0.0', False),
+            ('pkg:npm/%40demo/react-compat', 'peerDependencies', '^1.0.0', True),
+            ('pkg:npm/react-is', 'peerDependencies', '^18.0.0', False),
+        ]
+
     def test_parse_faulty_npm(self):
         test_file = self.get_test_loc('npm/casepath/package.json')
         expected_loc = self.get_test_loc('npm/casepath/package.json.expected')
