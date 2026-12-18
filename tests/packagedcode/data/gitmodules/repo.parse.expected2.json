@@ -1,9 +1,9 @@
 [
   {
-    "type": "github",
-    "namespace": "robocorp",
-    "name": "example-use",
-    "version": "5e12dcd9141b98524e8a262b8525837a7b615fd0",
+    "type": "git",
+    "namespace": null,
+    "name": null,
+    "version": null,
     "qualifiers": {},
     "subpath": null,
     "primary_language": null,
@@ -20,7 +20,7 @@
     "sha512": null,
     "bug_tracking_url": null,
     "code_view_url": null,
-    "vcs_url": "git+https://github.com/robocorp/example-use-git-submodule-for-shared-code",
+    "vcs_url": null,
     "copyright": null,
     "holder": null,
     "declared_license_expression": null,
@@ -38,12 +38,12 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:github/robocorp/example-shared-robot-framework-keywords-and-libraries@17dff6baeee6db3af84da8f60e98f8cce4b319b5",
-        "extracted_requirement": "",
+        "purl": "pkg:github/cr-marcstevens/sha1collisiondetection@master",
+        "extracted_requirement": "master",
         "scope": "submodule",
         "is_runtime": true,
         "is_optional": false,
-        "is_pinned": true,
+        "is_pinned": false,
         "is_direct": true,
         "resolved_package": {},
         "extra_data": {}
@@ -53,6 +53,6 @@
     "repository_download_url": null,
     "api_data_url": null,
     "datasource_id": "git_submodules",
-    "purl": "pkg:github/robocorp/example-use@5e12dcd9141b98524e8a262b8525837a7b615fd0"
+    "purl": null
   }
 ]
