@@ -100,3 +100,36 @@ class FilesetTest(commoncode.testcase.FileBasedTesting):
 
         patterns = ("*/.svn/*",)
         assert fileset.get_matches("home/common/tools/elf/.svn/", patterns)
+
+    def test_includes_excludes_include_exclude_comment_and_blank(self):
+        patterns = [
+            "/foo/*",
+            "!/foobar/*",
+            "bar/*",
+            "#comment",
+            "  # indented comment",
+            "",
+            "   ",
+            "  !skip/*",
+            "  keep/*",
+        ]
+        included, excluded = fileset.includes_excludes(patterns, "reason")
+        assert included == {
+            "/foo/*": "reason",
+            "bar/*": "reason",
+            "keep/*": "reason",
+        }
+        assert excluded == {
+            "/foobar/*": "reason",
+            "skip/*": "reason",
+        }
+
+    def test_includes_excludes_none_message(self):
+        included, excluded = fileset.includes_excludes(["*.py", "!*.pyc"], None)
+        assert included == {"*.py": ""}
+        assert excluded == {"*.pyc": ""}
+
+    def test_includes_excludes_empty_patterns(self):
+        assert fileset.includes_excludes(None, "reason") == ({}, {})
+        assert fileset.includes_excludes([], "reason") == ({}, {})
+        assert fileset.includes_excludes(["", "   ", "# only", "!"], "reason") == ({}, {})
