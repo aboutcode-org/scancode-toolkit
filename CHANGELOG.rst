@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Detect the short "This code is subject to the GNU General Public License v3"
+  notice as ``gpl-3.0``.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
