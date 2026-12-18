@@ -447,13 +447,6 @@ Package type:  gem
   description:       RubyGems gemspec manifest - extracted data layout
   path_patterns:    '*/data.gz-extract/*.gemspec'
 --------------------------------------------
-Package type:  generic
-  datasource_id:     buildpack_toml
-  documentation URL: https://buildpacks.io/
-  primary language:  None
-  description:       Cloud Native Buildpack manifest
-  path_patterns:    '*buildpack.toml'
---------------------------------------------
 Package type:  git
   datasource_id:     git_submodules
   documentation URL: https://git-scm.com/docs/gitmodules
