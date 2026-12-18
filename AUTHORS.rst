@@ -55,6 +55,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Michael Herzog @mjherzog
 - Michael Rupprecht @michaelrup
 - Mike Rombout @mrombout
+- Mohammad Anas @bitmorphic
 - Mrinal Paliwal @mnpw
 - nexB Inc. @nexB
 - Nirmal Sarswat @vivonk
