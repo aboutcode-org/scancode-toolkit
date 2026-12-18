@@ -95,26 +95,33 @@ class ChefMetadataFormatter(Formatter):
         """
         metadata = dict(depends={})
         line = []
-        identifiers_and_literals = (
-            Token.Name,
-            Token.Name.Builtin,  # NOQA
-            Token.Punctuation,
-            Token.Literal.String.Single,  # NOQA
-            Token.Literal.String.Double  # NOQA
-        )
         quotes = '"', "'"
-        quoted = lambda x: (x.startswith('"') and x.endswith('"')) or (x.startswith("'") and value.endswith("'"))
+
+        def quoted(text):
+            return (text.startswith('"') and text.endswith('"')) or (
+                text.startswith("'") and text.endswith("'")
+            )
+
+        def is_identifier_or_literal(ttype):
+            # Compare by token hierarchy and not by equality: Pygments refines its
+            # tokens over time, so for example a newline is now Token.Text.Whitespace
+            # instead of Token.Text and an exact match silently stops matching.
+            return (
+                ttype in Token.Name
+                or ttype in Token.Punctuation
+                or ttype in Token.Literal.String
+            )
 
         for ttype, value in tokens:
             # We don't allow tokens that are just '\"' or '\''
-            if (ttype in identifiers_and_literals and value not in quotes):
+            if is_identifier_or_literal(ttype) and value not in quotes:
                 # Some tokens are strings with leading and trailing quotes, so
                 # we remove them
                 if quoted(value):
                     value = value[1:-1]
                 line.append(value)
 
-            if ttype in (Token.Text,) and value.endswith('\n') and line:
+            if ttype in Token.Text and value.endswith('\n') and line:
                 # The field name should be the first element in the list
                 key = line.pop(0)
                 # Join all tokens as a single string
