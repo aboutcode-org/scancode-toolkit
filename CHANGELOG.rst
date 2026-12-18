@@ -4,6 +4,8 @@ Changelog
 Next release
 --------------
 
+- Honor the ``private`` flag in named Bower packages.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
