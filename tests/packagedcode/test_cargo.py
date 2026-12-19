@@ -207,3 +207,19 @@ class TestRegex(object):
         person_information = parsed_person.groupdict()
         name, email = person_information.get('name'), person_information.get('email')
         assert (name, email) == expected_person
+
+
+def test_dependency_mapper_renamed_package():
+    deps = {
+        "my_regex": {"version": "1.5.0", "package": "regex"},
+        "serde": "1.0",
+    }
+    mapped = {dep.purl: dep for dep in cargo.dependency_mapper(deps)}
+
+    assert "pkg:cargo/regex" in mapped
+    assert mapped["pkg:cargo/regex"].extracted_requirement == "1.5.0"
+    assert mapped["pkg:cargo/regex"].extra_data == {"alias": "my_regex"}
+
+    assert "pkg:cargo/serde" in mapped
+    assert mapped["pkg:cargo/serde"].extracted_requirement == "1.0"
+    assert mapped["pkg:cargo/serde"].extra_data == {}
