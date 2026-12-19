@@ -837,27 +837,29 @@ def test_scan_should_not_fail_with_low_max_in_memory_setting_when_ignoring_files
     run_scan_click(args, expected_rc=0)
 
 @skipIf(on_windows, "#FIXME: there is a bug in multiple windows input paths")
-def test_scan_supports_multiple_input_paths(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    first = tmp_path / 'inputs' / 'first'
-    second = tmp_path / 'inputs' / 'second'
-    first.mkdir(parents=True)
-    second.mkdir()
-    (first / 'sample.txt').write_text('first file', encoding='utf-8')
-    (second / 'sample.txt').write_text('second file', encoding='utf-8')
-
-    result_file = tmp_path / 'scan.json'
-    args = ['--info', '-n', '1', 'inputs/first', 'inputs/second', '--json', str(result_file)]
+def test_scan_supports_multiple_input_paths():
+    test_file_1 = test_env.get_test_loc('summaries/client', relative=True).strip("\\")
+    test_file_2 = test_env.get_test_loc('summaries/counts', relative=True).strip("\\")
+    result_file = test_env.get_temp_file('json')
+    args = ['--info', '-n', '1', test_file_1, test_file_2, '--json', result_file]
     run_scan_click(args, expected_rc=0)
+    expected = test_env.get_test_loc('summaries/multiple-input-expected.json')
 
-    resources = load_json_result(result_file)['files']
-    assert [(resource['path'], resource['type']) for resource in resources] == [
-        ('inputs', 'directory'),
-        ('inputs/first', 'directory'),
-        ('inputs/first/sample.txt', 'file'),
-        ('inputs/second', 'directory'),
-        ('inputs/second/sample.txt', 'file'),
-    ]
+    def remove_eula_language_guess(scan):
+        # TypeCode 31 stopped guessing that the extensionless EULA is Verilog.
+        for resource in scan['files']:
+            if resource['path'] == 'summaries/counts/JGroups/EULA':
+                resource.pop('programming_language', None)
+                resource.pop('is_source', None)
+
+    check_json_scan(
+        expected_file=expected,
+        result_file=result_file,
+        regen=REGEN_TEST_FIXTURES,
+        remove_file_date=True,
+        remove_types=True,
+        normalize=remove_eula_language_guess,
+    )
 
 
 
