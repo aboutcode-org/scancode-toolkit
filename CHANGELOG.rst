@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Fix ABOUT file parsing: an ABOUT file without an ``owner`` no longer
+  reports a party named ``None``, the namespace from a ``purl`` is kept,
+  and empty ABOUT files or ABOUT files with an invalid ``purl`` no longer
+  crash the parser.
+
 v33.0.0 - 2026-10-30
 ------------------------
 

@@ -55,6 +55,9 @@ class AboutFileHandler(models.DatafileHandler):
         with io.open(location, encoding='utf-8') as loc:
             package_data = saneyaml.load(loc.read())
 
+        if not package_data or not isinstance(package_data, dict):
+            return
+
         # About files can contain any purl and also have a namespace
         about_type = package_data.get('type')
         about_ns = package_data.get('namespace')
@@ -62,9 +65,13 @@ class AboutFileHandler(models.DatafileHandler):
         purl_ns = None
         purl = package_data.get('purl')
         if purl:
-            purl = PackageURL.from_string(purl)
+            try:
+                purl = PackageURL.from_string(purl)
+            except ValueError:
+                purl = None
             if purl:
                 purl_type = purl.type
+                purl_ns = purl.namespace
 
         package_type = about_type or purl_type or cls.default_package_type
         package_ns = about_ns or purl_ns
@@ -79,9 +86,11 @@ class AboutFileHandler(models.DatafileHandler):
         declared_license_expression = package_data.get('license_expression')
 
         owner = package_data.get('owner')
-        if not isinstance(owner, str):
-            owner = repr(owner)
-        parties = [models.Party(type=models.party_person, name=owner, role='owner')]
+        parties = []
+        if owner:
+            if not isinstance(owner, str):
+                owner = repr(owner)
+            parties = [models.Party(type=models.party_person, name=owner, role='owner')]
 
         # FIXME: also include notice_file and license_file(s) as file_references
         file_references = []
