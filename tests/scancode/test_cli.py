@@ -844,7 +844,22 @@ def test_scan_supports_multiple_input_paths():
     args = ['--info', '-n', '1', test_file_1, test_file_2, '--json', result_file]
     run_scan_click(args, expected_rc=0)
     expected = test_env.get_test_loc('summaries/multiple-input-expected.json')
-    check_json_scan(expected_file=expected, result_file=result_file, regen=REGEN_TEST_FIXTURES, remove_file_date=True, remove_types=True)
+
+    def remove_eula_language_guess(scan):
+        # TypeCode 31 stopped guessing that the extensionless EULA is Verilog.
+        for resource in scan['files']:
+            if resource['path'] == 'summaries/counts/JGroups/EULA':
+                resource.pop('programming_language', None)
+                resource.pop('is_source', None)
+
+    check_json_scan(
+        expected_file=expected,
+        result_file=result_file,
+        regen=REGEN_TEST_FIXTURES,
+        remove_file_date=True,
+        remove_types=True,
+        normalize=remove_eula_language_guess,
+    )
 
 
 
