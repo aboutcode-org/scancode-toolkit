@@ -338,6 +338,7 @@ def dependency_mapper(dependencies, scope='dependencies'):
     for name, requirement in dependencies.items():
         extra_data = {}
         extracted_requirement = None
+        purl_name = name
         if isinstance(requirement, str):
             # plain version requirement
             is_optional = False
@@ -348,17 +349,26 @@ def dependency_mapper(dependencies, scope='dependencies'):
             # everything else is just dumped in extra data
             # here {workspace = true} means dependency version
             # should be inherited
-            is_optional = requirement.pop('optional', False)
-            if 'version' in requirement:
-                extracted_requirement = requirement.get('version')
+            req = requirement.copy()
+            is_optional = req.pop('optional', False)
+            package_name = req.pop('package', None)
+            if isinstance(package_name, str) and package_name:
+                purl_name = package_name
+                if package_name != name:
+                    req['alias'] = name
+            else:
+                purl_name = name
 
-            if requirement:
-                extra_data = requirement
+            if 'version' in req:
+                extracted_requirement = req.get('version')
+
+            if req:
+                extra_data = req
 
         yield models.DependentPackage(
             purl=PackageURL(
                 type='cargo',
-                name=name,
+                name=purl_name,
             ).to_string(),
             extracted_requirement=extracted_requirement,
             scope=scope,
