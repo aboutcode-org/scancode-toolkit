@@ -850,7 +850,9 @@
       "path": "scan",
       "type": "directory",
       "package_data": [],
-      "for_packages": [],
+      "for_packages": [
+        "pkg:cargo/apple-xar@0.4.0-pre?uuid=fixed-uid-done-for-testing-5642512d1758"
+      ],
       "scan_errors": []
     },
     {
@@ -1489,7 +1491,10 @@
       "path": "scan/dac",
       "type": "directory",
       "package_data": [],
-      "for_packages": [],
+      "for_packages": [
+        "pkg:cargo/apple-xar@0.4.0-pre?uuid=fixed-uid-done-for-testing-5642512d1758",
+        "pkg:cargo/daachorse@0.4.1?uuid=fixed-uid-done-for-testing-5642512d1758"
+      ],
       "scan_errors": []
     },
     {
@@ -1598,6 +1603,7 @@
         }
       ],
       "for_packages": [
+        "pkg:cargo/apple-xar@0.4.0-pre?uuid=fixed-uid-done-for-testing-5642512d1758",
         "pkg:cargo/daachorse@0.4.1?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []

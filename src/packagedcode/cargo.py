@@ -102,21 +102,37 @@ class CargoBaseHandler(models.DatafileHandler):
                         resource.package_data.append(updated_package_data)
                         resource.save(codebase)
 
-                yield from cls.assemble_from_many_datafiles(
+                for item in cls.assemble_from_many_datafiles(
                     datafile_name_patterns=('Cargo.toml', 'cargo.toml', 'Cargo.lock', 'cargo.lock'),
                     directory=workspace_directory,
                     codebase=codebase,
                     package_adder=package_adder,
-                )
+                ):
+                    if isinstance(item, models.Package):
+                        cls.assign_package_to_resources(
+                            package=item,
+                            resource=workspace_directory,
+                            codebase=codebase,
+                            package_adder=package_adder,
+                        )
+                    yield item
         else:
             parent_resource = resource.parent(codebase)
             if parent_resource:
-                yield from cls.assemble_from_many_datafiles(
+                for item in cls.assemble_from_many_datafiles(
                     datafile_name_patterns=('Cargo.toml', 'cargo.toml', 'Cargo.lock', 'cargo.lock'),
                     directory=parent_resource,
                     codebase=codebase,
                     package_adder=package_adder,
-                )
+                ):
+                    if isinstance(item, models.Package):
+                        cls.assign_package_to_resources(
+                            package=item,
+                            resource=parent_resource,
+                            codebase=codebase,
+                            package_adder=package_adder,
+                        )
+                    yield item
 
     @classmethod
     def update_resource_package_data(cls, workspace, workspace_package_data, resource_package_data, mapping=None):

@@ -173,6 +173,37 @@ class TestCargo(PackageTester):
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
 
+    def test_cargo_crate_files_are_assigned_to_package(self):
+        import json
+
+        crate_dir = self.get_temp_dir('crate')
+        src_dir = os.path.join(crate_dir, 'src')
+        os.makedirs(src_dir)
+
+        with open(os.path.join(crate_dir, 'Cargo.toml'), 'w') as f:
+            f.write(
+                '[package]\n'
+                'name = "example_crate"\n'
+                'version = "0.1.0"\n'
+                'license = "MIT"\n'
+            )
+        with open(os.path.join(crate_dir, 'Cargo.lock'), 'w') as f:
+            f.write('version = 3\n')
+        with open(os.path.join(crate_dir, 'README.md'), 'w') as f:
+            f.write('# Example\n')
+        with open(os.path.join(src_dir, 'lib.rs'), 'w') as f:
+            f.write('pub fn hello() {}\n')
+
+        result_file = self.get_temp_file('results.json')
+        run_scan_click(['--package', crate_dir, '--json', result_file])
+        with open(result_file) as f:
+            scan_data = json.load(f)
+
+        assert len(scan_data['packages']) == 1
+        package_uid = scan_data['packages'][0]['package_uid']
+        for resource in scan_data['files']:
+            assert package_uid in resource['for_packages'], resource['path']
+
 
 PERSON_PARSER_TEST_TABLE = [
     ('Barney Rubble <b@rubble.com>', ('Barney Rubble ', '<b@rubble.com>')),
