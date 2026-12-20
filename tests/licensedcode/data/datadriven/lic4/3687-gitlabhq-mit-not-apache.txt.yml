@@ -1,0 +1,12 @@
+license_expressions:
+  - cc-by-sa-4.0
+  - proprietary-license
+  - unknown-license-reference
+  - mit
+  - unknown-license-reference
+  - mit
+  - mit
+notes: |
+  License file from https://github.com/gitlabhq/gitlabhq/blob/master/LICENSE
+  From https://github.com/aboutcode-org/scancode-toolkit/issues/3687
+  Ensures apache-2.0 is not falsely detected on the "MIT Expat" line.
