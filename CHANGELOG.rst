@@ -4,6 +4,12 @@ Changelog
 Next release
 --------------
 
+- Fix Gemfile and gemspec parsing crashes: a Gemfile using a combined
+  group such as ``group :development, :test do`` or a custom group such
+  as ``group :staging do`` no longer crashes the parser, and a Gemfile
+  or gemspec without both an author and an email no longer crashes
+  when collecting parties.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
