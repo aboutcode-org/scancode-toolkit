@@ -90,6 +90,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Shivam Sandbhor @sbs2001
 - Steven Esser @majurg
 - Sushant Gupta @susg
+- Swastik Sharma @swastkk
 - Theodore Aptekarev @piiq
 - Thomas Druez @tdruez
 - Thomas Steenbergen @tsteenbe
@@ -109,3 +110,4 @@ The following organizations or individuals have contributed to ScanCode:
 - Yash Sharma @yasharmaster
 - Yunus Rahbar @yns88
 - Stefano Zacchiroli @zacchiro
+- Ziad Hany @ziadhany

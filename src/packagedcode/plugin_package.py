@@ -313,8 +313,6 @@ class PackageScanner(ScanPlugin):
                 if TRACE_LICENSE and modified:
                     logger_debug(
                         f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
-                    logger_debug(f'packagedcode: process_codebase: add_referenced_license_matches_from_package: modified: {modified}')
-
 
 def get_package_resources(codebase):
     """
@@ -362,7 +360,7 @@ class PackageSummary(PostScanPlugin):
         if not self.is_enabled(package_summary=package_summary):
             return
 
-        packages = codebase.attributes.packages or []
+        packages = getattr(codebase.attributes, 'packages', None) or []
         if not packages:
             return
 
@@ -381,7 +379,6 @@ class PackageSummary(PostScanPlugin):
             package['notice_text'] = package_attrs.notice_text
             package['other_license_expression'] = package_attrs.other_license_expression
             package['other_license_expression_spdx'] = package_attrs.other_license_expression_spdx
-
 
 def add_license_from_file(resource, codebase):
     """
