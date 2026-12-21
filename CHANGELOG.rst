@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Detect MITNC-1.0 license text, notices, URLs and the
+  ``LicenseRef-MITNC-1.0`` identifier separately from MIT.
+
 v33.0.0 - 2026-10-30
 ------------------------
 
