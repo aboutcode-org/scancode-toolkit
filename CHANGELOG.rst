@@ -4,6 +4,13 @@ Changelog
 Next release
 --------------
 
+- Add support for Bazel modules (Bzlmod) with new ``bazel_module`` and
+  ``bazel_module_lock`` datafile handlers for ``MODULE.bazel`` and
+  ``MODULE.bazel.lock`` files, reported using the ``bazel`` Package URL type.
+  A module manifest, its lockfile and a sibling ``BUILD`` target with the same
+  name are assembled as a single package.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4123
+
 v33.0.0 - 2026-10-30
 ------------------------
 
