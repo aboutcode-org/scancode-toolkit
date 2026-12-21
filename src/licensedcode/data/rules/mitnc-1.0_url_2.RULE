@@ -1,0 +1,10 @@
+---
+license_expression: mitnc-1.0
+is_license_reference: yes
+relevance: 100
+minimum_coverage: 100
+ignorable_urls:
+    - https://github.com/the-shop/mitnc/blob/main/LICENSE
+---
+
+https://github.com/the-shop/mitnc/blob/main/LICENSE

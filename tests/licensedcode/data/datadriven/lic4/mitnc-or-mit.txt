@@ -1,0 +1,1 @@
+SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR MIT
