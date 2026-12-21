@@ -21,6 +21,7 @@ from typing import List
 
 import attr
 from lxml import etree
+from packageurl import PackageURL
 from commoncode.cliutils import OUTPUT_GROUP
 from commoncode.cliutils import PluggableCommandLineOption
 from plugincode.output import OutputPlugin
@@ -542,6 +543,34 @@ class CycloneDxDependency(ToDictMixin):
                 warnings=warnings_by_dependent.get(purl, [])
             )
 
+    @classmethod
+    def from_dependencies(cls, dependencies, packages):
+        """
+        Yield CycloneDxDependency built from a ``dependencies`` list of
+        ScanCode top-level dependency mappings and a ``packages`` list of
+        ScanCode top-level package mappings. Only direct, pinned dependencies
+        of a package are used.
+        """
+        purl_by_package_uid = {
+            package['package_uid']: package['purl']
+            for package in packages
+            if package.get('package_uid')
+        }
+        dependencies_by_dependent = defaultdict(list)
+        for dependency in dependencies:
+            if not dependency.get('is_direct'):
+                continue
+            dependent = purl_by_package_uid.get(dependency.get('for_package_uid'))
+            package_data = get_package_data_from_dependency(dependency)
+            if not (dependent and package_data):
+                continue
+            depends_on = dependencies_by_dependent[dependent]
+            if package_data['purl'] not in depends_on:
+                depends_on.append(package_data['purl'])
+
+        for ref, depends_on in dependencies_by_dependent.items():
+            yield cls(ref=ref, dependsOn=depends_on)
+
     def to_xml_element(self):
         """
         Return a new Element built from this dependency or None
@@ -550,6 +579,34 @@ class CycloneDxDependency(ToDictMixin):
         for entry in self.dependsOn:
             etree.SubElement(dep_el, 'dependency', {'ref': entry})
         return dep_el
+
+
+def get_package_data_from_dependency(dependency):
+    """
+    Return a package data mapping for a ScanCode top-level ``dependency``
+    mapping, or None if the dependency is not pinned to a version: a CycloneDX
+    component needs a version. Use the resolved package data when available.
+    """
+    if not dependency.get('is_pinned'):
+        return
+
+    resolved = dependency.get('resolved_package') or {}
+    if resolved.get('purl') and resolved.get('version'):
+        return resolved
+
+    try:
+        purl = PackageURL.from_string(dependency['purl'])
+    except ValueError:
+        return
+    if not purl.version:
+        return
+
+    return dict(
+        purl=dependency['purl'],
+        namespace=purl.namespace,
+        name=purl.name,
+        version=purl.version,
+    )
 
 
 def get_uuid_urn():
@@ -693,8 +750,26 @@ class CycloneDxBom:
 
         if hasattr(codebase.attributes, 'packages'):
             packages = codebase.attributes.packages
-            components = list(CycloneDxComponent.from_packages(packages))
+            # top-level dependencies are not attached to top-level packages:
+            # they reference their package with a "for_package_uid"
+            top_level_dependencies = getattr(codebase.attributes, 'dependencies', None) or []
+            packages_from_dependencies = [
+                package_data
+                for dependency in top_level_dependencies
+                if (package_data := get_package_data_from_dependency(dependency))
+            ]
+            components = list(
+                CycloneDxComponent.from_packages(packages + packages_from_dependencies)
+            )
             dependencies = list(CycloneDxDependency.from_packages(packages, components))
+            refs = {dependency.ref for dependency in dependencies}
+            dependencies.extend(
+                dependency
+                for dependency in CycloneDxDependency.from_dependencies(
+                    top_level_dependencies, packages
+                )
+                if dependency.ref not in refs
+            )
         else:
             warnings.simplefilter('always', CycloneDxPluginNoPackagesWarning)
             warnings.warn(
