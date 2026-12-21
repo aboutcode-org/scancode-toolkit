@@ -17,6 +17,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Aviral Verma @avirlrma
 - Ayush @macayu17
 - Ayan Sinha Mahapatra @AyanSinhaMahapatra
+- Ayush Awasthi @Ayushcodes333
 - Ayush Jain @aj4ayushjain
 - Bruno Oliveira @nicoddemus
 - Carmen Bianca Bakker @carmenbianca
