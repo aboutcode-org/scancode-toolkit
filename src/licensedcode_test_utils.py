@@ -400,3 +400,25 @@ def create_rule_from_text_and_expression(
     rule.setup()
     return rule
 
+
+def create_test_license(
+    key,
+    is_exception=False,
+    exception_to=None,
+):
+    """
+    Return a synthetic License object for testing.
+    """
+    from licensedcode.models import License
+    return License(
+        key=key,
+        short_name=key,
+        name=f'{key}',
+        category='Copyleft',
+        owner='Test',
+        is_exception=is_exception,
+        exception_to=exception_to if exception_to is not None else [],
+        spdx_license_key=f'LicenseRef-test-{key}',
+        text=f'Test {key}',
+    )
+
