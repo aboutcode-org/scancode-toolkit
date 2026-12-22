@@ -12,6 +12,26 @@ from packagedcode import models
 from packageurl import PackageURL
 import yaml
 
+
+def as_string(value):
+    """
+    Return ``value`` as a string, coercing numbers (an unquoted TOML
+    version such as ``version = 1.2``) and dropping other types.
+    """
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return str(value)
+    return None
+
+
+def as_keywords(value):
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [keyword for keyword in value if isinstance(keyword, str)]
+    return []
+
 class BuildpackHandler(models.NonAssemblableDatafileHandler):
     """
     Handle buildpack.toml manifests.
@@ -33,16 +53,16 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
 
         api_version = data.get("api")
         buildpack = data.get("buildpack", {})
-        if not buildpack:
+        if not isinstance(buildpack, dict) or not buildpack:
             return
 
-        buildpack_id = buildpack.get("id")
-        name = buildpack.get("name")
+        buildpack_id = as_string(buildpack.get("id"))
+        name = as_string(buildpack.get("name"))
         namespace = None
 
         if buildpack_id and "/" in buildpack_id:
             namespace, name = buildpack_id.split("/", 1)
-        version = buildpack.get("version")
+        version = as_string(buildpack.get("version"))
         if version and "{{" in version and "}}" in version:
             version = None
         
@@ -53,9 +73,9 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
             name=name,
             namespace=namespace,
             version=version,
-            description=buildpack.get("description"),
-            homepage_url=buildpack.get("homepage"),
-            keywords=buildpack.get("keywords", []),
+            description=as_string(buildpack.get("description")),
+            homepage_url=as_string(buildpack.get("homepage")),
+            keywords=as_keywords(buildpack.get("keywords", [])),
             extracted_license_statement=None,
             extra_data={},
         )
@@ -67,6 +87,8 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
             package_data["extra_data"]["id"] = buildpack_id
 
         metadata = data.get("metadata", {})
+        if not isinstance(metadata, dict):
+            metadata = {}
         include_files = metadata.get("include-files", [])
         if include_files:
             package_data["extra_data"]["include_files"] = include_files
@@ -76,7 +98,7 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
             cls.handle_paketo_buildpack(data, buildpack, package_data)
 
         # Handle Heroku-specific fields if present
-        elif "publish" in data and "Ignore" in data["publish"]:
+        elif isinstance(data.get("publish"), dict) and "Ignore" in data["publish"]:
             cls.handle_heroku_buildpack(data, buildpack, package_data)
 
         yield models.PackageData.from_data(package_data, package_only)
@@ -84,27 +106,41 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
     @staticmethod
     def handle_paketo_buildpack(data, buildpack, package_data):
         package_data.update({
-            "description": buildpack.get("description"),
-            "homepage_url": buildpack.get("homepage"),
-            "keywords": buildpack.get("keywords", []),
+            "description": as_string(buildpack.get("description")),
+            "homepage_url": as_string(buildpack.get("homepage")),
+            "keywords": as_keywords(buildpack.get("keywords", [])),
         })
 
         licenses = buildpack.get("licenses", [])
-        if licenses:
+        if isinstance(licenses, (str, dict)):
+            licenses = [licenses]
+        if isinstance(licenses, list) and licenses:
+            license_types = []
+            for license_entry in licenses:
+                if isinstance(license_entry, str):
+                    license_types.append(license_entry)
+                elif isinstance(license_entry, dict) and license_entry.get("type"):
+                    license_types.append(license_entry["type"])
             license_statements = [
-                yaml.dump({"type": license_entry.get("type")}).strip() 
-                for license_entry in licenses
-                if license_entry.get("type")  
+                yaml.dump({"type": license_type}).strip()
+                for license_type in license_types
             ]
-            package_data["extracted_license_statement"] = "\n".join(license_statements)
+            if license_statements:
+                package_data["extracted_license_statement"] = "\n".join(license_statements)
 
         dependencies = []
         metadata = data.get("metadata", {})
+        if not isinstance(metadata, dict):
+            metadata = {}
         metadata_dependencies = metadata.get("dependencies", [])
+        if not isinstance(metadata_dependencies, list):
+            metadata_dependencies = []
         for dep in metadata_dependencies:
-            dep_purl = dep.get("purl")
-            dep_name = dep.get("name")
-            dep_version = dep.get("version")
+            if not isinstance(dep, dict):
+                continue
+            dep_purl = as_string(dep.get("purl"))
+            dep_name = as_string(dep.get("name"))
+            dep_version = as_string(dep.get("version"))
             dep_cpes = dep.get("cpes", [])
             
             resolved_package = {}
@@ -138,8 +174,8 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
             
             if not dep_purl and dep_name and dep_version:
                 qualifiers = {}
-                if "arch" in dep:
-                    qualifiers["arch"] = dep["arch"]
+                if as_string(dep.get("arch")):
+                    qualifiers["arch"] = as_string(dep["arch"])
                 
                 dep_purl = PackageURL(
                     type="generic", 
@@ -163,10 +199,19 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
                 )
 
         orders = data.get("order", [])
+        if not isinstance(orders, list):
+            orders = []
         for order in orders:
-            for group in order.get("group", []):
-                group_id = group.get("id")
-                group_version = group.get("version")
+            if not isinstance(order, dict):
+                continue
+            groups = order.get("group", [])
+            if not isinstance(groups, list):
+                continue
+            for group in groups:
+                if not isinstance(group, dict):
+                    continue
+                group_id = as_string(group.get("id"))
+                group_version = as_string(group.get("version"))
                 if group_id and group_version:
                     resolved_package = {
                         "id": group_id,
@@ -198,8 +243,11 @@ class BuildpackHandler(models.NonAssemblableDatafileHandler):
     @staticmethod
     def handle_heroku_buildpack(data, buildpack, package_data):
         publish_section = data.get("publish", {})
+        if not isinstance(publish_section, dict):
+            publish_section = {}
         if "Ignore" in publish_section:
-            ignore_files = publish_section["Ignore"].get("files", [])
+            ignore = publish_section["Ignore"]
+            ignore_files = ignore.get("files", []) if isinstance(ignore, dict) else []
             if ignore_files:  
                 package_data["extra_data"]["ignore_files"] = ignore_files
             else:
