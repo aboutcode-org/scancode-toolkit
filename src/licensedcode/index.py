@@ -932,7 +932,8 @@ class LicenseIndex(object):
 
         ``_skip_hash_match`` is used only for testing.
         """
-        assert 0 <= min_score <= 100
+        if not 0 <= min_score <= 100:
+            raise ValueError("min_score must be between 0 and 100")
 
         if not location and not query_string:
             return []
