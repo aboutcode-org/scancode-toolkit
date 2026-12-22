@@ -36,6 +36,25 @@ def logger_debug(*args):
     pass
 
 
+def walk_cargo_crate(resource, codebase):
+    """
+    Walk ``codebase`` starting at ``resource``, skipping any subdirectory that
+    contains its own ``Cargo.toml`` (case-insensitive) since it defines a
+    separate crate.
+    """
+    for child in resource.children(codebase):
+        if child.is_dir:
+            if any(
+                r.is_file and r.name.lower() == 'cargo.toml'
+                for r in child.children(codebase)
+            ):
+                continue
+            yield child
+            yield from walk_cargo_crate(child, codebase)
+        else:
+            yield child
+
+
 logger = logging.getLogger(__name__)
 
 if TRACE:
@@ -133,6 +152,25 @@ class CargoBaseHandler(models.DatafileHandler):
                             package_adder=package_adder,
                         )
                     yield item
+
+    @classmethod
+    def assign_package_to_resources(cls, package, resource, codebase, package_adder):
+        """
+        Assign ``package`` to ``resource`` and its descendants, stopping before
+        any subdirectory that contains its own ``Cargo.toml``.
+        """
+        package_uid = package.package_uid
+        if not resource or not package_uid:
+            return
+
+        if resource.path.endswith("-extract"):
+            archive_resource = resource.extracted_from(codebase)
+            if archive_resource:
+                package_adder(package_uid, archive_resource, codebase)
+
+        package_adder(package_uid, resource, codebase)
+        for res in walk_cargo_crate(resource=resource, codebase=codebase):
+            package_adder(package_uid, res, codebase)
 
     @classmethod
     def update_resource_package_data(cls, workspace, workspace_package_data, resource_package_data, mapping=None):
