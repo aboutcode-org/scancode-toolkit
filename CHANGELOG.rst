@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Validate ``min_score`` in ``LicenseIndex.match()`` so values outside
+  0 to 100 raise ``ValueError`` even when Python runs in optimized mode.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5695
+
 v33.0.0 - 2026-10-30
 ------------------------
 
