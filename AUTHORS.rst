@@ -62,6 +62,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Nishchith Shetty @inishchith
 - Nitish Sharma @nitish81299
 - Paul Gier @pgier
+- Philipp Karcher @philipp-karcher
 - Philippe Ombredanne @pombredanne
 - Pi Delport @PiDelport
 - Pierre Lapointe @pierrelapointe
