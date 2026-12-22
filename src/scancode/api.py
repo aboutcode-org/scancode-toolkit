@@ -117,16 +117,17 @@ def get_emails(
     return dict(emails=results)
 
 
-def get_urls(location, threshold=50, **kwargs):
+def get_urls(location, threshold=50, filter_junk=True, **kwargs):
     """
     Return a mapping with a single 'urls' key with a value that is a list of
     mappings for urls detected in the file at `location`.
     Return only up to `threshold` values. Return all values if `threshold` is 0.
+    Filter out junk URLs and hosts if `filter_junk` is True.
     """
     from cluecode.finder import find_urls
     results = []
 
-    found_urls = ((u, ln) for (u, ln) in find_urls(location) if u)
+    found_urls = ((u, ln) for (u, ln) in find_urls(location, filter_junk=filter_junk) if u)
     if threshold:
         found_urls = islice(found_urls, threshold)
 

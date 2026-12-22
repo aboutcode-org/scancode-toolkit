@@ -226,10 +226,11 @@ def urls_regex():
 INVALID_URLS_PATTERN = '((?:' + schemes + ')://([$%*/_])+)'
 
 
-def find_urls(location, unique=True):
+def find_urls(location, unique=True, filter_junk=True):
     """
     Yield an iterable of (url, line_number) found in file at ``location``.
     Only return unique items if ``unique`` is True.
+    Filter out junk URLs and hosts if ``filter_junk`` is True.
     `location` can be a list of strings for testing.
     """
     patterns = [('urls', urls_regex(),)]
@@ -247,9 +248,9 @@ def find_urls(location, unique=True):
         user_pass_cleaning_filter,
         build_regex_filter(INVALID_URLS_PATTERN),
         canonical_url_cleaner,
-        junk_url_hosts_filter,
-        junk_urls_filter,
     )
+    if filter_junk:
+        filters += (junk_url_hosts_filter, junk_urls_filter,)
     if unique:
         filters += (unique_filter,)
 
