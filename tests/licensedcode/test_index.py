@@ -225,6 +225,39 @@ class TestIndexing(IndexTesting):
 class TestMatchNoTemplates(IndexTesting):
     test_data_dir = TEST_DATA_DIR
 
+    def test_match_min_score_rejects_out_of_range_values(self):
+        idx = MiniLicenseIndex()
+
+        for min_score in (-1, 101):
+            with self.subTest(min_score=min_score):
+                with pytest.raises(ValueError, match='min_score must be between 0 and 100'):
+                    idx.match(min_score=min_score)
+
+    def test_match_min_score_accepts_boundaries(self):
+        rule_text = (
+            'Redistribution and use in source and binary forms, '
+            'with or without modification, are permitted'
+        )
+        rule = create_rule_from_text_and_expression(
+            text=rule_text,
+            license_expression='bsd',
+            relevance=100,
+            has_stored_relevance=True,
+        )
+        idx = MiniLicenseIndex([rule])
+
+        for min_score in (0, 100):
+            with self.subTest(min_score=min_score):
+                matches = idx.match(
+                    query_string=rule_text,
+                    min_score=min_score,
+                    _skip_hash_match=True,
+                )
+                assert len(matches) == 1
+                assert matches[0].rule.license_expression == 'bsd'
+                assert matches[0].score() == 100
+
+
     def test_match_exact_from_string_once(self):
         rule_text = 'Redistribution and use in source and binary forms, with or without modification, are permitted'
         idx = MiniLicenseIndex([create_rule_from_text_and_expression(text=rule_text, license_expression='bsd')])
