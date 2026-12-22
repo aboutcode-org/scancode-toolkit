@@ -1687,6 +1687,7 @@
       "type": "directory",
       "package_data": [],
       "for_packages": [
+        "pkg:cargo/tauri@2.0.0-alpha.17?uuid=fixed-uid-done-for-testing-5642512d1758",
         "pkg:npm/tauri-workspace@0.0.0?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []
@@ -1696,6 +1697,7 @@
       "type": "directory",
       "package_data": [],
       "for_packages": [
+        "pkg:cargo/tauri-build@2.0.0-alpha.11?uuid=fixed-uid-done-for-testing-5642512d1758",
         "pkg:npm/tauri-workspace@0.0.0?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []
@@ -1930,6 +1932,7 @@
       "type": "directory",
       "package_data": [],
       "for_packages": [
+        "pkg:cargo/tauri-runtime@1.0.0-alpha.4?uuid=fixed-uid-done-for-testing-5642512d1758",
         "pkg:npm/tauri-workspace@0.0.0?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []
@@ -2720,6 +2723,7 @@
       "type": "directory",
       "package_data": [],
       "for_packages": [
+        "pkg:cargo/restart@0.1.0?uuid=fixed-uid-done-for-testing-5642512d1758",
         "pkg:npm/tauri-workspace@0.0.0?uuid=fixed-uid-done-for-testing-5642512d1758"
       ],
       "scan_errors": []
