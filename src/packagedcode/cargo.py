@@ -74,7 +74,7 @@ class CargoBaseHandler(models.DatafileHandler):
         else:
             workspace_root_path = workspace_root.path
             
-        if workspace_package_data and workspace_members:
+        if workspace_members and (workspace_package_data or workspace.get('dependencies')):
 
             # TODO: support glob patterns found in cargo workspaces
             for workspace_member_path in workspace_members:
@@ -132,7 +132,7 @@ class CargoBaseHandler(models.DatafileHandler):
                 replace_by_value = workspace_package_data.get(replace_by_attribute)
                 if replace_by_value:
                     resource_package_data[attribute] = replace_by_value
-            elif attribute == "parties":
+            elif attribute == "parties" and workspace_package_data:
                 resource_package_data[attribute] = list(get_parties(
                     person_names=workspace_package_data.get("authors", []),
                     party_role='author',
@@ -160,18 +160,31 @@ class CargoBaseHandler(models.DatafileHandler):
                 version=resource_package_data["version"],
             ).to_string()
 
-        workspace_dependencies = dependency_mapper(dependencies=workspace.get('dependencies', {}))
-        deps_by_purl = {}
-        for dependency in workspace_dependencies:
-            deps_by_purl[dependency.purl] = dependency
-        
+        workspace_dependencies = workspace.get('dependencies', {})
+
         for dep_mapping in resource_package_data['dependencies']:
-            workspace_dependency = deps_by_purl.get(dep_mapping['purl'], None)
-            if workspace_dependency and workspace_dependency.extracted_requirement:
-                dep_mapping['extracted_requirement'] = workspace_dependency.extracted_requirement
-            
-            if 'workspace' in dep_mapping["extra_data"]:
-                dep_mapping['extra_data'].pop('workspace')
+            dep_extra = dep_mapping['extra_data']
+            if dep_extra.get('workspace') is not True:
+                continue
+
+            alias = PackageURL.from_string(dep_mapping['purl']).name
+            if alias not in workspace_dependencies:
+                continue
+
+            requirement = workspace_dependencies[alias]
+            workspace_dependency = next(
+                dependency_mapper({alias: requirement})
+            )
+
+            dep_mapping['purl'] = workspace_dependency.purl
+            dep_mapping['extracted_requirement'] = (
+                workspace_dependency.extracted_requirement
+            )
+
+            if 'alias' in workspace_dependency.extra_data:
+                dep_extra['alias'] = alias
+
+            dep_extra.pop('workspace', None)
 
         return resource_package_data
 
@@ -338,6 +351,7 @@ def dependency_mapper(dependencies, scope='dependencies'):
     for name, requirement in dependencies.items():
         extra_data = {}
         extracted_requirement = None
+        purl_name = name
         if isinstance(requirement, str):
             # plain version requirement
             is_optional = False
@@ -348,17 +362,26 @@ def dependency_mapper(dependencies, scope='dependencies'):
             # everything else is just dumped in extra data
             # here {workspace = true} means dependency version
             # should be inherited
-            is_optional = requirement.pop('optional', False)
-            if 'version' in requirement:
-                extracted_requirement = requirement.get('version')
+            req = requirement.copy()
+            is_optional = req.pop('optional', False)
+            package_name = req.pop('package', None)
+            if isinstance(package_name, str) and package_name:
+                purl_name = package_name
+                if package_name != name:
+                    req['alias'] = name
+            else:
+                purl_name = name
 
-            if requirement:
-                extra_data = requirement
+            if 'version' in req:
+                extracted_requirement = req.get('version')
+
+            if req:
+                extra_data = req
 
         yield models.DependentPackage(
             purl=PackageURL(
                 type='cargo',
-                name=name,
+                name=purl_name,
             ).to_string(),
             extracted_requirement=extracted_requirement,
             scope=scope,
