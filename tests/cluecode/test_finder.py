@@ -397,6 +397,20 @@ class TestUrl(FileBasedTesting):
         result = find_urls_tester(test_file)
         assert result == expected
 
+    def test_find_urls_filter_junk_option(self):
+        lines = [
+            u'http://www.w3.org/TR/trig/',
+            u'http://www.w3.org/XML/1998/namespace',
+        ]
+        result_filtered = [u for u, _ln in finder.find_urls(lines)]
+        assert result_filtered == []
+
+        result_unfiltered = [u for u, _ln in finder.find_urls(lines, filter_junk=False)]
+        assert result_unfiltered == [
+            u'http://www.w3.org/TR/trig/',
+            u'http://www.w3.org/XML/1998/namespace',
+        ]
+
     def test_find_urls_detects_urls_correcty_in_html(self):
         test_file = self.get_test_loc('finder/url/some_html.htm')
         expected = [
