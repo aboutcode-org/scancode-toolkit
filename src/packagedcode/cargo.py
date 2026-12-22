@@ -74,7 +74,7 @@ class CargoBaseHandler(models.DatafileHandler):
         else:
             workspace_root_path = workspace_root.path
             
-        if workspace_package_data and workspace_members:
+        if workspace_members and (workspace_package_data or workspace.get('dependencies')):
 
             # TODO: support glob patterns found in cargo workspaces
             for workspace_member_path in workspace_members:
@@ -132,7 +132,7 @@ class CargoBaseHandler(models.DatafileHandler):
                 replace_by_value = workspace_package_data.get(replace_by_attribute)
                 if replace_by_value:
                     resource_package_data[attribute] = replace_by_value
-            elif attribute == "parties":
+            elif attribute == "parties" and workspace_package_data:
                 resource_package_data[attribute] = list(get_parties(
                     person_names=workspace_package_data.get("authors", []),
                     party_role='author',
@@ -160,18 +160,31 @@ class CargoBaseHandler(models.DatafileHandler):
                 version=resource_package_data["version"],
             ).to_string()
 
-        workspace_dependencies = dependency_mapper(dependencies=workspace.get('dependencies', {}))
-        deps_by_purl = {}
-        for dependency in workspace_dependencies:
-            deps_by_purl[dependency.purl] = dependency
-        
+        workspace_dependencies = workspace.get('dependencies', {})
+
         for dep_mapping in resource_package_data['dependencies']:
-            workspace_dependency = deps_by_purl.get(dep_mapping['purl'], None)
-            if workspace_dependency and workspace_dependency.extracted_requirement:
-                dep_mapping['extracted_requirement'] = workspace_dependency.extracted_requirement
-            
-            if 'workspace' in dep_mapping["extra_data"]:
-                dep_mapping['extra_data'].pop('workspace')
+            dep_extra = dep_mapping['extra_data']
+            if dep_extra.get('workspace') is not True:
+                continue
+
+            alias = PackageURL.from_string(dep_mapping['purl']).name
+            if alias not in workspace_dependencies:
+                continue
+
+            requirement = workspace_dependencies[alias]
+            workspace_dependency = next(
+                dependency_mapper({alias: requirement})
+            )
+
+            dep_mapping['purl'] = workspace_dependency.purl
+            dep_mapping['extracted_requirement'] = (
+                workspace_dependency.extracted_requirement
+            )
+
+            if 'alias' in workspace_dependency.extra_data:
+                dep_extra['alias'] = alias
+
+            dep_extra.pop('workspace', None)
 
         return resource_package_data
 

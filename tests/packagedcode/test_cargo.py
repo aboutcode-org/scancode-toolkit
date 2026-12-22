@@ -218,8 +218,56 @@ def test_dependency_mapper_renamed_package():
 
     assert "pkg:cargo/regex" in mapped
     assert mapped["pkg:cargo/regex"].extracted_requirement == "1.5.0"
-    assert mapped["pkg:cargo/regex"].extra_data == {"alias": "my_regex"}
+    assert mapped["pkg:cargo/regex"].extra_data == {"alias": "my_regex", "version": "1.5.0"}
 
     assert "pkg:cargo/serde" in mapped
     assert mapped["pkg:cargo/serde"].extracted_requirement == "1.0"
     assert mapped["pkg:cargo/serde"].extra_data == {}
+
+
+def test_cargo_workspace_inherited_renamed_dependency(tmp_path):
+    import json
+
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    member = workspace / "member"
+    member.mkdir()
+
+    (workspace / "Cargo.toml").write_text(
+        '[workspace]\n'
+        'members = ["member"]\n'
+        'resolver = "2"\n'
+        '[workspace.dependencies]\n'
+        'foo = { package = "serde", version = "1.0" }\n',
+        encoding="utf-8",
+    )
+
+    (member / "Cargo.toml").write_text(
+        '[package]\n'
+        'name = "demo-member"\n'
+        'version = "0.1.0"\n'
+        'edition = "2021"\n'
+        '[dependencies]\n'
+        'foo = { workspace = true }\n',
+        encoding="utf-8",
+    )
+
+    result_file = tmp_path / "result.json"
+    run_scan_click([
+        "--package",
+        str(workspace),
+        "--json",
+        str(result_file),
+    ])
+
+    result = json.loads(result_file.read_text(encoding="utf-8"))
+    dependencies = [
+        dep for dep in result["dependencies"]
+        if dep["datafile_path"].endswith("member/Cargo.toml")
+    ]
+
+    assert len(dependencies) == 1
+    dependency = dependencies[0]
+    assert dependency["purl"] == "pkg:cargo/serde"
+    assert dependency["extracted_requirement"] == "1.0"
+    assert dependency["extra_data"]["alias"] == "foo"
