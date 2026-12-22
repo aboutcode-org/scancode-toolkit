@@ -1,0 +1,12 @@
+{
+  "name": "optional-dependencies-demo",
+  "version": "1.0.0",
+  "dependencies": {
+    "chalk": "^5.0.0",
+    "left-pad": "^1.1.0"
+  },
+  "optionalDependencies": {
+    "left-pad": "^1.3.0",
+    "fsevents": "^2.3.3"
+  }
+}
