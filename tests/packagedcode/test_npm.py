@@ -260,6 +260,43 @@ class TestNpm(PackageTester):
         packages = npm.NpmPackageJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_package_json_optional_dependencies_alias_does_not_override_target(self):
+        package_data = {
+            'name': 'demo',
+            'version': '1.0.0',
+            'dependencies': {'alias': 'npm:chalk@^4'},
+            'optionalDependencies': {'chalk': '^5'},
+        }
+        package = npm.NpmPackageJsonHandler._parse(package_data)
+        assert len(package.dependencies) == 2
+
+        regular_dep, optional_dep = package.dependencies
+        assert regular_dep.purl == 'pkg:npm/chalk'
+        assert regular_dep.extracted_requirement == '^4'
+        assert regular_dep.scope == 'dependencies'
+        assert regular_dep.is_optional is False
+
+        assert optional_dep.purl == 'pkg:npm/chalk'
+        assert optional_dep.extracted_requirement == '^5'
+        assert optional_dep.scope == 'optionalDependencies'
+        assert optional_dep.is_optional is True
+
+    def test_parse_package_json_optional_dependencies_alias_override_same_key(self):
+        package_data = {
+            'name': 'demo',
+            'version': '1.0.0',
+            'dependencies': {'alias': 'npm:chalk@^4'},
+            'optionalDependencies': {'alias': 'npm:chalk@^5'},
+        }
+        package = npm.NpmPackageJsonHandler._parse(package_data)
+        assert len(package.dependencies) == 1
+
+        dep = package.dependencies[0]
+        assert dep.purl == 'pkg:npm/chalk'
+        assert dep.extracted_requirement == '^5'
+        assert dep.scope == 'optionalDependencies'
+        assert dep.is_optional is True
+
     def test_is_datafile_package_lock_json_v1(self):
         test_file = self.get_test_loc('npm/package-lock-v1/package-lock.json')
         assert npm.NpmPackageLockJsonHandler.is_datafile(test_file)

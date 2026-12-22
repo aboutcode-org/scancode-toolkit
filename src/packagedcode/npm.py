@@ -554,6 +554,8 @@ class NpmPackageJsonHandler(BaseNpmHandler):
         package = models.PackageData.from_data(package_data, package_only)
         vcs_revision = json_data.get('gitHead') or None
 
+        deps_by_name = {}
+
         # mapping of top level package.json items to a function accepting as
         # arguments the package.json element value and returning an iterable of (key,
         # values) to update on a package
@@ -561,10 +563,10 @@ class NpmPackageJsonHandler(BaseNpmHandler):
             ('author', partial(party_mapper, party_type='author')),
             ('contributors', partial(party_mapper, party_type='contributor')),
             ('maintainers', partial(party_mapper, party_type='maintainer')),
-            ('dependencies', partial(deps_mapper, field_name='dependencies')),
+            ('dependencies', partial(deps_mapper, field_name='dependencies', deps_by_name=deps_by_name)),
             ('devDependencies', partial(deps_mapper, field_name='devDependencies')),
             ('peerDependencies', partial(deps_mapper, field_name='peerDependencies')),
-            ('optionalDependencies', partial(deps_mapper, field_name='optionalDependencies')),
+            ('optionalDependencies', partial(deps_mapper, field_name='optionalDependencies', deps_by_name=deps_by_name)),
             ('bundledDependencies', bundle_deps_mapper),
             ('resolutions', partial(deps_mapper, field_name='resolutions')),
             ('repository', partial(vcs_repository_mapper, vcs_revision=vcs_revision)),
@@ -1806,7 +1808,7 @@ def bundle_deps_mapper(bundle_deps, package):
     return package
 
 
-def deps_mapper(deps, package, field_name, is_direct=True):
+def deps_mapper(deps, package, field_name, is_direct=True, deps_by_name=None):
     """
     Handle deps such as dependencies, devDependencies, peerDependencies, optionalDependencies
     return a tuple of (dep type, list of deps)
@@ -1825,18 +1827,8 @@ def deps_mapper(deps, package, field_name, is_direct=True):
     }
     dependencies = package.dependencies
 
-    deps_by_name = {}
-    if field_name == 'optionalDependencies':
-        # optionalDependencies override the dependencies with the same name
-        # so we build a map of name->dep object for use later
-        for d in dependencies:
-            if d.scope != 'dependencies':
-                continue
-            purl = PackageURL.from_string(d.purl)
-            npm_name = purl.name
-            if purl.namespace:
-                npm_name = '/'.join([purl.namespace, purl.name])
-            deps_by_name[npm_name] = d
+    if deps_by_name is None:
+        deps_by_name = {}
 
     for fqname, requirement in deps.items():
         # Handle cases in ``resolutions`` with ``**``
@@ -1876,6 +1868,8 @@ def deps_mapper(deps, package, field_name, is_direct=True):
                 **dependency_attributes
             )
             dependencies.append(dep)
+            if field_name == 'dependencies':
+                deps_by_name[fqname] = dep
 
     return package
 
