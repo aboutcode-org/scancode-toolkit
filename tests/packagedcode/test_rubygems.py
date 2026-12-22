@@ -10,6 +10,7 @@
 import io
 import json
 import os
+import tempfile
 
 from commoncode import text
 from commoncode.testcase import FileBasedTesting
@@ -202,3 +203,92 @@ build_tests(
     prefix='test_get_gem_package_',
     regen=REGEN_TEST_FIXTURES
 )
+
+
+class TestGemfileGroups(PackageTester):
+    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def parse_gemfile(self, content):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            gemfile = os.path.join(tmp_dir, 'Gemfile')
+            with open(gemfile, 'w') as f:
+                f.write(content)
+            packages = list(rubygems.GemfileHandler.parse(gemfile))
+        assert len(packages) == 1
+        return {dep.purl: dep for dep in packages[0].dependencies}
+
+    def test_gemfile_with_multi_group(self):
+        content = (
+            "source 'https://rubygems.org'\n"
+            "gem 'rails', '~> 7.0'\n"
+            "group :development, :test do\n"
+            "  gem 'rspec-rails'\n"
+            "end\n"
+        )
+        deps = self.parse_gemfile(content)
+        assert deps['pkg:gem/rails'].scope == 'runtime'
+        assert deps['pkg:gem/rails'].is_runtime
+        assert not deps['pkg:gem/rails'].is_optional
+        assert deps['pkg:gem/rspec-rails'].scope == 'development, test'
+        assert not deps['pkg:gem/rspec-rails'].is_runtime
+        assert deps['pkg:gem/rspec-rails'].is_optional
+
+    def test_gemfile_with_custom_group(self):
+        content = (
+            "group :staging do\n"
+            "  gem 'rack-mini-profiler'\n"
+            "end\n"
+        )
+        deps = self.parse_gemfile(content)
+        assert deps['pkg:gem/rack-mini-profiler'].scope == 'staging'
+        assert deps['pkg:gem/rack-mini-profiler'].is_runtime
+        assert not deps['pkg:gem/rack-mini-profiler'].is_optional
+
+    def test_gemfile_with_mixed_runtime_and_development_group(self):
+        # A gem in a group that mixes development-only scopes with a
+        # runtime scope such as staging is still needed at runtime in
+        # that environment, so it is runtime and not optional.
+        content = (
+            "group :development, :test, :staging do\n"
+            "  gem 'rack-mini-profiler'\n"
+            "end\n"
+        )
+        deps = self.parse_gemfile(content)
+        assert deps['pkg:gem/rack-mini-profiler'].scope == 'development, test, staging'
+        assert deps['pkg:gem/rack-mini-profiler'].is_runtime
+        assert not deps['pkg:gem/rack-mini-profiler'].is_optional
+
+    def test_gemfile_without_author_or_email(self):
+        content = (
+            "source 'https://rubygems.org'\n"
+            "gem 'rails', '~> 7.0'\n"
+        )
+        deps = self.parse_gemfile(content)
+        assert deps['pkg:gem/rails'].scope == 'runtime'
+
+    def test_gemspec_with_author_but_no_email(self):
+        content = (
+            "Gem::Specification.new do |spec|\n"
+            "  spec.name = 'foo'\n"
+            "  spec.version = '1.0'\n"
+            "  spec.authors = ['Alice']\n"
+            "end\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            gemspec = os.path.join(tmp_dir, 'foo.gemspec')
+            with open(gemspec, 'w') as f:
+                f.write(content)
+            packages = list(rubygems.GemspecHandler.parse(gemspec))
+        assert len(packages) == 1
+        assert [party.name for party in packages[0].parties] == ['Alice']
+
+    def test_gemfile_with_development_group(self):
+        content = (
+            "group :development do\n"
+            "  gem 'listen'\n"
+            "end\n"
+        )
+        deps = self.parse_gemfile(content)
+        assert deps['pkg:gem/listen'].scope == 'development'
+        assert not deps['pkg:gem/listen'].is_runtime
+        assert deps['pkg:gem/listen'].is_optional

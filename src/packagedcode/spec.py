@@ -183,27 +183,32 @@ def get_dependent_packages(lines, location, package_type):
     Yield DependentPackage from the file at ``location`` for the given
     ``package_type``.
     """
-    flags_by_scope = {
-        'runtime': dict(is_runtime=True, is_optional=False),
-        'dependency': dict(is_runtime=True, is_optional=False),
-        'production': dict(is_runtime=True, is_optional=False),
-
-        'development': dict(is_runtime=False, is_optional=True),
-        'test': dict(is_runtime=False, is_optional=True),
-        'metrics': dict(is_runtime=False, is_optional=True),
-        }
+    non_runtime_scopes = {'development', 'test', 'metrics'}
 
     dependencies = LinesBasedGemfileParser(lines=lines, filepath=location).parse()
 
     for key in dependencies:
         depends = dependencies.get(key, []) or []
-        for dep in depends:
-            flags = flags_by_scope.get(key, 'runtime')
+        # A group can combine several scopes, as in
+        # ``group :development, :test do`` which is reported with the
+        # key ``development, :test``, and custom groups such as
+        # ``group :staging do`` are reported as-is.
+        scopes = [
+            scope.strip().lstrip(':')
+            for scope in key.split(',')
+            if scope.strip()
+        ]
+        scope = ', '.join(scopes) or 'runtime'
+        is_runtime = any(
+            scope not in non_runtime_scopes for scope in scopes
+        ) or not scopes
+        flags = dict(is_runtime=is_runtime, is_optional=not is_runtime)
 
+        for dep in depends:
             yield models.DependentPackage(
                 purl=PackageURL(type=package_type, name=dep.name).to_string(),
                 extracted_requirement=', '.join(dep.requirement),
-                scope=key,
+                scope=scope,
                 is_pinned=False,
                 **flags,
             )
