@@ -13,9 +13,11 @@ import os
 
 import attr
 import click
-from plugincode.post_scan import PostScanPlugin, post_scan_impl
+from plugincode.post_scan import PostScanPlugin
+from plugincode.post_scan import post_scan_impl
 
-from commoncode.cliutils import PluggableCommandLineOption, POST_SCAN_GROUP
+from commoncode.cliutils import PluggableCommandLineOption
+from commoncode.cliutils import POST_SCAN_GROUP
 from commoncode.cliutils import DOC_GROUP
 from commoncode.cliutils import SCAN_GROUP
 from commoncode.resource import Resource
