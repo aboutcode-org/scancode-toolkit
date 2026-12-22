@@ -129,6 +129,17 @@ class FilesetTest(commoncode.testcase.FileBasedTesting):
         assert included == {"*.py": ""}
         assert excluded == {"*.pyc": ""}
 
+        # an empty message must not change the inclusion result
+        assert fileset.is_included("main.py", *fileset.includes_excludes(["*.py"], None))
+        assert not fileset.is_included("main.py", *fileset.includes_excludes(["!*.py"], None))
+        assert not fileset.is_included("main.c", *fileset.includes_excludes(["*.py"], None))
+        assert fileset.is_included("main.c", *fileset.includes_excludes(["!*.py"], None))
+
+    def test_is_included_with_empty_messages(self):
+        assert fileset.is_included("main.py", includes={"*.py": ""})
+        assert not fileset.is_included("main.py", excludes={"*.py": ""})
+        assert not fileset.is_included("main.py", includes={"*.py": ""}, excludes={"main.*": ""})
+
     def test_includes_excludes_empty_patterns(self):
         assert fileset.includes_excludes(None, "reason") == ({}, {})
         assert fileset.includes_excludes([], "reason") == ({}, {})
