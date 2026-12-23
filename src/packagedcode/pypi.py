@@ -1883,7 +1883,7 @@ def get_attribute(metainfo, name, multiple=False):
 
 def get_description(metainfo, location=None):
     """
-    Return a list of keywords found in a ``metainfo`` object or mapping.
+    Return the combined summary and description from Python package metadata.
     """
     description = None
     # newer metadata versions use the payload for the description
@@ -1899,6 +1899,9 @@ def get_description(metainfo, location=None):
 
     summary = get_attribute(metainfo, 'Summary')
     description = clean_description(description)
+    # Older distutils writes UNKNOWN when no long description was supplied.
+    if description == 'UNKNOWN':
+        description = None
     return build_description(summary, description)
 
 

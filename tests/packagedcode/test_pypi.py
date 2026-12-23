@@ -806,3 +806,17 @@ def test_parse_setup_py(test_loc):
 def test_parse_more_setup_py(test_loc):
     check_setup_py_parsing(test_loc)
 
+
+
+@pytest.mark.parametrize("description, expected", [
+    ("UNKNOWN", "continual.ai"),
+    ("UNKNOWN format", "continual.ai\nUNKNOWN format"),
+])
+def test_wheel_description_placeholder(tmp_path, description, expected):
+    metadata = tmp_path / "METADATA"
+    metadata.write_text(
+        "Metadata-Version: 2.1\nName: web4\nVersion: 0.0.1\n"
+        f"Summary: continual.ai\n\n{description}\n\n"
+    )
+    package = next(pypi.PythonInstalledWheelMetadataFile.parse(str(metadata)))
+    assert package.description == expected
