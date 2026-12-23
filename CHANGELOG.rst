@@ -41,6 +41,9 @@ v33.0.0 - 2026-10-30
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Update scancode-license-data docs and fix required --path option
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4024
+
 v33.0.0rc1 - 2026-05-14
 ------------------------
 
