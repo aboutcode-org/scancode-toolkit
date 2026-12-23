@@ -374,7 +374,7 @@
       "qualifiers": {},
       "subpath": null,
       "primary_language": "Python",
-      "description": "Import CSV and Excel files\nUNKNOWN",
+      "description": "Import CSV and Excel files",
       "release_date": null,
       "parties": [
         {
@@ -1012,7 +1012,7 @@
           "qualifiers": {},
           "subpath": null,
           "primary_language": "Python",
-          "description": "Import CSV and Excel files\nUNKNOWN",
+          "description": "Import CSV and Excel files",
           "release_date": null,
           "parties": [
             {

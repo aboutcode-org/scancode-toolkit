@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Ignore the legacy UNKNOWN description placeholder in Python package metadata.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3274
+
 v33.0.0 - 2026-10-30
 ------------------------
 
