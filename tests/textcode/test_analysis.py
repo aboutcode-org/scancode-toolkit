@@ -69,6 +69,13 @@ class TestAnalysis(FileBasedTesting):
             result = list(numbered_text_lines(test_file))
             assert result == [], 'Should not return text lines:' + test_file
 
+    def test_sfdb_preserves_source_line_numbers(self):
+        test_file = self.get_test_loc("analysis/splinefonts/Ambrosia.sfd")
+        numbers = [number for number, _ in numbered_text_lines(test_file)]
+        assert numbers == [2, 3, 4, 6, 7]
+        offset = [number for number, _ in numbered_text_lines(test_file, start_line=10)]
+        assert offset == [11, 12, 13, 15, 16]
+
     def test_numbered_text_lines_handles_sfdb(self):
         test_file = self.get_test_loc('analysis/splinefonts/Ambrosia.sfd')
         result = list(l for _, l in numbered_text_lines(test_file))
