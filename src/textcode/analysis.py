@@ -109,9 +109,9 @@ def numbered_text_lines(
     if T.filetype_file.startswith('Spline Font Database'):
         if TRACE:
             logger_debug('numbered_text_lines:', 'Spline Font Database')
-        return enumerate(
-            (as_unicode(l) for l in sfdb.get_text_lines(location)),
-            start_line,
+        return (
+            (number, as_unicode(line))
+            for number, line in sfdb.get_numbered_text_lines(location, start_line)
         )
 
     # lightweight markup stripping support
