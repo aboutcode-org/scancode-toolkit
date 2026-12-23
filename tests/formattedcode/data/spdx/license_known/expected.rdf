@@ -4,8 +4,77 @@
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 >
-  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-56ca1630-b52d-4cc8-9c3f-ad2dbf65561a#SPDXRef-DOCUMENT">
+  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/scan-ef06cc05-0a03-4032-b8a0-959e9eb7a5e0#SPDXRef-DOCUMENT">
+    <spdx:relationship>
+      <spdx:Relationship rdf:nodeID="N0f87be357867496dadb55cf576cb7687">
+        <spdx:relatedSpdxElement>
+          <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-ef06cc05-0a03-4032-b8a0-959e9eb7a5e0#SPDXRef-001">
+            <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+            <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
+            <spdx:name>scan</spdx:name>
+            <spdx:copyrightText>NONE</spdx:copyrightText>
+            <spdx:relationship>
+              <spdx:Relationship rdf:nodeID="N32c7ef288d0049a48ceabe6b03f1819a">
+                <spdx:relatedSpdxElement>
+                  <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-ef06cc05-0a03-4032-b8a0-959e9eb7a5e0#SPDXRef-2">
+                    <spdx:fileName>./scan/apache-2.0.LICENSE</spdx:fileName>
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
+                    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+                    <spdx:copyrightText>NONE</spdx:copyrightText>
+                    <spdx:checksum>
+                      <spdx:Checksum rdf:nodeID="N7064a021f4f5427a891ab707d7d03c73">
+                        <spdx:checksumValue>2b8b815229aa8a61e483fb4ba0588b8b6c491890</spdx:checksumValue>
+                        <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+                      </spdx:Checksum>
+                    </spdx:checksum>
+                  </spdx:File>
+                </spdx:relatedSpdxElement>
+                <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+              </spdx:Relationship>
+            </spdx:relationship>
+            <spdx:relationship>
+              <spdx:Relationship rdf:nodeID="Nd6cdd7dce42d431190e38db0f1c30afb">
+                <spdx:relatedSpdxElement>
+                  <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-ef06cc05-0a03-4032-b8a0-959e9eb7a5e0#SPDXRef-3">
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+                    <spdx:fileName>./scan/cc0-1.0.LICENSE</spdx:fileName>
+                    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+                    <spdx:copyrightText>NONE</spdx:copyrightText>
+                    <spdx:checksum>
+                      <spdx:Checksum rdf:nodeID="N12599a8134334544891f7b300f01f3bf">
+                        <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+                        <spdx:checksumValue>172444e7c137eb5cd3cae530aca0879c90f7fada</spdx:checksumValue>
+                      </spdx:Checksum>
+                    </spdx:checksum>
+                  </spdx:File>
+                </spdx:relatedSpdxElement>
+                <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+              </spdx:Relationship>
+            </spdx:relationship>
+            <spdx:packageVerificationCode>
+              <spdx:PackageVerificationCode rdf:nodeID="Nfc95834576ab449eaa78bccfadc979a1">
+                <spdx:packageVerificationCodeValue>517c26f04b5a3edaaa0c17bf1a6571953209e209</spdx:packageVerificationCodeValue>
+              </spdx:PackageVerificationCode>
+            </spdx:packageVerificationCode>
+            <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+          </spdx:Package>
+        </spdx:relatedSpdxElement>
+        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_describes"/>
+      </spdx:Relationship>
+    </spdx:relationship>
+    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
+    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
     <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
+    <spdx:creationInfo>
+      <spdx:CreationInfo rdf:nodeID="Ncf69608b4ebe405495edf1011ac66ad0">
+        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
+        <spdx:created>2026-12-23T03:07:05Z</spdx:created>
+        <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
+      </spdx:CreationInfo>
+    </spdx:creationInfo>
     <rdfs:comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -13,67 +82,5 @@ for any legal advice.
 ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</rdfs:comment>
-    <spdx:creationInfo>
-      <spdx:CreationInfo rdf:nodeID="N3f41224f6ebd4318a488c0899de238a4">
-        <spdx:created>2026-12-03T09:53:02Z</spdx:created>
-        <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
-        <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
-      </spdx:CreationInfo>
-    </spdx:creationInfo>
-    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
   </spdx:SpdxDocument>
-  <spdx:Package rdf:about="http://spdx.org/spdxdocs/scan-56ca1630-b52d-4cc8-9c3f-ad2dbf65561a#SPDXRef-001">
-    <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="Nb5650ae0768e4614978a69e1de001cbb">
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
-        <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-56ca1630-b52d-4cc8-9c3f-ad2dbf65561a#SPDXRef-3">
-            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-            <spdx:fileName>./scan/cc0-1.0.LICENSE</spdx:fileName>
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="N6f309a69556445f0b2f9488a70cf97b0">
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-                <spdx:checksumValue>172444e7c137eb5cd3cae530aca0879c90f7fada</spdx:checksumValue>
-              </spdx:Checksum>
-            </spdx:checksum>
-            <spdx:copyrightText>NONE</spdx:copyrightText>
-          </spdx:File>
-        </spdx:relatedSpdxElement>
-      </spdx:Relationship>
-    </spdx:relationship>
-    <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="N807e4660a54d428b899e3dfbfb1ef522">
-        <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/scan-56ca1630-b52d-4cc8-9c3f-ad2dbf65561a#SPDXRef-2">
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="N8d370c8f9e7f4fc3879885b3c69452da">
-                <spdx:checksumValue>2b8b815229aa8a61e483fb4ba0588b8b6c491890</spdx:checksumValue>
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-              </spdx:Checksum>
-            </spdx:checksum>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-            <spdx:fileName>./scan/apache-2.0.LICENSE</spdx:fileName>
-            <spdx:copyrightText>NONE</spdx:copyrightText>
-            <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-          </spdx:File>
-        </spdx:relatedSpdxElement>
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
-      </spdx:Relationship>
-    </spdx:relationship>
-    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:packageVerificationCode>
-      <spdx:PackageVerificationCode rdf:nodeID="N783488222eb7482eaddad4ad645722de">
-        <spdx:packageVerificationCodeValue>517c26f04b5a3edaaa0c17bf1a6571953209e209</spdx:packageVerificationCodeValue>
-      </spdx:PackageVerificationCode>
-    </spdx:packageVerificationCode>
-    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/Apache-2.0"/>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
-    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:copyrightText>NONE</spdx:copyrightText>
-    <spdx:name>scan</spdx:name>
-  </spdx:Package>
 </rdf:RDF>
