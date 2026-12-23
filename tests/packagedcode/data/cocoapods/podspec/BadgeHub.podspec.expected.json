@@ -70,7 +70,7 @@
     "dependencies": [],
     "repository_homepage_url": "https://cocoapods.org/pods/BadgeHub",
     "repository_download_url": "https://github.com/jogendra/BadgeHub/archive/refs/tags/0.1.1.zip",
-    "api_data_url": "https://raw.githubusercontent.com/CocoaPods/Specs/blob/master/Specs/7/b/b/BadgeHub/0.1.1/BadgeHub.podspec.json",
+    "api_data_url": "https://raw.githubusercontent.com/CocoaPods/Specs/master/Specs/7/b/b/BadgeHub/0.1.1/BadgeHub.podspec.json",
     "datasource_id": "cocoapods_podspec",
     "purl": "pkg:cocoapods/BadgeHub@0.1.1"
   }

@@ -647,7 +647,7 @@ def get_urls(name=None, version=None, homepage_url=None, vcs_url=None, **kwargs)
         hashed_path
         and name
         and version
-        and f'https://raw.githubusercontent.com/CocoaPods/Specs/blob/master/Specs/{hashed_path}/{name}/{version}/{name}.podspec.json'
+        and f'https://raw.githubusercontent.com/CocoaPods/Specs/master/Specs/{hashed_path}/{name}/{version}/{name}.podspec.json'
     )
 
     return dict(

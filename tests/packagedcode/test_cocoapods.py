@@ -103,7 +103,7 @@ class TestCocoaPodspec(PackageTester):
 
         result = get_urls(name='foo', version='1.2.3', homepage_url=None, vcs_url=None)
         expected = {
-            'api_data_url': 'https://raw.githubusercontent.com/CocoaPods/Specs/blob/master/Specs/a/c/b/foo/1.2.3/foo.podspec.json',
+            'api_data_url': 'https://raw.githubusercontent.com/CocoaPods/Specs/master/Specs/a/c/b/foo/1.2.3/foo.podspec.json',
             'bug_tracking_url': None,
             'code_view_url': None,
             'repository_download_url': None,
@@ -118,7 +118,7 @@ class TestCocoaPodspec(PackageTester):
             vcs_url='httsp://github.com/foo/bar.git',
         )
         expected = {
-            'api_data_url': 'https://raw.githubusercontent.com/CocoaPods/Specs/blob/master/Specs/a/c/b/foo/1.2.3/foo.podspec.json',
+            'api_data_url': 'https://raw.githubusercontent.com/CocoaPods/Specs/master/Specs/a/c/b/foo/1.2.3/foo.podspec.json',
             'bug_tracking_url': 'httsp://github.com/foo/bar/issues/',
             'code_view_url': 'httsp://github.com/foo/bar/tree/1.2.3',
             'repository_download_url': 'httsp://github.com/foo/bar/archive/refs/tags/1.2.3.zip',
