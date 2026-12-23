@@ -564,6 +564,9 @@ class CycloneDxDependency(ToDictMixin):
             package_data = get_package_data_from_dependency(dependency)
             if not (dependent and package_data):
                 continue
+            # a Cargo.lock also lists the package itself
+            if package_data['purl'] == dependent:
+                continue
             depends_on = dependencies_by_dependent[dependent]
             if package_data['purl'] not in depends_on:
                 depends_on.append(package_data['purl'])

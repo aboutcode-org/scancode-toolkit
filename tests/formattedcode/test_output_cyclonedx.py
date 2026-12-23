@@ -271,3 +271,14 @@ def test_cyclonedx_plugin_json_includes_direct_pinned_dependencies_of_a_package(
     assert result['dependencies'] == [
         {'ref': 'pkg:pypi/example-app@0.1.0', 'dependsOn': ['pkg:pypi/jinja2@2.10']},
     ]
+
+
+def test_cyclonedx_plugin_json_has_no_dependency_of_a_package_on_itself():
+    test_dir = test_env.get_test_loc('cyclonedx/cargo-lock')
+    result_file = test_env.get_temp_file('cyclonedx.json')
+    run_scan_click(['--package', test_dir, '--cyclonedx', result_file])
+    result = load_and_clean_json(result_file)
+    assert 'pkg:cargo/demo@1.0.0' in [c['purl'] for c in result['components']]
+    dependencies = {d['ref']: d['dependsOn'] for d in result['dependencies']}
+    assert 'pkg:cargo/direct@1.0.0' in dependencies['pkg:cargo/demo@1.0.0']
+    assert 'pkg:cargo/demo@1.0.0' not in dependencies['pkg:cargo/demo@1.0.0']
