@@ -333,9 +333,16 @@ def write_spdx(
         spdx_id=f'SPDXRef-{package_id}',
     )
 
+    describes_relationship = Relationship(
+        spdx_element_id=creation_info.spdx_id,
+        relationship_type=RelationshipType.DESCRIBES,
+        related_spdx_element_id=package.spdx_id,
+    )
+
     doc = Document(
         creation_info=creation_info,
         packages=[package],
+        relationships=[describes_relationship],
     )
 
     # Use a set of unique copyrights for the package.
