@@ -1,4 +1,15 @@
+#
+# Copyright (c) nexB Inc. and others. All rights reserved.
+# ScanCode is a trademark of nexB Inc.
+# SPDX-License-Identifier: Apache-2.0
+# See http://www.apache.org/licenses/LICENSE-2.0 for the license text.
+# See https://github.com/nexB/scancode-toolkit for support or download.
+# See https://aboutcode.org for more information about nexB OSS projects.
+#
+
 from types import SimpleNamespace
+
+import pytest
 
 from licensedcode.detection import is_false_positive
 
@@ -40,7 +51,8 @@ def test_is_false_positive_returns_false_for_fully_relevant_gpl_match():
     assert is_false_positive([match]) is False
 
 
-def test_is_false_positive_returns_false_for_match_with_copyright():
+@pytest.mark.parametrize("marker", ["Copyright", "(c)"])
+def test_is_false_positive_returns_false_for_match_with_copyright(marker):
     match = SimpleNamespace(
         rule=SimpleNamespace(
             identifier="gpl-2.0_bare_single_word.RULE",
@@ -49,7 +61,7 @@ def test_is_false_positive_returns_false_for_match_with_copyright():
             is_license_tag=False,
         ),
         start_line=1,
-        matched_text=lambda: "Copyright 2026 Example. GPL",
+        matched_text=lambda: f"{marker} 2026 Example. GPL",
     )
     assert is_false_positive([match]) is False
 
