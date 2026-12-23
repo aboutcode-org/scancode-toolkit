@@ -1636,19 +1636,6 @@ def _is_exception_license(symbol):
     return False
 
 
-def _get_base_license_keys(expression, licensing):
-    """Return a list of unique non-exception license keys present in ``expression``."""
-    return [
-        symbol.key
-        for symbol in licensing.license_symbols(
-            expression=expression,
-            unique=True,
-            decompose=True,
-        )
-        if not symbol.is_exception
-    ]
-
-
 def _flatten_and_operands(expression):
     """
     Return a flat list of operands from an ``AND`` expression by unwrapping any
@@ -2479,19 +2466,24 @@ def process_detections(detections, licensing=Licensing()):
 
     detected_license_keys = set()
     base_keys_by_detection = []
+    has_exception_in_detections = False
     if len(detections) > 1:
         for detection in detections:
             if detection.license_expression != None:
-                base_keys_by_detection.append((
-                    detection,
-                    _get_base_license_keys(
-                        expression=detection.license_expression,
-                        licensing=licensing,
-                    ),
-                ))
-                detected_license_keys.update(
-                    licensing.license_keys(expression=detection.license_expression)
+                symbols = licensing.license_symbols(
+                    expression=detection.license_expression,
+                    unique=True,
+                    decompose=True,
                 )
+                base_keys = []
+                for symbol in symbols:
+                    detected_license_keys.add(symbol.key)
+                    if symbol.is_exception:
+                        has_exception_in_detections = True
+                    else:
+                        base_keys.append(symbol.key)
+                if base_keys:
+                    base_keys_by_detection.append((detection, base_keys))
 
     for detection in detections:
         if detected_license_keys and detection.license_expression == None:
@@ -2515,25 +2507,29 @@ def process_detections(detections, licensing=Licensing()):
                     detection.detection_log.append(DetectionRule.NOT_LICENSE_CLUES.value)
                     detection.identifier = detection.identifier_with_expression
 
-        if detection.license_expression is not None:
+        if detection.license_expression is not None and (
+            len(detections) == 1 or has_exception_in_detections
+        ):
             original_expression = detection.license_expression
-            other_detections_base_keys = set()
-            for other_detection, base_keys in base_keys_by_detection:
-                if other_detection is not detection:
-                    other_detections_base_keys.update(base_keys)
+            parsed_expression = licensing.parse(original_expression)
+            if _has_exception_license(parsed_expression):
+                other_detections_base_keys = set()
+                for other_detection, base_keys in base_keys_by_detection:
+                    if other_detection is not detection:
+                        other_detections_base_keys.update(base_keys)
 
-            resolved_expression = resolve_exception_expression(
-                expression=original_expression,
-                licensing=licensing,
-                other_detections_base_keys=other_detections_base_keys,
-                allow_fallback=True,
-                detection_log=detection.detection_log,
-            )
-            resolved_expression_str = str(resolved_expression)
-            if resolved_expression_str != original_expression:
-                detection.license_expression = resolved_expression_str
-                detection.license_expression_spdx = detection.spdx_license_expression()
-                detection.identifier = detection.identifier_with_expression
+                resolved_expression = resolve_exception_expression(
+                    expression=parsed_expression,
+                    licensing=licensing,
+                    other_detections_base_keys=other_detections_base_keys,
+                    allow_fallback=True,
+                    detection_log=detection.detection_log,
+                )
+                resolved_expression_str = str(resolved_expression)
+                if resolved_expression_str != original_expression:
+                    detection.license_expression = resolved_expression_str
+                    detection.license_expression_spdx = detection.spdx_license_expression()
+                    detection.identifier = detection.identifier_with_expression
 
         yield detection
 
