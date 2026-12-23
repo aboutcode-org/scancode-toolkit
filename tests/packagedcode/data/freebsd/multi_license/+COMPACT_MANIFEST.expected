@@ -95,7 +95,30 @@
     "is_private": false,
     "is_virtual": false,
     "extra_data": {},
-    "dependencies": [],
+    "dependencies": [
+      {
+        "purl": "pkg:freebsd/py27-setuptools@39.0.1?origin=devel/py-setuptools",
+        "extracted_requirement": "39.0.1",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:freebsd/python27@2.7.15?origin=lang/python27",
+        "extracted_requirement": "2.7.15",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
     "repository_homepage_url": null,
     "repository_download_url": null,
     "api_data_url": null,
