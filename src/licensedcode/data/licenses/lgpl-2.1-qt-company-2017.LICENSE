@@ -8,6 +8,13 @@ name: LGPL 2.1 with Qt Company Exception 2017
 category: Copyleft Limited
 owner: Qt Company
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-3.0
+    - lgpl-3.0-plus
 standard_notice: |
     As an additional permission to the GNU Lesser General Public License
     version

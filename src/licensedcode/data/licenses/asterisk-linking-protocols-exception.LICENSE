@@ -5,6 +5,13 @@ name: Asterisk linking protocols exception
 owner: Asterisk
 category: Copyleft Limited
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: Asterisk-linking-protocols-exception
 other_urls:
     - https://github.com/asterisk/asterisk/blob/115d7c01e32ccf4566a99e9d74e2b88830985a0b/LICENSE#L27

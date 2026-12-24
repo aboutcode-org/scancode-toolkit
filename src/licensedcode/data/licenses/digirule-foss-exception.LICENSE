@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: bradsprojects
 homepage_url: https://bradsprojects.com/the-digirule/
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: DigiRule-FOSS-exception
 other_urls:
     - http://www.digirulesolutions.com/drupal/foss

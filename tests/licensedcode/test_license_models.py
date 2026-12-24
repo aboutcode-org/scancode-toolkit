@@ -22,6 +22,7 @@ from licensedcode.tokenize import get_existing_required_phrase_spans
 from licensedcode.tokenize import InvalidRuleRequiredPhrase
 from licensedcode_test_utils import create_rule_from_text_and_expression
 from licensedcode_test_utils import create_rule_from_text_file_and_expression
+from licensedcode_test_utils import create_test_license
 from scancode.cli_test_utils import check_json
 
 TEST_DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
@@ -181,6 +182,123 @@ class TestLicense(FileBasedTesting):
             licenses_data_dir=licenses_data_dir,
             rules_data_dir=None,
         ).startswith(licenses_data_dir)
+
+    def test_license_empty_exception_to_omitted_from_dict_and_reference(self):
+        lic = create_test_license(key='mit')
+        assert 'exception_to' not in lic.to_dict()
+        assert 'exception_to' not in lic.to_reference()
+
+    def test_validate_valid_exception_to(self):
+        licenses = {
+            'gpl-2.0': create_test_license(key='gpl-2.0'),
+            'gpl-2.0-plus': create_test_license(key='gpl-2.0-plus'),
+            'classpath-exception-2.0': create_test_license(
+                key='classpath-exception-2.0',
+                is_exception=True,
+                exception_to=['gpl-2.0-plus', 'gpl-2.0'],
+            ),
+        }
+        errors, warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {}
+        assert warnings == {}
+
+    def test_validate_exception_to_is_exception_false(self):
+        licenses = {
+            'gpl-3.0': create_test_license(key='gpl-3.0'),
+            'is-exception-false': create_test_license(
+                key='is-exception-false',
+                is_exception=False,
+                exception_to=['gpl-3.0'],
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'is-exception-false': [
+                'exception_to is only valid when is_exception is True',
+            ],
+        }
+
+    def test_validate_exception_to_not_a_list(self):
+        licenses = {
+            'exception-to-not-a-list': create_test_license(
+                key='exception-to-not-a-list',
+                is_exception=True,
+                exception_to='gpl-3.0',
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'exception-to-not-a-list': [
+                'exception_to must be a list of strings',
+            ],
+        }
+
+    def test_validate_exception_to_duplicate_keys(self):
+        licenses = {
+            'gpl-3.0': create_test_license(key='gpl-3.0'),
+            'dup-exception': create_test_license(
+                key='dup-exception',
+                is_exception=True,
+                exception_to=['gpl-3.0', 'gpl-3.0'],
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'dup-exception': [
+                'exception_to cannot contain duplicate license keys',
+            ],
+        }
+
+    def test_validate_exception_to_unknown_license_key(self):
+        licenses = {
+            'unknown-exception-key': create_test_license(
+                key='unknown-exception-key',
+                is_exception=True,
+                exception_to=['nonexistent'],
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'unknown-exception-key': [
+                'Unknown license key in exception_to: nonexistent',
+            ],
+        }
+
+    def test_validate_exception_to_with_exception_key(self):
+        licenses = {
+            'gpl-3.0': create_test_license(key='gpl-3.0'),
+            'other-exception': create_test_license(
+                key='other-exception',
+                is_exception=True,
+                exception_to=['gpl-3.0'],
+            ),
+            'exception-lic-in-exception-to': create_test_license(
+                key='exception-lic-in-exception-to',
+                is_exception=True,
+                exception_to=['other-exception'],
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'exception-lic-in-exception-to': [
+                'License key in exception_to cannot be an exception: other-exception',
+            ],
+        }
+
+    def test_validate_requires_exception_to_on_exception(self):
+        licenses = {
+            'missing-exception-to': create_test_license(
+                key='missing-exception-to',
+                is_exception=True,
+                exception_to=[],
+            ),
+        }
+        errors, _warnings, _infos = models.License.validate(licenses=licenses)
+        assert errors == {
+            'missing-exception-to': [
+                'a list of exception_to license keys is required when is_exception is True',
+            ],
+        }
 
 
 class TestRule(FileBasedTesting):

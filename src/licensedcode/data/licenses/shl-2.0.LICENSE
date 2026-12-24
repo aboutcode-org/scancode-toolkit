@@ -6,6 +6,8 @@ category: Permissive
 owner: SolderPad
 homepage_url: https://solderpad.org/licenses/SHL-2.0/
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: SHL-2.0
 ignorable_urls:
     - http://apache.org/licenses/LICENSE-2.0

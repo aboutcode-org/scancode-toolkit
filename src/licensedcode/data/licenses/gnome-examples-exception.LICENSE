@@ -5,6 +5,15 @@ name: GNOME examples exception
 category: Permissive
 owner: GNOME Project
 is_exception: yes
+exception_to:
+    - gfdl-1.1-plus
+    - gfdl-1.1
+    - gfdl-1.2-plus
+    - gfdl-1.2
+    - gfdl-1.3-plus
+    - gfdl-1.3
+    - cc-by-sa-3.0
+    - cc-by-sa-4.0
 spdx_license_key: GNOME-examples-exception
 other_urls:
     - https://gitlab.gnome.org/Archive/gnome-devel-docs/-/blob/master/platform-demos/C/legal.xml?ref_type=heads

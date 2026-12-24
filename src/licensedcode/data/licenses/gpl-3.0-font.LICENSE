@@ -10,6 +10,13 @@ owner: Free Software Foundation (FSF)
 homepage_url: http://www.gnu.org/software/freefont/license.html
 notes: replaced by font-exception-gpl
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-1.0-plus
+    - gpl-1.0
 ---
 
 GNU FreeFont License

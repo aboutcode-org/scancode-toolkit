@@ -8,6 +8,13 @@ name: Digia Qt Exception to LGPL 2.1
 category: Copyleft Limited
 owner: Digia
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-3.0
+    - lgpl-3.0-plus
 other_urls:
     - http://www.gnu.org/licenses/lgpl-2.1.txt
 standard_notice: |

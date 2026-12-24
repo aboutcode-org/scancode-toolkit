@@ -6,6 +6,9 @@ category: Permissive
 owner: Errbot
 homepage_url: http://errbot.io/
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: LicenseRef-scancode-errbot-exception
 text_urls:
     - https://github.com/errbotio/errbot/blob/master/gplv3-exceptions.txt

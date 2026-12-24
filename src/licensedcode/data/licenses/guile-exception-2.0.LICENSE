@@ -5,6 +5,9 @@ name: GUILE exception to GPL 2.0
 category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: harbour-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-guile-exception-2.0

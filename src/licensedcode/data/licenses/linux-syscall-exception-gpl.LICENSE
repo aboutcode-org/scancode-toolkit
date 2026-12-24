@@ -5,6 +5,9 @@ name: Linux Syscall Exception to GPL
 category: Copyleft Limited
 owner: Linux Foundation
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: Linux-syscall-note
 other_urls:
     - http://www.gnu.org/licenses/gpl-2.0.txt

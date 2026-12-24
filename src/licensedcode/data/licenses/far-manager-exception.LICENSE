@@ -5,6 +5,8 @@ name: Far Manager exception to BSD-3-Clause
 category: Permissive
 owner: Far Group
 is_exception: yes
+exception_to:
+    - bsd-new
 spdx_license_key: LicenseRef-scancode-far-manager-exception
 standard_notice: |
     Copyright (c) 1996 Eugene Roshal

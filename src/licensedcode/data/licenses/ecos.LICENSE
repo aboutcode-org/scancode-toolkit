@@ -12,6 +12,13 @@ notes: |
     Per SPDX.org, this is really GPL v2 or later + an exception.
     Replaced by ecos-exception-2.0.
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: eCos-2.0
 text_urls:
     - http://www.fsf.org/licensing/licenses/ecos-license.html

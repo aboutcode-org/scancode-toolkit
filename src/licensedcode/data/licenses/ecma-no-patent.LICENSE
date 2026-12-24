@@ -6,6 +6,10 @@ category: Proprietary Free
 owner: Ecma International
 homepage_url: http://www.ecma-international.org/memento/codeofconduct.htm
 is_exception: yes
+exception_to:
+    - bsd-new
+    - bsd-simplified
+    - bsd-original
 spdx_license_key: LicenseRef-scancode-ecma-no-patent
 ignorable_urls:
     - http://www.ecma-international.org/memento/codeofconduct.htm

@@ -9,9 +9,8 @@ declared_license_expression_spdx: GPL-3.0-or-later AND LicenseRef-scancode-bash-
 other_license_expression:
 other_license_expression_spdx:
 license_detections:
-  - license_expression: gpl-3.0-plus AND bash-exception-gpl AND gpl-1.0-plus
-    license_expression_spdx: GPL-3.0-or-later AND LicenseRef-scancode-bash-exception-gpl-2.0
-      AND GPL-1.0-or-later
+  - license_expression: gpl-3.0-plus AND gpl-1.0-plus WITH bash-exception-gpl
+    license_expression_spdx: GPL-3.0-or-later AND GPL-1.0-or-later WITH LicenseRef-scancode-bash-exception-gpl-2.0
     matches:
       - license_expression: gpl-3.0-plus
         license_expression_spdx: GPL-3.0-or-later
@@ -73,7 +72,7 @@ license_detections:
         rule_identifier: gpl_72.RULE
         rule_url: https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/gpl_72.RULE
         matched_text: License GPL
-    identifier: gpl_3_0_plus_and_bash_exception_gpl_and_gpl_1_0_plus-97ecff07-b029-2b9f-7d04-2b0e02ccce04
+    identifier: gpl_3_0_plus_and_gpl_1_0_plus_with_bash_exception_gpl-97ecff07-b029-2b9f-7d04-2b0e02ccce04
   - license_expression: other-permissive
     license_expression_spdx: LicenseRef-scancode-other-permissive
     matches:

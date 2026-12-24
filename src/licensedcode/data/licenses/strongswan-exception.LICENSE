@@ -5,6 +5,13 @@ name: strongSwan exception to GPL
 category: Copyleft
 owner: Unspecified
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: LicenseRef-scancode-strongswan-exception
 ---
 

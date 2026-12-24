@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Lionel Debroux
 homepage_url: https://github.com/debrouxl/tilibs/blob/master/libticables/trunk/COPYING
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-libticables2-exception-gpl-2.0
 ignorable_urls:
     - http://lpg.ticalc.org/prj_tilem

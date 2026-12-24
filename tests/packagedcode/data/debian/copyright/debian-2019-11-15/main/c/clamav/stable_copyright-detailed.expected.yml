@@ -108,8 +108,8 @@ other_license_detections:
           MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
           GNU General Public License for more details.
     identifier: gpl_2_0-13c8cd4f-352a-44e7-e48a-515a025ad21a
-  - license_expression: gpl-2.0 AND openssl-exception-gpl-3.0-plus
-    license_expression_spdx: GPL-2.0-only AND cryptsetup-OpenSSL-exception
+  - license_expression: gpl-2.0 WITH openssl-exception-gpl-3.0-plus
+    license_expression_spdx: GPL-2.0-only WITH cryptsetup-OpenSSL-exception
     matches:
       - license_expression: gpl-2.0
         license_expression_spdx: GPL-2.0-only
@@ -178,9 +178,9 @@ other_license_detections:
 
           On Debian systems, the full text of the GNU General Public License
           version 2 can be found in the file `/usr/share/common-licenses/GPL-2'.
-    identifier: gpl_2_0_and_openssl_exception_gpl_3_0_plus-4bfc23da-ba7f-0034-0c4a-76df54fb9c6c
-  - license_expression: gpl-2.0-plus AND autoconf-simple-exception-2.0 AND gpl-2.0
-    license_expression_spdx: GPL-2.0-or-later AND Autoconf-exception-generic AND GPL-2.0-only
+    identifier: gpl_2_0_with_openssl_exception_gpl_3_0_plus-4bfc23da-ba7f-0034-0c4a-76df54fb9c6c
+  - license_expression: gpl-2.0-plus WITH autoconf-simple-exception-2.0 AND gpl-2.0
+    license_expression_spdx: GPL-2.0-or-later WITH Autoconf-exception-generic AND GPL-2.0-only
     matches:
       - license_expression: gpl-2.0-plus
         license_expression_spdx: GPL-2.0-or-later
@@ -241,7 +241,7 @@ other_license_detections:
 
           On Debian systems, the full text of the GNU General Public License
           version 2 can be found in the file `/usr/share/common-licenses/GPL-2'.
-    identifier: gpl_2_0_plus_and_autoconf_simple_exception_2_0_and_gpl_2_0-9c440fc6-c89d-eac9-984f-9afc3517a2bc
+    identifier: gpl_2_0_plus_with_autoconf_simple_exception_2_0_and_gpl_2_0-9c440fc6-c89d-eac9-984f-9afc3517a2bc
   - license_expression: gpl-3.0-plus WITH autoconf-simple-exception AND gpl-3.0
     license_expression_spdx: GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-only
     matches:

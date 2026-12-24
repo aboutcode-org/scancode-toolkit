@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: SANE Project
 homepage_url: https://github.com/alexpevzner/sane-airscan/blob/master/LICENSE
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: SANE-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-sane-exception-2.0-plus

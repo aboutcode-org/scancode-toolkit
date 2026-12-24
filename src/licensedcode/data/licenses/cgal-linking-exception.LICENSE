@@ -5,6 +5,13 @@ name: CGAL Linking Exception
 category: Copyleft Limited
 owner: CGAL Project
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: CGAL-linking-exception
 other_urls:
     - https://github.com/openscad/openscad/blob/openscad-2021.01/COPYING#L3

@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: https://git.savannah.gnu.org/cgit/automake.git/tree/lib/texinfo.tex?h=v1.16.5#n23
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Texinfo-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-tex-exception

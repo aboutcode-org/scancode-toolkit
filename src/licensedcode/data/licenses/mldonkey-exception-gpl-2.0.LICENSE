@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: ygrek
 homepage_url: https://github.com/ygrek/mldonkey/blob/unstable-2-02-1/COPYING#L9
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-mldonkey-exception-gpl-2.0
 ---
 

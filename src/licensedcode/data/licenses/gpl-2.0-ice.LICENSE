@@ -10,6 +10,9 @@ owner: ZeroC
 homepage_url: https://github.com/zeroc-ice/ice/blob/master/ICE_LICENSE
 notes: replaced by ice-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 other_urls:
     - http://www.gnu.org/licenses
 ---

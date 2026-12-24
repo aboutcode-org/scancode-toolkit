@@ -6,6 +6,11 @@ category: Permissive
 owner: SnapEDA
 homepage_url: https://www.snapeda.com/about/terms/
 is_exception: yes
+exception_to:
+    - cc-by-sa-4.0
+    - cc-by-4.0
+    - cc-by-sa-3.0
+    - cc-by-3.0
 spdx_license_key: LicenseRef-scancode-snapeda-design-exception-1.0
 faq_url: https://support.snapeda.com/en/articles/2957815-what-is-the-design-exception-1-0
 other_urls:

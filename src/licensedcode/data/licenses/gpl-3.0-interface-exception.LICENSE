@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: https://www.gnu.org/licenses/gpl-faq.en.html#LinkingOverControlledInterface
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: GPL-3.0-interface-exception
 other_urls:
     - https://www.gnu.org/licenses/gpl-faq.en.html#LinkingOverControlledInterface

@@ -441,9 +441,9 @@ other_license_detections:
         rule_url: https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/public-domain_50.RULE
         matched_text: This file is in the public domain
     identifier: public_domain-4b02eb33-5304-7130-8eb0-364fc26686a6
-  - license_expression: public-domain AND fsf-unlimited AND autoconf-exception-2.0 AND gpl-2.0
-    license_expression_spdx: LicenseRef-scancode-public-domain AND FSFULLR AND Autoconf-exception-2.0
-      AND GPL-2.0-only
+  - license_expression: public-domain AND fsf-unlimited AND gpl-2.0 WITH autoconf-exception-2.0
+    license_expression_spdx: LicenseRef-scancode-public-domain AND FSFULLR AND GPL-2.0-only
+      WITH Autoconf-exception-2.0
     matches:
       - license_expression: public-domain
         license_expression_spdx: LicenseRef-scancode-public-domain
@@ -511,7 +511,7 @@ other_license_detections:
         matched_text: |
           On Debian systems, the complete text of the GNU General Public
           License version 2 can be found in ‘/usr/share/common-licenses/GPL-2’.
-    identifier: public_domain_and_fsf_unlimited_and_autoconf_exception_2_0_and_gpl_2_0-dc221484-4ce9-5ad0-a511-a12eea6f2df6
+    identifier: public_domain_and_fsf_unlimited_and_gpl_2_0_with_autoconf_exception_2_0-dc221484-4ce9-5ad0-a511-a12eea6f2df6
   - license_expression: lgpl-2.1-plus AND (lgpl-2.0 AND lgpl-2.1)
     license_expression_spdx: LGPL-2.1-or-later AND (LGPL-2.0-only AND LGPL-2.1-only)
     matches:

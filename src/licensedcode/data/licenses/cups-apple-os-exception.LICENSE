@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Easy Software Products
 homepage_url: https://opensource.apple.com/source/cups/cups-91/LICENSE.txt.auto.html
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-2.1
+    - lgpl-2.1-plus
 spdx_license_key: LicenseRef-scancode-cups-apple-os-exception
 ---
 

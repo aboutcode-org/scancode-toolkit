@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: Bruce Korb
 homepage_url: http://www.gnu.org/software/autogen/autoopts.html
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 ---
 
 Automated Options is free software.

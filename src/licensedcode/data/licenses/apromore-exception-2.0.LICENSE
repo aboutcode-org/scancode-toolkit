@@ -6,6 +6,9 @@ category: Copyleft
 owner: TU/e
 homepage_url: https://promtools.org/prom-6-framework-license/
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: LicenseRef-scancode-apromore-exception-2.0
 other_urls:
     - https://promtools.org/wp-content/uploads/2022/12/prom_logo_50x20.png

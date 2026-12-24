@@ -6,6 +6,8 @@ category: Proprietary Free
 owner: Gigablast
 homepage_url: https://github.com/gigablast/open-source-search-engine/blob/master/LICENSE
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: LicenseRef-scancode-gigablast-apache-2.0-exception
 ---
 

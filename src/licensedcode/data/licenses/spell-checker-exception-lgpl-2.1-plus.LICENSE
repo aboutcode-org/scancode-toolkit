@@ -5,6 +5,9 @@ name: Spell-Checker exception to LGPL 2.1 or later
 category: Copyleft Limited
 owner: AbiSource
 is_exception: yes
+exception_to:
+    - lgpl-2.1-plus
+    - lgpl-2.1
 spdx_license_key: LicenseRef-scancode-spell-exception-lgpl-2.1-plus
 other_spdx_license_keys:
     - LicenseRef-scancode-spell-checker-exception-lgpl-2.1-plus

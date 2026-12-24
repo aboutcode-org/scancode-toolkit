@@ -5,6 +5,9 @@ name: libpri OpenH323 exception
 category: Copyleft
 owner: Asterisk
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: libpri-OpenH323-exception
 other_urls:
     - https://github.com/asterisk/libpri/blob/1.6.0/README#L19-L22

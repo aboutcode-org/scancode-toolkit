@@ -18,8 +18,13 @@ from hashlib import sha1
 
 import attr
 from collections import defaultdict
+from license_expression import AND
 from license_expression import combine_expressions
+from license_expression import LicenseSymbol
+from license_expression import LicenseWithExceptionSymbol
 from license_expression import Licensing
+from license_expression import OR
+from license_expression import ordered_unique
 
 from commoncode.resource import clean_path
 from commoncode.text import python_safe_name
@@ -144,6 +149,9 @@ class DetectionRule(Enum):
     PACKAGE_UNKNOWN_REFERENCE_TO_LOCAL_FILE = 'package-unknown-reference-to-local-file'
     PACKAGE_ADD_FROM_SIBLING_FILE = 'from-package-sibling-file'
     PACKAGE_ADD_FROM_FILE = 'from-package-file'
+    EXCEPTION_WITH_DETECTED_BASE_LICENSE = 'exception-with-detected-base-license'
+    EXCEPTION_WITH_OTHER_DETECTION_LICENSE = 'exception-with-other-detection-license'
+    EXCEPTION_WITH_DEFAULT_BASE_LICENSE = 'exception-with-default-base-license'
 
 
 @attr.s
@@ -1072,7 +1080,7 @@ def is_correct_detection_non_unknown(license_matches):
         is_correct_detection(license_matches)
         and not has_unknown_matches(license_matches)
         and not has_extra_words(license_matches)
-    )  
+    )
 
 
 def is_correct_detection(license_matches):
@@ -1176,7 +1184,7 @@ def is_false_positive(license_matches, package_license=False):
             word in license_match.matched_text().lower()
             for word in copyright_words
         )
-        for license_match in license_matches 
+        for license_match in license_matches
     )
     has_full_relevance = all(
         license_match.rule.relevance == 100
@@ -1575,7 +1583,7 @@ def get_detected_license_expression(
         # in detections but ideally we should return synthetic unknowns for these
         detection_log.append(DetectionRule.LOW_QUALITY_MATCH_FRAGMENTS.value)
         return detection_log, combined_expression
-    
+
     elif analysis == DetectionCategory.EXTRA_WORDS.value:
         if TRACE_ANALYSIS:
             logger_debug(f'analysis {DetectionCategory.EXTRA_WORDS.value}')
@@ -1597,15 +1605,311 @@ def get_detected_license_expression(
     if TRACE:
         logger_debug(f'matches_for_expression: {matches_for_expression}', f'detection_log: {detection_log}')
 
+    licensing = get_licensing()
     combined_expression = combine_expressions(
         expressions=[match.rule.license_expression for match in matches_for_expression],
-        licensing=get_licensing(),
+        licensing=licensing,
+    )
+
+    combined_expression = resolve_exception_expression(
+        expression=combined_expression,
+        licensing=licensing,
+        allow_fallback=False,
+        detection_log=detection_log,
     )
 
     if TRACE or TRACE_ANALYSIS:
         logger_debug(f'combined_expression {combined_expression}')
 
     return detection_log, str(combined_expression)
+
+
+def _is_exception_license(symbol):
+    """Return True if ``symbol`` is an exception LicenseSymbol."""
+    if isinstance(symbol, LicenseSymbol):
+        wrapped = getattr(symbol, 'wrapped', None)
+        return bool(wrapped and symbol.is_exception)
+    return False
+
+
+def _flatten_and_operands(expression):
+    """
+    Return a flat list of operands from an ``AND`` expression by unwrapping any
+    nested ``AND`` sub-expressions.
+
+    For example, combining ``mit AND gpl-3.0`` with ``gcc-exception-3.1``
+    produces ``AND(AND(mit, gpl-3.0), gcc-exception-3.1)``. Flattening it to
+    ``[mit, gpl-3.0, gcc-exception-3.1]`` lets us see ``gpl-3.0`` alongside
+    ``gcc-exception-3.1`` so they can be paired with ``WITH``.
+    """
+    operands = []
+    for operand in expression.args:
+        if isinstance(operand, AND):
+            operands.extend(_flatten_and_operands(operand))
+        else:
+            operands.append(operand)
+    return operands
+
+
+def _has_exception_license(expression):
+    """Return True if ``expression`` contains an exception LicenseSymbol."""
+    if isinstance(expression, LicenseSymbol):
+        return _is_exception_license(expression)
+    if isinstance(expression, (AND, OR)):
+        return any(
+            _has_exception_license(sub_expression)
+            for sub_expression in expression.args
+        )
+    return False
+
+
+def _select_compatible_base_key(matching_base_keys, allowed_base_keys):
+    """
+    Return the compatible base license key to pair from ``matching_base_keys``:
+    - the single key if only one matches,
+    - ``allowed_base_keys[0]`` if multiple match and the default is present,
+    - None otherwise.
+    """
+    if len(matching_base_keys) == 1:
+        return matching_base_keys[0]
+    if len(matching_base_keys) > 1 and allowed_base_keys[0] in matching_base_keys:
+        return allowed_base_keys[0]
+    return None
+
+
+def _resolve_exception_symbol(
+    exception_symbol,
+    licensing,
+    other_detections_base_keys=None,
+    allow_fallback=True,
+    detection_log=None,
+):
+    """
+    Resolve an exception symbol that has no compatible base license in its
+    ``AND`` group:
+
+    1. Check ``other_detections_base_keys`` for a compatible base license
+       from ``exception_to`` and pair it with ``WITH`` (if multiple matches
+       are present, use ``exception_to[0]`` by default if it is among them), OR
+    2. If ``allow_fallback`` is True, fall back to ``<exception_to[0]> WITH
+       <exception>``, OR
+    3. Return ``exception_symbol`` unchanged.
+    """
+    allowed_base_keys = exception_symbol.wrapped.exception_to
+    default_base_key = allowed_base_keys[0]
+
+    if other_detections_base_keys:
+        matching_base_keys = [
+            key for key in ordered_unique(other_detections_base_keys)
+            if key in allowed_base_keys
+        ]
+        selected_base_key = _select_compatible_base_key(
+            matching_base_keys=matching_base_keys,
+            allowed_base_keys=allowed_base_keys,
+        )
+        if selected_base_key is not None:
+            if detection_log is not None:
+                detection_log.append(DetectionRule.EXCEPTION_WITH_OTHER_DETECTION_LICENSE.value)
+            return licensing.parse(f'{selected_base_key} WITH {exception_symbol.key}')
+
+    if allow_fallback:
+        if detection_log is not None:
+            detection_log.append(DetectionRule.EXCEPTION_WITH_DEFAULT_BASE_LICENSE.value)
+        return licensing.parse(f'{default_base_key} WITH {exception_symbol.key}')
+
+    return exception_symbol
+
+
+def _resolve_and_expression(
+    expression,
+    licensing,
+    other_detections_base_keys=None,
+    allow_fallback=True,
+    detection_log=None,
+):
+    """
+    Pair exception symbols without ``WITH`` inside an ``AND`` expression with a
+    compatible base license using ``WITH`` (or drop duplicate ones already paired).
+    """
+    operands = _flatten_and_operands(expression)
+    resolved_operands = [
+        _resolve_exception_node(
+            expression=operand,
+            licensing=licensing,
+            other_detections_base_keys=other_detections_base_keys,
+            allow_fallback=allow_fallback,
+            detection_log=detection_log,
+        )
+        if isinstance(operand, OR)
+        else operand
+        for operand in operands
+    ]
+
+    # Collect ``exception_symbols`` and ``base_symbols_by_key`` to pair
+    # exceptions with base licenses, and ``paired_bases_by_exception`` to drop
+    # duplicate exceptions that already have WITH.
+    # For example, [mit, gpl-3.0, gcc-exception-3.1, gpl-3.0-plus WITH gcc-exception-3.1] produces:
+    #   exception_symbols = [LicenseSymbol('gcc-exception-3.1')]
+    #   base_symbols_by_key = {'mit': LicenseSymbol('mit'), 'gpl-3.0': LicenseSymbol('gpl-3.0')}
+    #   paired_bases_by_exception = {'gcc-exception-3.1': {'gpl-3.0-plus'}}
+    exception_symbols = []
+    base_symbols_by_key = {}
+    paired_bases_by_exception = defaultdict(set)
+    for operand in resolved_operands:
+        if isinstance(operand, LicenseWithExceptionSymbol):
+            paired_bases_by_exception[operand.exception_symbol.key].add(
+                operand.license_symbol.key
+            )
+        elif _is_exception_license(operand):
+            exception_symbols.append(operand)
+        elif isinstance(operand, LicenseSymbol) and not operand.is_exception:
+            base_symbols_by_key.setdefault(operand.key, operand)
+
+    # Map each paired base key to its WITH expressions, and each exception key
+    # to its replacement expression (or None if paired with a base or dropped).
+    paired_by_base_key = defaultdict(list)
+    replacement_by_exception_key = {}
+
+    for exception_symbol in ordered_unique(exception_symbols):
+        allowed_base_keys = exception_symbol.wrapped.exception_to
+
+        matching_base_keys = [
+            key for key in base_symbols_by_key
+            if key in allowed_base_keys
+        ]
+        selected_base_key = _select_compatible_base_key(
+            matching_base_keys=matching_base_keys,
+            allowed_base_keys=allowed_base_keys,
+        )
+
+        if selected_base_key is not None:
+            paired_expression = LicenseWithExceptionSymbol(
+                base_symbols_by_key[selected_base_key],
+                exception_symbol,
+            )
+            paired_by_base_key[selected_base_key].append(paired_expression)
+            replacement_by_exception_key[exception_symbol.key] = None
+            if detection_log is not None:
+                detection_log.append(DetectionRule.EXCEPTION_WITH_DETECTED_BASE_LICENSE.value)
+        elif not matching_base_keys and paired_bases_by_exception.get(
+            exception_symbol.key, set()
+        ).intersection(allowed_base_keys):
+            # No compatible base license here, and this exception is already
+            # paired with WITH in the same AND group.
+            # For instance: gpl-3.0-plus WITH gcc-exception-3.1 AND gcc-exception-3.1
+            # drop the duplicate exception symbol.
+            replacement_by_exception_key[exception_symbol.key] = None
+            if detection_log is not None:
+                detection_log.append(DetectionRule.EXCEPTION_WITH_DETECTED_BASE_LICENSE.value)
+        else:
+            # If multiple compatible base licenses exist in this AND group without
+            # the default, skip other detections to avoid guessing and fall back directly.
+            replacement_by_exception_key[exception_symbol.key] = _resolve_exception_symbol(
+                exception_symbol=exception_symbol,
+                licensing=licensing,
+                other_detections_base_keys=None if matching_base_keys else other_detections_base_keys,
+                allow_fallback=allow_fallback,
+                detection_log=detection_log,
+            )
+
+    result_operands = []
+    for operand in resolved_operands:
+        if isinstance(operand, LicenseSymbol) and operand.key in paired_by_base_key:
+            result_operands.extend(paired_by_base_key[operand.key])
+        elif isinstance(operand, LicenseSymbol) and operand.key in replacement_by_exception_key:
+            replacement = replacement_by_exception_key[operand.key]
+            if replacement is not None:
+                result_operands.append(replacement)
+        else:
+            result_operands.append(operand)
+
+    result_operands = list(ordered_unique(result_operands))
+    if len(result_operands) == 1:
+        return result_operands[0]
+    return licensing.AND(*result_operands)
+
+
+def _resolve_exception_node(
+    expression,
+    licensing,
+    other_detections_base_keys=None,
+    allow_fallback=True,
+    detection_log=None,
+):
+    """
+    Recursively pair exception symbols without ``WITH`` with a compatible base
+    license in ``expression``.
+    """
+    if isinstance(expression, LicenseSymbol):
+        if _is_exception_license(expression):
+            return _resolve_exception_symbol(
+                exception_symbol=expression,
+                licensing=licensing,
+                other_detections_base_keys=other_detections_base_keys,
+                allow_fallback=allow_fallback,
+                detection_log=detection_log,
+            )
+        return expression
+
+    if isinstance(expression, OR):
+        resolved_sub_expressions = [
+            _resolve_exception_node(
+                expression=sub_expression,
+                licensing=licensing,
+                other_detections_base_keys=other_detections_base_keys,
+                allow_fallback=allow_fallback,
+                detection_log=detection_log,
+            )
+            for sub_expression in expression.args
+        ]
+        return licensing.OR(*resolved_sub_expressions)
+
+    if isinstance(expression, AND):
+        return _resolve_and_expression(
+            expression=expression,
+            licensing=licensing,
+            other_detections_base_keys=other_detections_base_keys,
+            allow_fallback=allow_fallback,
+            detection_log=detection_log,
+        )
+
+    return expression
+
+
+def resolve_exception_expression(
+    expression,
+    licensing,
+    other_detections_base_keys=None,
+    allow_fallback=True,
+    detection_log=None,
+):
+    """
+    Return a LicenseExpression where exception symbols without ``WITH`` are
+    paired with a compatible base license from the ``exception_to`` list
+    (``exception_to[0]`` is the default to use).
+
+    - Existing ``WITH`` expressions are kept as-is.
+    - If a compatible base license is in the same ``AND`` group combine
+      them with ``WITH``.
+    - Otherwise, check ``other_detections_base_keys`` for a compatible base
+      license, or fall back to ``<exception_to[0]> WITH <exception>`` when
+      ``allow_fallback`` is True.
+    """
+    if isinstance(expression, str):
+        parsed_expression = licensing.parse(expression)
+    else:
+        parsed_expression = expression
+
+    if not _has_exception_license(parsed_expression):
+        return parsed_expression
+
+    return _resolve_exception_node(
+        expression=parsed_expression,
+        licensing=licensing,
+        other_detections_base_keys=other_detections_base_keys,
+        allow_fallback=allow_fallback,
+        detection_log=detection_log,
+    )
 
 
 def get_unknown_license_detection(query_string):
@@ -2149,24 +2453,37 @@ def process_detections(detections, licensing=Licensing()):
 
     1. Include license clues as detections if there are other proper detections
        with the same license keys.
+    2. Resolve exception expressions without ``WITH`` using compatible base
+       licenses from other detections in the same file, or falling back to
+       ``exception_to[0]``.
     """
-    if len(detections) == 1:
-        yield detections[0]
-    else:
-        detected_license_keys = set()
+    if not licensing.known_symbols:
+        licensing = get_licensing()
 
+    detected_license_keys = set()
+    base_keys_by_detection = []
+    has_exception_in_detections = False
+    if len(detections) > 1:
         for detection in detections:
             if detection.license_expression != None:
-                detected_license_keys.update(
-                    licensing.license_keys(expression=detection.license_expression)
+                symbols = licensing.license_symbols(
+                    expression=detection.license_expression,
+                    unique=True,
+                    decompose=True,
                 )
+                base_keys = []
+                for symbol in symbols:
+                    detected_license_keys.add(symbol.key)
+                    if symbol.is_exception:
+                        has_exception_in_detections = True
+                    else:
+                        base_keys.append(symbol.key)
+                if base_keys:
+                    base_keys_by_detection.append((detection, base_keys))
 
-        for detection in detections:
-            if detection.license_expression == None:
-                if has_correct_license_clue_matches(detection.matches):
-                    yield detection
-                    continue
-
+    for detection in detections:
+        if detected_license_keys and detection.license_expression == None:
+            if not has_correct_license_clue_matches(detection.matches):
                 license_expression = str(combine_expressions(
                     expressions=[
                         match.rule.license_expression
@@ -2186,7 +2503,31 @@ def process_detections(detections, licensing=Licensing()):
                     detection.detection_log.append(DetectionRule.NOT_LICENSE_CLUES.value)
                     detection.identifier = detection.identifier_with_expression
 
-            yield detection
+        if detection.license_expression is not None and (
+            len(detections) == 1 or has_exception_in_detections
+        ):
+            original_expression = detection.license_expression
+            parsed_expression = licensing.parse(original_expression)
+            if _has_exception_license(parsed_expression):
+                other_detections_base_keys = set()
+                for other_detection, base_keys in base_keys_by_detection:
+                    if other_detection is not detection:
+                        other_detections_base_keys.update(base_keys)
+
+                resolved_expression = resolve_exception_expression(
+                    expression=parsed_expression,
+                    licensing=licensing,
+                    other_detections_base_keys=other_detections_base_keys,
+                    allow_fallback=True,
+                    detection_log=detection.detection_log,
+                )
+                resolved_expression_str = str(resolved_expression)
+                if resolved_expression_str != original_expression:
+                    detection.license_expression = resolved_expression_str
+                    detection.license_expression_spdx = detection.spdx_license_expression()
+                    detection.identifier = detection.identifier_with_expression
+
+        yield detection
 
 
 def detect_licenses(
