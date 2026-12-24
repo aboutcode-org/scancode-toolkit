@@ -1,0 +1,12 @@
+# Bandit security checks.
+# Run from the root of the repository:
+#   bandit -c etc/ci/bandit.yaml -r src etc
+
+# Matched as substrings of each file path
+exclude_dirs:
+  - /_vendor/
+  - /data/
+
+skips:
+  - B101  # assert: used for internal invariants, not for access control
+  - B404  # import subprocess: running external tools is a core feature
