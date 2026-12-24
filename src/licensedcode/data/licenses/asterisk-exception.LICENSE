@@ -5,6 +5,13 @@ name: Asterisk exception
 category: Copyleft
 owner: Asterisk
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: Asterisk-exception
 other_urls:
     - https://github.com/asterisk/libpri/blob/7f91151e6bd10957c746c031c1f4a030e8146e9a/pri.c#L22

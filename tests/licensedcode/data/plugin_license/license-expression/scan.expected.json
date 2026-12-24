@@ -197,6 +197,10 @@
       "notes": null,
       "is_builtin": true,
       "is_exception": true,
+      "exception_to": [
+        "gpl-2.0",
+        "gpl-2.0-plus"
+      ],
       "is_unknown": false,
       "is_generic": false,
       "spdx_license_key": "Linux-syscall-note",

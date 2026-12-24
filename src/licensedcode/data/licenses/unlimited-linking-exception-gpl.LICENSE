@@ -6,6 +6,13 @@ category: Copyleft
 owner: Free Software Foundation (FSF)
 notes: this is a rare variant of an LGPL exception foudn in glibc
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: LicenseRef-scancode-unlimited-link-exception-gpl
 other_spdx_license_keys:
     - LicenseRef-scancode-unlimited-linking-exception-gpl

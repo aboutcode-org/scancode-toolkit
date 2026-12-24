@@ -6,6 +6,9 @@ category: Copyleft
 owner: Code Synthesis
 homepage_url: https://www.codesynthesis.com/projects/xsd/FLOSSE
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-odb-floss-exception-2.0
 other_urls:
     - https://www.codesynthesis.com/download/xsd/

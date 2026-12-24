@@ -5,6 +5,9 @@ name: MySQL Connector ODBC exception to GPL 2.0
 category: Copyleft Limited
 owner: Oracle Corporation
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: LicenseRef-scancode-mysql-con-odbc-exception-2.0
 other_spdx_license_keys:
     - LicenseRef-scancode-mysql-connector-odbc-exception-2.0

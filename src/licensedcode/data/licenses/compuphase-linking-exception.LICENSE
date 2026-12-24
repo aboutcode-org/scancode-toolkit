@@ -6,6 +6,8 @@ category: Permissive
 owner: compuphase
 homepage_url: https://github.com/compuphase/minIni/blob/master/LICENSE
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: LicenseRef-scancode-compuphase-linking-exception
 standard_notice: |
     Licensed under the Apache License, Version 2.0 (the "License");

@@ -7,6 +7,13 @@ owner: SWI
 homepage_url: https://github.com/SWI-Prolog/packages-clpqr/blob/bfa80b9270274f0800120d5b8e6fef42ac2dc6a5/clpqr/class.pl
 notes: this very similar to the "gnu-javamail-exception" license
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: SWI-exception
 ---
 

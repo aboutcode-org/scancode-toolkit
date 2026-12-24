@@ -6,6 +6,11 @@ category: Copyleft
 owner: KDE Project
 homepage_url: https://github.com/KDE/licensedigger/blob/master/licensetexts/LicenseRef-KFQF-Accepted-GPL.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-kfqf-accepted-gpl
 other_spdx_license_keys:
     - LicenseRef-KFQF-Accepted-GPL

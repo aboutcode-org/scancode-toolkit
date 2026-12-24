@@ -5,6 +5,9 @@ name: GPL-3.0 389 DS Base Exception
 category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: GPL-3.0-389-ds-base-exception
 ignorable_urls:
     - https://www.openssl.org/source/license.html

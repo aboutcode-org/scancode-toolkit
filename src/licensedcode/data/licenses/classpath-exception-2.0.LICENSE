@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: http://www.gnu.org/software/classpath/
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Classpath-exception-2.0
 text_urls:
     - http://www.gnu.org/software/classpath/license.html

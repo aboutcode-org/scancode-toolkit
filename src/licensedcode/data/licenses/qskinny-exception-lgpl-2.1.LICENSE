@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Uwe Rathmann
 homepage_url: https://raw.githubusercontent.com/uwerat/qskinny/f49d99ac3ca3598a3f282c57389465321af004ff/COPYING
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
 spdx_license_key: LicenseRef-scancode-qskinny-exception-lgpl-2.1
 text_urls:
     - https://github.com/slint-ui/slint/blob/master/LICENSES/LicenseRef-qskinny.txt

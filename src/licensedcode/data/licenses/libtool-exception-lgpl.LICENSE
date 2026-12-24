@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: https://git.savannah.gnu.org/cgit/libtool.git/tree/libltdl/slist.c?h=v2.4.7
 is_exception: yes
+exception_to:
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: LicenseRef-scancode-libtool-exception-lgpl
 other_urls:
     - https://github.com/nexB/scancode-licensedb/issues/43

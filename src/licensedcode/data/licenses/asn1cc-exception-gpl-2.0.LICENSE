@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: ESA
 homepage_url: https://github.com/esa/asn1scc/blob/master/LICENSE.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: LicenseRef-scancode-asn1cc-exception-gpl-2.0
 ---
 

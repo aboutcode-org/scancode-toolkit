@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Larry McVoy
 homepage_url: http://lmbench.sourceforge.net/
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: LicenseRef-scancode-lmbench-exception-2.0
 other_urls:
     - http://www.gnu.org/licenses/gpl-2.0.txt

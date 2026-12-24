@@ -9,6 +9,8 @@ category: Permissive
 owner: Apple
 homepage_url: https://github.com/apple/swift/blob/master/LICENSE.txt#L205
 is_exception: yes
+exception_to:
+    - apache-2.0
 other_urls:
     - https://swift.org/
 ---

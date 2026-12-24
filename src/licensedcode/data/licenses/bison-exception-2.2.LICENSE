@@ -5,6 +5,13 @@ name: Bison 2.2 exception to GPL 2.0 or later
 category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Bison-exception-2.2
 faq_url: http://www.gnu.org/software/bison/manual/bison.html#Conditions
 other_urls:

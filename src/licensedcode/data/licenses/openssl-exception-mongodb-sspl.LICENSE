@@ -5,6 +5,8 @@ name: OpenSSL exception to the Server Side Public License
 category: Copyleft
 owner: MongoDB
 is_exception: yes
+exception_to:
+    - mongodb-sspl-1.0
 spdx_license_key: LicenseRef-scancode-openssl-exception-mongodb-sspl
 ---
 

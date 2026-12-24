@@ -5,6 +5,13 @@ name: Gmsh exception
 category: Copyleft Limited
 owner: gmsh
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Gmsh-exception
 text_urls:
     - https://gmsh.info/LICENSE.txt

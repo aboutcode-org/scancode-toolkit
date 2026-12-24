@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: psycopg
 homepage_url: http://initd.org/psycopg/license/
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: LicenseRef-scancode-openssl-exception-lgpl3.0plus
 other_spdx_license_keys:
     - LicenseRef-scancode-openssl-exception-lgpl-3.0-plus

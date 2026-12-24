@@ -9,6 +9,13 @@ notes: |
     this is a variant of the Autonconf exception to the
     GPL 3.0 used in GNU Config config.guess and config.sub
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Autoconf-exception-macro
 other_spdx_license_keys:
     - LicenseRef-scancode-autoconf-macro-exception

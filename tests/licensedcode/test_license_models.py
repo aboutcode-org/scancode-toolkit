@@ -8,7 +8,6 @@
 #
 
 import os
-from unittest import expectedFailure
 from unittest import TestCase as TestCaseClass
 
 from commoncode.testcase import FileBasedTesting
@@ -267,7 +266,12 @@ class TestLicense(FileBasedTesting):
 
     def test_validate_exception_to_with_exception_key(self):
         licenses = {
-            'other-exception': create_test_license(key='other-exception', is_exception=True),
+            'gpl-3.0': create_test_license(key='gpl-3.0'),
+            'other-exception': create_test_license(
+                key='other-exception',
+                is_exception=True,
+                exception_to=['gpl-3.0'],
+            ),
             'exception-lic-in-exception-to': create_test_license(
                 key='exception-lic-in-exception-to',
                 is_exception=True,
@@ -281,10 +285,7 @@ class TestLicense(FileBasedTesting):
             ],
         }
 
-    @expectedFailure
     def test_validate_requires_exception_to_on_exception(self):
-        # TODO: remove @expectedFailure once all exception .LICENSE files have
-        # exception_to populated and the check in License.validate() is uncommented.
         licenses = {
             'missing-exception-to': create_test_license(
                 key='missing-exception-to',
@@ -293,11 +294,11 @@ class TestLicense(FileBasedTesting):
             ),
         }
         errors, _warnings, _infos = models.License.validate(licenses=licenses)
-        assert 'missing-exception-to' in errors
-        assert (
-            'a list of exception_to license keys is required when is_exception is True'
-            in errors['missing-exception-to']
-        )
+        assert errors == {
+            'missing-exception-to': [
+                'a list of exception_to license keys is required when is_exception is True',
+            ],
+        }
 
 
 class TestRule(FileBasedTesting):

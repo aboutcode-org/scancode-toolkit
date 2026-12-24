@@ -660,9 +660,8 @@ class License:
             if lic.exception_to and not lic.is_exception:
                 error('exception_to is only valid when is_exception is True')
 
-            # TODO: uncomment once all exception .LICENSE files have exception_to populated
-            # if lic.is_exception and not lic.is_deprecated and not lic.exception_to:
-            #     error('a list of exception_to license keys is required when is_exception is True')
+            if lic.is_exception and not lic.is_deprecated and not lic.exception_to:
+                error('a list of exception_to license keys is required when is_exception is True')
             if lic.exception_to and lic.is_exception:
                 if not check_is_list_of_strings(lic.exception_to):
                     error('exception_to must be a list of strings')

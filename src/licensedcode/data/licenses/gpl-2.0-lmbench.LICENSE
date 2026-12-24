@@ -9,6 +9,13 @@ category: Copyleft
 owner: Larry McVoy
 homepage_url: http://lmbench.sourceforge.net/
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 ---
 
 Distributed under the FSF GPL with additional restriction that results may be

@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Cygwin Project
 homepage_url: https://cygwin.com/licensing.html
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: LicenseRef-scancode-cygwin-exception-lgpl-3.0-plus
 other_urls:
     - http://www.gnu.org/licenses/lgpl-3.0.txt

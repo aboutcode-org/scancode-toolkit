@@ -8,6 +8,8 @@ name: BSD-3-Clause with Far Manager exception
 category: Permissive
 owner: Far Group
 is_exception: yes
+exception_to:
+    - bsd-new
 ---
 
 Redistribution and use in source and binary forms, with or without

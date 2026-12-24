@@ -10,6 +10,9 @@ owner: libgit2 Project
 homepage_url: https://github.com/libgit2/libgit2/blob/master/COPYING
 notes: replaced by gcc-linking-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 standard_notice: |
     In addition to the permissions in the GNU General Public License,
     the authors give you unlimited permission to link the compiled

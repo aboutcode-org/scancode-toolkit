@@ -6,6 +6,8 @@ category: Source-available
 owner: EMQ Technologies Incorporated
 homepage_url: https://github.com/emqx/emqx/blob/master/LICENSE
 is_exception: yes
+exception_to:
+    - bsl-1.1
 spdx_license_key: LicenseRef-scancode-emq-use-grant-for-bsl-1.1
 ignorable_copyrights:
     - (c) 2025 EMQ Technologies Incorporated

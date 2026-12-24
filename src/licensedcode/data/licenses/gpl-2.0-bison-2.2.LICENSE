@@ -10,6 +10,13 @@ owner: Free Software Foundation (FSF)
 notes: replaced by an expression of gpl-2.0 WITH bison-exception-2.2 Was formerly using this
     deprecated SDX id GPL-2.0-with-bison-exception
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 faq_url: http://www.gnu.org/software/bison/manual/bison.html#Conditions
 ---
 

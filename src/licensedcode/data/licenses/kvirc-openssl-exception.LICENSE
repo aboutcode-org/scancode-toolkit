@@ -5,6 +5,9 @@ name: kvirc OpenSSL Exception
 category: Copyleft Limited
 owner: KVIrc.net
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: kvirc-openssl-exception
 other_urls:
     - https://github.com/kvirc/KVIrc/blob/ba18690abb4f5ce77bb10164ee0835cc150f4a2a/doc/ABOUT-LICENSE#L34

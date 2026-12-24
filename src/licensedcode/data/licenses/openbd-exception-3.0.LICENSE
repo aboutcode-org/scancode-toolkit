@@ -5,6 +5,9 @@ name: OpenBD exception to GPL 3.0
 category: Copyleft Limited
 owner: OpenBD
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-openbd-exception-3.0
 other_urls:
     - http://www.gnu.org/licenses/gpl-3.0.txt

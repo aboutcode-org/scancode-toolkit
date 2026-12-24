@@ -6,6 +6,9 @@ category: Copyleft
 owner: pretalx
 homepage_url: https://github.com/pretalx/pretalx/blob/main/LICENSES/LicenseRef-Pretalx-AGPL-3.0-Terms.txt
 is_exception: yes
+exception_to:
+    - agpl-3.0
+    - agpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-pretalx-exception-3.0
 text_urls:
     - https://raw.githubusercontent.com/pretalx/pretalx/refs/heads/main/LICENSES/LicenseRef-Pretalx-AGPL-3.0-Terms.txt

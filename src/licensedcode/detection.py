@@ -1628,11 +1628,7 @@ def _is_exception_license(symbol):
     """Return True if ``symbol`` is an exception LicenseSymbol."""
     if isinstance(symbol, LicenseSymbol):
         wrapped = getattr(symbol, 'wrapped', None)
-        # TODO: ``wrapped.exception_to`` is checked here because not all
-        # exception .LICENSE files have ``exception_to`` populated yet.
-        # Simplify to ``bool(wrapped and symbol.is_exception)`` once
-        # License.validate() enforces ``exception_to`` on all exceptions.
-        return bool(wrapped and symbol.is_exception and wrapped.exception_to)
+        return bool(wrapped and symbol.is_exception)
     return False
 
 

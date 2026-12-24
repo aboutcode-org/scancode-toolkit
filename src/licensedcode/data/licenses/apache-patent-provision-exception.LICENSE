@@ -9,6 +9,8 @@ category: Permissive
 owner: Michael R Sweet
 homepage_url: https://github.com/michaelrsweet/mxml/blob/c44aa254ccd90b10b260f04cf9e499bbf971c257/NOTICE
 is_exception: yes
+exception_to:
+    - apache-2.0
 ---
 
 (Optional) Exceptions to the Apache 2.0 License:

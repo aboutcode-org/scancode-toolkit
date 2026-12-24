@@ -6,6 +6,8 @@ category: Copyleft Limited
 owner: NSIS contributors
 homepage_url: http://nsis.sourceforge.net/Docs/AppendixI.html#I.6
 is_exception: yes
+exception_to:
+    - cpl-1.0
 spdx_license_key: LZMA-exception
 ---
 
