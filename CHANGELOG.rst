@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Add support for collecting package-like data from ``publiccode.yml``
+  and ``publiccode.yaml`` manifests.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/2851
+
 v33.0.0 - 2026-10-30
 ------------------------
 
