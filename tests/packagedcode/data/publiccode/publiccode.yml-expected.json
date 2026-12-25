@@ -1,0 +1,201 @@
+[
+  {
+    "type": "generic",
+    "namespace": null,
+    "name": "Permit Tracker",
+    "version": "2.1.0",
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": null,
+    "description": "Tracks building permit applications through review stages.\n\nA web application for tracking building permit applications from submission through final approval. It supports multiple reviewer roles and automated status notifications.",
+    "release_date": "2026-03-15",
+    "parties": [
+      {
+        "type": "organization",
+        "role": "publisher",
+        "name": "Example City Council",
+        "email": null,
+        "url": "https://example.com/organisations/example-city-council"
+      },
+      {
+        "type": "organization",
+        "role": "owner",
+        "name": "Example City Council",
+        "email": null,
+        "url": null
+      },
+      {
+        "type": "organization",
+        "role": "maintainer",
+        "name": "Example Software Ltd",
+        "email": "jane.doe@supplier.example.com",
+        "url": "https://supplier.example.com"
+      },
+      {
+        "type": "person",
+        "role": "maintainer",
+        "name": "Jane Doe",
+        "email": "jane.doe@supplier.example.com",
+        "url": null
+      },
+      {
+        "type": "organization",
+        "role": "funder",
+        "name": "Example City Council",
+        "email": null,
+        "url": "https://example.com/organisations/example-city-council"
+      }
+    ],
+    "keywords": [
+      "document-management",
+      "workflow-management"
+    ],
+    "homepage_url": "https://example.com/permit-tracker",
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": "https://example.com/permit-tracker.git",
+    "vcs_url": "https://example.com/permit-tracker.git",
+    "copyright": null,
+    "holder": "Example City Council",
+    "declared_license_expression": "eupl-1.2",
+    "declared_license_expression_spdx": "EUPL-1.2",
+    "license_detections": [
+      {
+        "license_expression": "eupl-1.2",
+        "license_expression_spdx": "EUPL-1.2",
+        "matches": [
+          {
+            "license_expression": "eupl-1.2",
+            "license_expression_spdx": "EUPL-1.2",
+            "from_file": null,
+            "start_line": 1,
+            "end_line": 1,
+            "matcher": "1-hash",
+            "score": 50.0,
+            "matched_length": 3,
+            "match_coverage": 100.0,
+            "rule_relevance": 50,
+            "rule_identifier": "spdx_license_id_eupl-1.2_for_eupl-1.2.RULE",
+            "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/spdx_license_id_eupl-1.2_for_eupl-1.2.RULE",
+            "matched_text": "EUPL-1.2"
+          }
+        ],
+        "identifier": "eupl_1_2-3e0a2ea7-fc26-e8c3-d99f-cd4cc27f2396"
+      }
+    ],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": "EUPL-1.2",
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "publiccode_yml_version": "0.2",
+      "application_suite": "City Services Suite",
+      "software_type": "standalone/web",
+      "platforms": [
+        "web"
+      ],
+      "development_status": "stable",
+      "description_language": "en",
+      "localised_name": "Permit Tracker",
+      "generic_name": "Permit Management System",
+      "documentation_url": "https://example.com/permit-tracker/docs",
+      "api_documentation_url": "https://example.com/permit-tracker/api",
+      "features": [
+        "Submit permit applications online",
+        "Track review stages and decisions"
+      ],
+      "screenshots": [
+        "img/screenshots/dashboard.png"
+      ],
+      "awards": [
+        "Public Sector Software Award 2025"
+      ],
+      "logo": "img/logo.svg",
+      "roadmap_url": "https://example.com/permit-tracker/roadmap",
+      "is_based_on": [
+        "https://example.com/permit-core.git"
+      ],
+      "intended_audience": {
+        "scope": [
+          "local-authorities"
+        ],
+        "countries": [
+          "GB"
+        ]
+      },
+      "localisation": {
+        "localisationReady": true,
+        "availableLanguages": [
+          "en",
+          "fr"
+        ]
+      },
+      "supports": [
+        "alias:gdpr"
+      ],
+      "legal_authors_file": "AUTHORS",
+      "maintenance_type": "contract",
+      "maintenance_contractors": [
+        {
+          "name": "Example Software Ltd",
+          "email": "jane.doe@supplier.example.com",
+          "website": "https://supplier.example.com",
+          "until": "2027-12-31"
+        }
+      ],
+      "maintenance_contacts": [
+        {
+          "name": "Jane Doe",
+          "email": "jane.doe@supplier.example.com",
+          "affiliation": "Example Software Ltd",
+          "phone": "+441234567890"
+        }
+      ],
+      "hardware_dependencies": [
+        {
+          "name": "Smart card reader",
+          "optional": true
+        }
+      ]
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:generic/Oracle%20Database",
+        "extracted_requirement": ">=19, <=23",
+        "scope": "proprietary",
+        "is_runtime": true,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:generic/Proprietary%20PDF%20Renderer",
+        "extracted_requirement": "==3.*",
+        "scope": "proprietary",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "publiccode_yml",
+    "purl": "pkg:generic/Permit%20Tracker@2.1.0"
+  }
+]
