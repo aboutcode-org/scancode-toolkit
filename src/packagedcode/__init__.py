@@ -23,6 +23,7 @@ from packagedcode import conda
 from packagedcode import conan
 from packagedcode import cocoapods
 from packagedcode import cran
+from packagedcode import datapackage
 from packagedcode import freebsd
 from packagedcode import godeps
 from packagedcode import golang
@@ -84,6 +85,8 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     conan.ConanDataHandler,
 
     cran.CranDescriptionFileHandler,
+
+    datapackage.DatapackageJsonHandler,
 
     debian_copyright.DebianCopyrightFileInPackageHandler,
     debian_copyright.StandaloneDebianCopyrightFileHandler,
