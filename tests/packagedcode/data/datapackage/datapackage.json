@@ -1,0 +1,49 @@
+{
+  "author": "DataLad Team <team@datalad.org> (https://www.datalad.org)",
+  "contributors": [
+    {
+      "email": "jane@example.com",
+      "path": "https://example.com/jane",
+      "role": "maintainer",
+      "title": "Jane Doe"
+    }
+  ],
+  "created": "2024-01-15T00:00:00Z",
+  "description": "A collection of datasets available via DataLad.",
+  "homepage": "https://datasets.datalad.org",
+  "keywords": [
+    "datalad",
+    "datasets"
+  ],
+  "licenses": [
+    {
+      "name": "ODC-PDDL-1.0",
+      "path": "http://opendatacommons.org/licenses/pddl/",
+      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+    },
+    {
+      "title": "varying per each dataset"
+    }
+  ],
+  "name": "datalad-datasets",
+  "profile": "data-package",
+  "resources": [
+    {
+      "bytes": 12345,
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "md5:0123456789abcdef0123456789abcdef",
+      "mediatype": "text/csv",
+      "name": "datasets",
+      "path": "data/datasets.csv"
+    }
+  ],
+  "sources": [
+    {
+      "path": "https://datasets.datalad.org",
+      "title": "DataLad datasets"
+    }
+  ],
+  "title": "The Ultimate DataLad collection of datasets",
+  "version": "3.0.0"
+}
