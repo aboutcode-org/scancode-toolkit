@@ -447,6 +447,20 @@ Package type:  gem
   description:       RubyGems gemspec manifest - extracted data layout
   path_patterns:    '*/data.gz-extract/*.gemspec'
 --------------------------------------------
+Package type:  generic
+  datasource_id:     buildpack_toml
+  documentation URL: https://buildpacks.io/
+  primary language:  None
+  description:       Cloud Native Buildpack manifest
+  path_patterns:    '*buildpack.toml'
+--------------------------------------------
+Package type:  generic
+  datasource_id:     datapackage_json
+  documentation URL: https://specs.frictionlessdata.io/data-package/
+  primary language:  None
+  description:       Frictionless datapackage.json manifest
+  path_patterns:    '*/datapackage.json'
+--------------------------------------------
 Package type:  golang
   datasource_id:     go_mod
   documentation URL: https://go.dev/ref/mod
