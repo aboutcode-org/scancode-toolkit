@@ -38,6 +38,37 @@ class TestBuildGradle(PackageTester):
         check_json_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES)
 
 
+def test_parse_string_dependency():
+    assert build_gradle.parse_string_dependency('com.google.guava:guava:33.0.0-jre') == {
+        'namespace': 'com.google.guava',
+        'name': 'guava',
+        'version': '33.0.0-jre',
+    }
+    # a classifier and an extension are Gradle string notation, not part of the version
+    assert build_gradle.parse_string_dependency('org.lwjgl:lwjgl:3.3.3:natives-linux') == {
+        'namespace': 'org.lwjgl',
+        'name': 'lwjgl',
+        'version': '3.3.3',
+        'qualifiers': {'classifier': 'natives-linux'},
+    }
+    assert build_gradle.parse_string_dependency('com.example:widget:1.2.3@aar') == {
+        'namespace': 'com.example',
+        'name': 'widget',
+        'version': '1.2.3',
+        'qualifiers': {'type': 'aar'},
+    }
+    assert build_gradle.parse_string_dependency('com.example:widget:1.2.3:linux@aar') == {
+        'namespace': 'com.example',
+        'name': 'widget',
+        'version': '1.2.3',
+        'qualifiers': {'classifier': 'linux', 'type': 'aar'},
+    }
+    assert build_gradle.parse_string_dependency('com.example:widget') == {
+        'namespace': 'com.example',
+        'name': 'widget',
+    }
+
+
 def check_gradle_parse(location):
     packages_data = build_gradle.BuildGradleHandler.parse(location)
     results = []
