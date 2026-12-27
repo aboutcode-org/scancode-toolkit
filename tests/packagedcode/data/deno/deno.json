@@ -1,0 +1,14 @@
+{
+  // A JSR package manifest with npm and jsr dependencies
+  "name": "@example/my-package",
+  "version": "1.2.3",
+  "exports": "./mod.ts",
+  "imports": {
+    "@std/path": "jsr:@std/path@^1.0.0",
+    "chalk": "npm:chalk@^5.6.2",
+    "core": "npm:@actions/core@1.11.1",
+    "fp": "npm:lodash@^4.17.21/fp",
+    "remote": "https://deno.land/std@0.224.0/path/mod.ts",
+    "local": "./local/mod.ts",
+  },
+}

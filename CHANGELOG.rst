@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Add support for Deno ``deno.json``/``deno.jsonc`` manifests and
+  ``deno.lock`` lockfiles, reporting ``npm:`` and ``jsr:`` dependencies
+  with their resolved versions and integrity checksums.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4162
+
 v33.0.0 - 2026-10-30
 ------------------------
 

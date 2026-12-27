@@ -356,6 +356,20 @@ Package type:  deb
   description:       Debian source package metadata archive
   path_patterns:    '*.debian.tar.xz', '*.debian.tar.gz'
 --------------------------------------------
+Package type:  deno
+  datasource_id:     deno_json
+  documentation URL: https://docs.deno.com/runtime/fundamentals/configuration/
+  primary language:  TypeScript
+  description:       Deno deno.json manifest
+  path_patterns:    '*/deno.json', '*/deno.jsonc'
+--------------------------------------------
+Package type:  deno
+  datasource_id:     deno_lock
+  documentation URL: https://docs.deno.com/runtime/fundamentals/configuration/
+  primary language:  TypeScript
+  description:       Deno deno.lock lockfile
+  path_patterns:    '*/deno.lock'
+--------------------------------------------
 Package type:  dmg
   datasource_id:     apple_dmg
   documentation URL: https://en.wikipedia.org/wiki/Apple_Disk_Image

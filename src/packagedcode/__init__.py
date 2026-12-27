@@ -18,6 +18,7 @@ from packagedcode import cargo
 from packagedcode import chef
 from packagedcode import debian
 from packagedcode import debian_copyright
+from packagedcode import deno
 from packagedcode import distro
 from packagedcode import conda
 from packagedcode import conan
@@ -97,6 +98,9 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
 
     debian.DebianSourcePackageMetadataTarballHandler,
     debian.DebianSourcePackageTarballHandler,
+
+    deno.DenoJsonHandler,
+    deno.DenoLockHandler,
 
     distro.EtcOsReleaseHandler,
 

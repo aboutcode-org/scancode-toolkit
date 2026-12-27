@@ -1,0 +1,127 @@
+[
+  {
+    "type": "deno",
+    "namespace": null,
+    "name": null,
+    "version": null,
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "TypeScript",
+    "description": null,
+    "release_date": null,
+    "parties": [],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "lockfile_version": "5"
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:jsr/%40std/internal@1.0.12",
+        "extracted_requirement": "1.0.12",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "jsr",
+          "namespace": "@std",
+          "name": "internal",
+          "version": "1.0.12",
+          "sha256": "972a634fd5bc34b242024402972cd5143eac68d8dffaca5eaa4dba30ce17b027"
+        },
+        "extra_data": null
+      },
+      {
+        "purl": "pkg:jsr/%40std/path@1.1.4",
+        "extracted_requirement": "1.1.4",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {
+          "type": "jsr",
+          "namespace": "@std",
+          "name": "path",
+          "version": "1.1.4",
+          "sha256": "1d2d43f39efb1b42f0b1882a25486647cb851481862dc7313390b2bb044314b5"
+        },
+        "extra_data": {
+          "dependencies": [
+            "jsr:@std/internal"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:npm/%40algolia/autocomplete-core@1.17.9",
+        "extracted_requirement": "1.17.9",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "npm",
+          "namespace": "@algolia",
+          "name": "autocomplete-core",
+          "version": "1.17.9",
+          "sha512": "3bb071ae92c33c95961effc32c0f434455acfa2635b8e25992a5308d2e47499006725d21215090f7b2d32dec22666678d3625852bba7fbc36a14ffa10a49e56d"
+        },
+        "extra_data": {
+          "peer_dependencies_suffix": "@algolia+client-search@5.50.0_algoliasearch@5.50.0_search-insights@2.17.3",
+          "dependencies": [
+            "@algolia/autocomplete-plugin-algolia-insights",
+            "@algolia/autocomplete-shared"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:npm/preact@10.29.1",
+        "extracted_requirement": "10.29.1",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {
+          "type": "npm",
+          "namespace": null,
+          "name": "preact",
+          "version": "10.29.1",
+          "sha512": "81008b73fbd6ae813c948a65797b5d2614c50e88137591bd023314a559037f689308dc1835603ebb5e9d2f8d53a940c93b8826d8882b70cbf7b93a637783f09a"
+        },
+        "extra_data": null
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "deno_lock",
+    "purl": null
+  }
+]
