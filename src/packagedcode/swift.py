@@ -10,6 +10,7 @@ import io
 import json
 import logging
 import os
+import re
 from urllib import parse
 
 from packagedcode import models
@@ -381,10 +382,23 @@ def get_dependencies(dependencies):
     return dependent_packages
 
 
+# SCP-style SSH URL such as git@github.com:example/repo.git or github.com:example/repo.git
+scp_style_url_re = re.compile(r"^(?:[^/@]+@)?(?P<host>[^/:@]+):(?!//)(?P<path>.+)$")
+
+
 def get_namespace_and_name(url):
+    url = url.strip()
+    scp_match = scp_style_url_re.match(url)
+    if scp_match and "://" not in url:
+        # Rewrite to a URL form that urlparse understands.
+        path = scp_match.group("path").lstrip("/")
+        url = f"ssh://{scp_match.group('host')}/{path}"
+
     parsed_url = parse.urlparse(url)
-    hostname = parsed_url.hostname
-    path = parsed_url.path.replace(".git", "")
+    hostname = parsed_url.hostname or ""
+    path = parsed_url.path
+    if path.endswith(".git"):
+        path = path[: -len(".git")]
     canonical_name = hostname + path
 
     return canonical_name.rsplit("/", 1)

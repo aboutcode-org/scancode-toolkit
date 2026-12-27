@@ -169,3 +169,63 @@ class TestSwiftEndtoEnd(PackageTester):
         check_json_scan(
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
+
+
+class TestSwiftGetNamespaceAndName(PackageTester):
+    test_data_dir = os.path.join(os.path.dirname(__file__), "data/swift")
+
+    def test_get_namespace_and_name_from_https_url(self):
+        assert swift.get_namespace_and_name(
+            "https://github.com/example/private-kit.git"
+        ) == ["github.com/example", "private-kit"]
+
+    def test_get_namespace_and_name_from_scp_style_ssh_url(self):
+        assert swift.get_namespace_and_name(
+            "git@github.com:example/private-kit.git"
+        ) == ["github.com/example", "private-kit"]
+
+    def test_get_namespace_and_name_from_scp_style_ssh_url_without_user(self):
+        assert swift.get_namespace_and_name("github.com:example/private-kit.git") == [
+            "github.com/example",
+            "private-kit",
+        ]
+
+    def test_get_namespace_and_name_from_ssh_scheme_url(self):
+        assert swift.get_namespace_and_name(
+            "ssh://git@github.com/example/private-kit.git"
+        ) == ["github.com/example", "private-kit"]
+
+    def test_get_namespace_and_name_only_strips_trailing_dot_git(self):
+        assert swift.get_namespace_and_name(
+            "git@github.com:example/my.git.repo.git"
+        ) == ["github.com/example", "my.git.repo"]
+
+    def test_parse_package_resolved_with_scp_style_ssh_url(self):
+        import json
+        import tempfile
+
+        resolved = {
+            "pins": [
+                {
+                    "identity": "private-kit",
+                    "kind": "remoteSourceControl",
+                    "location": "git@github.com:example/private-kit.git",
+                    "state": {
+                        "revision": "0123456789abcdef0123456789abcdef01234567",
+                        "version": "2.1.0",
+                    },
+                }
+            ],
+            "version": 2,
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            location = os.path.join(tmp, "Package.resolved")
+            with open(location, "w") as f:
+                json.dump(resolved, f)
+            packages = list(swift.SwiftPackageResolvedHandler.parse(location))
+
+        assert len(packages) == 1
+        package = packages[0]
+        assert package.namespace == "github.com/example"
+        assert package.name == "private-kit"
+        assert package.version == "2.1.0"
