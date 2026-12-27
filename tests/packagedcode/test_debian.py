@@ -91,6 +91,19 @@ class TestDebian(PackageTester):
         packages = list(debian.DebianInstalledStatusDatabaseHandler.parse(test_file))
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_status_file_installed_size_and_original_maintainer(self):
+        test_file = self.get_test_loc('debian/installed-size-original-maintainer/status')
+        expected_loc = self.get_test_loc('debian/installed-size-original-maintainer/status.expected')
+        packages = list(debian.DebianInstalledStatusDatabaseHandler.parse(test_file))
+        # Installed-Size is in KiB and size is in bytes
+        assert packages[0].size == 280 * 1024
+        parties = [(p.role, p.name, p.email) for p in packages[0].parties]
+        assert parties == [
+            ('maintainer', 'Ubuntu Developers', 'ubuntu-devel-discuss@lists.ubuntu.com'),
+            ('maintainer', 'Santiago Vila', 'sanvila@debian.org'),
+        ]
+        self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     @skipIf(on_windows, 'File names cannot contain colons on Windows')
     def test_scan_system_package_end_to_end_installed_debian(self):
         test_dir = self.extract_test_tar('debian/end-to-end.tgz')

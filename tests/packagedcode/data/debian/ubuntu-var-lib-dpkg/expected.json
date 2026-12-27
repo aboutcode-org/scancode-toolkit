@@ -19,6 +19,13 @@
           "name": "Ubuntu Developers",
           "email": "ubuntu-devel-discuss@lists.ubuntu.com",
           "url": null
+        },
+        {
+          "type": null,
+          "role": "maintainer",
+          "name": "Santiago Vila",
+          "email": "sanvila@debian.org",
+          "url": null
         }
       ],
       "keywords": [
@@ -26,7 +33,7 @@
       ],
       "homepage_url": null,
       "download_url": null,
-      "size": null,
+      "size": 399360,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -101,7 +108,7 @@
       ],
       "homepage_url": null,
       "download_url": null,
-      "size": null,
+      "size": 238592,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -313,6 +320,13 @@
           "name": "Ubuntu Developers",
           "email": "ubuntu-devel-discuss@lists.ubuntu.com",
           "url": null
+        },
+        {
+          "type": null,
+          "role": "maintainer",
+          "name": "Matthias Klose",
+          "email": "doko@debian.org",
+          "url": null
         }
       ],
       "keywords": [
@@ -320,7 +334,7 @@
       ],
       "homepage_url": "http://tiswww.case.edu/php/chet/bash/bashtop.html",
       "download_url": null,
-      "size": null,
+      "size": 1695744,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -595,7 +609,7 @@
       ],
       "homepage_url": "http://e2fsprogs.sourceforge.net",
       "download_url": null,
-      "size": null,
+      "size": 1547264,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -650,6 +664,13 @@
           "name": "Ubuntu Developers",
           "email": "ubuntu-devel-discuss@lists.ubuntu.com",
           "url": null
+        },
+        {
+          "type": null,
+          "role": "maintainer",
+          "name": "Bdale Garbee",
+          "email": "bdale@gag.com",
+          "url": null
         }
       ],
       "keywords": [
@@ -657,7 +678,7 @@
       ],
       "homepage_url": "https://www.gnu.org/software/tar/",
       "download_url": null,
-      "size": null,
+      "size": 901120,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -2628,6 +2649,13 @@
               "name": "Ubuntu Developers",
               "email": "ubuntu-devel-discuss@lists.ubuntu.com",
               "url": null
+            },
+            {
+              "type": null,
+              "role": "maintainer",
+              "name": "Santiago Vila",
+              "email": "sanvila@debian.org",
+              "url": null
             }
           ],
           "keywords": [
@@ -2635,7 +2663,7 @@
           ],
           "homepage_url": null,
           "download_url": null,
-          "size": null,
+          "size": 399360,
           "sha1": null,
           "md5": null,
           "sha256": null,
@@ -2693,7 +2721,7 @@
           ],
           "homepage_url": null,
           "download_url": null,
-          "size": null,
+          "size": 238592,
           "sha1": null,
           "md5": null,
           "sha256": null,
@@ -2744,6 +2772,13 @@
               "name": "Ubuntu Developers",
               "email": "ubuntu-devel-discuss@lists.ubuntu.com",
               "url": null
+            },
+            {
+              "type": null,
+              "role": "maintainer",
+              "name": "Matthias Klose",
+              "email": "doko@debian.org",
+              "url": null
             }
           ],
           "keywords": [
@@ -2751,7 +2786,7 @@
           ],
           "homepage_url": "http://tiswww.case.edu/php/chet/bash/bashtop.html",
           "download_url": null,
-          "size": null,
+          "size": 1695744,
           "sha1": null,
           "md5": null,
           "sha256": null,
@@ -2809,7 +2844,7 @@
           ],
           "homepage_url": "http://e2fsprogs.sourceforge.net",
           "download_url": null,
-          "size": null,
+          "size": 1547264,
           "sha1": null,
           "md5": null,
           "sha256": null,
@@ -2860,6 +2895,13 @@
               "name": "Ubuntu Developers",
               "email": "ubuntu-devel-discuss@lists.ubuntu.com",
               "url": null
+            },
+            {
+              "type": null,
+              "role": "maintainer",
+              "name": "Bdale Garbee",
+              "email": "bdale@gag.com",
+              "url": null
             }
           ],
           "keywords": [
@@ -2867,7 +2909,7 @@
           ],
           "homepage_url": "https://www.gnu.org/software/tar/",
           "download_url": null,
-          "size": null,
+          "size": 901120,
           "sha1": null,
           "md5": null,
           "sha256": null,

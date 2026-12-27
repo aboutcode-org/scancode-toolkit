@@ -652,7 +652,15 @@ def build_package_data(debian_data, datasource_id, package_type='deb', distro=No
 
     description = debian_data.get('description')
     homepage_url = debian_data.get('homepage')
-    size = debian_data.get('installed')
+    # Installed-Size is an estimate of the installed size in KiB
+    # See https://www.debian.org/doc/debian-policy/ch-controlfields.html#installed-size
+    size = None
+    installed_size = debian_data.get('installed-size')
+    if installed_size:
+        try:
+            size = int(installed_size) * 1024
+        except ValueError:
+            pass
 
     parties = []
 
@@ -662,7 +670,7 @@ def build_package_data(debian_data, datasource_id, package_type='deb', distro=No
         party = models.Party(role='maintainer', name=maintainer_name, email=maintainer_email)
         parties.append(party)
 
-    orig_maintainer = debian_data.get('original_maintainer')
+    orig_maintainer = debian_data.get('original-maintainer')
     if orig_maintainer:
         maintainer_name, maintainer_email = parse_maintainer_name_email(orig_maintainer)
         party = models.Party(role='maintainer', name=maintainer_name, email=maintainer_email)

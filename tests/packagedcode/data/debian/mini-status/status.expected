@@ -18,6 +18,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Niko Tyni",
+        "email": "ntyni@debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -25,7 +32,7 @@
     ],
     "homepage_url": "http://dev.perl.org/perl5/",
     "download_url": null,
-    "size": null,
+    "size": 7266304,
     "sha1": null,
     "md5": null,
     "sha256": null,
