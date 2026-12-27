@@ -728,6 +728,20 @@ parsers in scancode-toolkit during documentation builds.
      - ``java_osgi_manifest``
      - Java
      - https://docs.oracle.com/javase/tutorial/deployment/jar/manifestindex.html
+   * - Pixi pixi.lock lockfile
+     - ``*/pixi.lock``
+     - ``pixi``
+     - ``linux``, ``win``, ``mac``
+     - ``pixi_lock``
+     - Python
+     - https://pixi.sh/latest/reference/pixi_lock/
+   * - Pixi pixi.toml manifest
+     - ``*/pixi.toml``
+     - ``pixi``
+     - ``linux``, ``win``, ``mac``
+     - ``pixi_toml``
+     - Python
+     - https://pixi.sh/latest/reference/pixi_manifest/
    * - Dart pubspec lockfile
      - ``*pubspec.lock``
      - ``pubspec``

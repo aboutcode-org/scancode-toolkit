@@ -1,0 +1,43 @@
+version: 6
+environments:
+  default:
+    channels:
+    - url: https://conda.anaconda.org/conda-forge/
+    packages:
+      linux-64:
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.11.9-hab00c5b_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/numpy-1.26.4-py311h_0.conda
+      - pypi: https://files.pythonhosted.org/packages/ab/cd/requests-2.32.3-py3-none-any.whl
+      osx-arm64:
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.11.9-hab00c5b_0.conda
+packages:
+- conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.11.9-hab00c5b_0.conda
+  sha256: 1111111111111111111111111111111111111111111111111111111111111111
+  md5: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  depends:
+  - libffi >=3.4
+  - openssl >=3.2
+  license: PSF-2.0
+  license_family: PSF
+  size: 12345678
+- conda: https://conda.anaconda.org/conda-forge/noarch/numpy-1.26.4-py311h_0.conda
+  sha256: 2222222222222222222222222222222222222222222222222222222222222222
+  depends:
+  - python >=3.11
+  license: BSD-3-Clause
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.11.9-hab00c5b_0.conda
+  sha256: 3333333333333333333333333333333333333333333333333333333333333333
+  license: PSF-2.0
+- pypi: https://files.pythonhosted.org/packages/ab/cd/requests-2.32.3-py3-none-any.whl
+  name: requests
+  version: 2.32.3
+  sha256: 4444444444444444444444444444444444444444444444444444444444444444
+  requires_dist:
+  - urllib3>=1.21.1
+  - certifi>=2017.4.17
+  requires_python: '>=3.8'
+- pypi: git+https://github.com/mkdocs/mkdocs#0123456789abcdef0123456789abcdef01234567
+  name: mkdocs
+  version: 1.6.0
+  requires_dist:
+  - click>=7.0

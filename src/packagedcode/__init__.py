@@ -33,6 +33,7 @@ from packagedcode import npm
 from packagedcode import nuget
 from packagedcode import opam
 from packagedcode import phpcomposer
+from packagedcode import pixi
 from packagedcode import pubspec
 from packagedcode import pypi
 from packagedcode import readme
@@ -164,6 +165,9 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
 
     phpcomposer.PhpComposerJsonHandler,
     phpcomposer.PhpComposerLockHandler,
+
+    pixi.PixiTomlHandler,
+    pixi.PixiLockHandler,
 
     pubspec.DartPubspecYamlHandler,
     pubspec.DartPubspecLockHandler,
