@@ -390,6 +390,21 @@ parsers in scancode-toolkit during documentation builds.
      - ``debian_source_metadata_tarball``
      - None
      - https://manpages.debian.org/unstable/dpkg-dev/deb.5.en.html
+   * - Deno deno.json manifest
+     - ``*/deno.json``
+       ``*/deno.jsonc``
+     - ``deno``
+     - ``linux``, ``win``, ``mac``
+     - ``deno_json``
+     - TypeScript
+     - https://docs.deno.com/runtime/fundamentals/configuration/
+   * - Deno deno.lock lockfile
+     - ``*/deno.lock``
+     - ``deno``
+     - ``linux``, ``win``, ``mac``
+     - ``deno_lock``
+     - TypeScript
+     - https://docs.deno.com/runtime/fundamentals/configuration/
    * - macOS disk image file
      - ``*.dmg``
        ``*.sparseimage``
