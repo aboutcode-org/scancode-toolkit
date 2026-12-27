@@ -1162,7 +1162,7 @@ class PipInspectDeplockHandler(models.DatafileHandler):
     @classmethod
     def parse(cls, location, package_only=False):
 
-        with open(location) as f:
+        with open(location, encoding="utf-8") as f:
             content = f.read()
 
         data = json.loads(content)

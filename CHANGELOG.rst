@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Read pip-inspect.deplock files as UTF-8 to preserve non-ASCII characters on Windows.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5710
+
 v33.0.0 - 2026-10-30
 ------------------------
 
