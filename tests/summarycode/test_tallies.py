@@ -18,6 +18,57 @@ from scancode.cli_test_utils import check_json_scan
 from scancode.cli_test_utils import check_jsonlines_scan
 from scancode.cli_test_utils import run_scan_click
 from scancode_config import REGEN_TEST_FIXTURES
+from summarycode.tallies import language_tallies
+from summarycode.tallies import license_tallies
+
+
+class FakeResource:
+    def __init__(
+        self,
+        is_file=True,
+        license_detections=None,
+        package_data=None,
+        programming_language=None,
+        extra_data=None,
+    ):
+        self.is_file = is_file
+        self.license_detections = license_detections or []
+        self.license_clues = []
+        self.package_data = package_data or []
+        self.programming_language = programming_language
+        self.extra_data = extra_data if extra_data is not None else {}
+        self.tallies = {}
+
+
+def test_license_tallies_include_package_license_detections():
+    resource = FakeResource(
+        license_detections=[{'license_expression': 'mit'}],
+        package_data=[
+            {
+                'license_detections': [
+                    {'license_expression': 'apache-2.0'},
+                ],
+            },
+        ],
+    )
+
+    assert license_tallies(resource, []) == [
+        {'value': 'apache-2.0', 'count': 1},
+        {'value': 'mit', 'count': 1},
+    ]
+
+
+def test_language_tallies_preserve_no_language_file_count():
+    python_file = FakeResource(programming_language='Python')
+    no_language_file = FakeResource(programming_language=None)
+    language_tallies(python_file, [])
+    language_tallies(no_language_file, [])
+    root = FakeResource(is_file=False)
+
+    assert language_tallies(root, [python_file, no_language_file]) == [
+        {'value': None, 'count': 1},
+        {'value': 'Python', 'count': 1},
+    ]
 
 
 pytestmark = pytest.mark.scanslow

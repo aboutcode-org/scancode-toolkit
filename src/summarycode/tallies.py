@@ -172,12 +172,11 @@ def license_tallies(resource, children, keep_details=False):
 
     package_license_detections = []
     PACKAGE_DATA = 'package_data'
-    package_data = getattr(resource, PACKAGE_DATA, [])
-    if package_data:
+    for package in getattr(resource, PACKAGE_DATA, []) or []:
         package_license_detections.extend(
             [
                 detection
-                for detection in getattr(package_data, LIC_DET, [])
+                for detection in package.get(LIC_DET, []) or []
                 if detection
             ]
         )
@@ -238,9 +237,8 @@ def language_tallies(resource, children, keep_details=False):
         child_tallies = get_resource_tallies(child, key=PROG_LANG, as_attribute=keep_details) or []
         for child_tally in child_tallies:
             child_sum_val = child_tally.get('value')
-            if child_sum_val:
-                values = [child_sum_val] * child_tally['count']
-                languages.extend(values)
+            values = [child_sum_val] * child_tally['count']
+            languages.extend(values)
 
     # summarize proper
     languages_counter = tally_languages(languages)

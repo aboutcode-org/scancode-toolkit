@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Fix tallies dropping package license detections and files with no detected
+  programming language from parent tallies.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5725
+
 v33.0.0 - 2026-10-30
 ------------------------
 
