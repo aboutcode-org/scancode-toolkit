@@ -1,0 +1,47 @@
+[workspace]
+name = "example-project"
+version = "0.1.0"
+description = "An example Pixi project"
+authors = ["Jane Doe <jane@example.com>", "John Smith"]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+license = "MIT"
+homepage = "https://example.com/example-project"
+
+[dependencies]
+python = ">=3.11,<3.12"
+numpy = { version = ">=1.26", channel = "conda-forge", build = "py311h_0" }
+pip = "*"
+
+[pypi-dependencies]
+requests = ">=2.31"
+httpx = { version = "==0.27.0", extras = ["http2"] }
+local-tool = { path = "./tools/local-tool", editable = true }
+
+[target.linux-64.dependencies]
+gcc = ">=12"
+
+[feature.test.dependencies]
+pytest = "==8.2.0"
+
+[feature.test.pypi-dependencies]
+coverage = { version = ">=7.5" }
+
+[environments.docs.pypi-dependencies]
+mkdocs = { git = "https://github.com/mkdocs/mkdocs" }
+
+[package]
+name = "example-package"
+version = "1.0.0"
+
+[package.build-dependencies]
+cmake = ">=3.28"
+
+[package.build-dependencies."if(linux)"]
+make = ">=4.4"
+
+[package.host-dependencies]
+openssl = ">=3.2"
+
+[package.run-dependencies]
+zlib = ">=1.3"

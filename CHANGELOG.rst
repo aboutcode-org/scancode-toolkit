@@ -4,6 +4,12 @@ Changelog
 Next release
 --------------
 
+- Add support for Pixi ``pixi.toml`` manifests and ``pixi.lock``
+  lockfiles, reporting conda and PyPI dependencies with their
+  declared requirements and resolved versions, builds, channels
+  and checksums.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5123
+
 v33.0.0 - 2026-10-30
 ------------------------
 

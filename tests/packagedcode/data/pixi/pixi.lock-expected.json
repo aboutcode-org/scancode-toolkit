@@ -1,0 +1,177 @@
+[
+  {
+    "type": "pixi",
+    "namespace": null,
+    "name": null,
+    "version": null,
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "Python",
+    "description": null,
+    "release_date": null,
+    "parties": [],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": true,
+    "is_virtual": false,
+    "extra_data": {
+      "lockfile_version": "6",
+      "environments": [
+        "default"
+      ]
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:conda/python@3.11.9?build=hab00c5b_0&channel=conda-forge&subdir=linux-64",
+        "extracted_requirement": "3.11.9",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "conda",
+          "name": "python",
+          "version": "3.11.9",
+          "download_url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.11.9-hab00c5b_0.conda",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "md5": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size": "12345678",
+          "extracted_license_statement": "PSF-2.0"
+        },
+        "extra_data": {
+          "channel_url": "https://conda.anaconda.org/conda-forge",
+          "depends": [
+            "libffi >=3.4",
+            "openssl >=3.2"
+          ],
+          "license_family": "PSF",
+          "environments": [
+            "default"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:conda/numpy@1.26.4?build=py311h_0&channel=conda-forge&subdir=noarch",
+        "extracted_requirement": "1.26.4",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "conda",
+          "name": "numpy",
+          "version": "1.26.4",
+          "download_url": "https://conda.anaconda.org/conda-forge/noarch/numpy-1.26.4-py311h_0.conda",
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "extracted_license_statement": "BSD-3-Clause"
+        },
+        "extra_data": {
+          "channel_url": "https://conda.anaconda.org/conda-forge",
+          "depends": [
+            "python >=3.11"
+          ],
+          "environments": [
+            "default"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:conda/python@3.11.9?build=hab00c5b_0&channel=conda-forge&subdir=osx-arm64",
+        "extracted_requirement": "3.11.9",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "conda",
+          "name": "python",
+          "version": "3.11.9",
+          "download_url": "https://conda.anaconda.org/conda-forge/osx-arm64/python-3.11.9-hab00c5b_0.conda",
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "extracted_license_statement": "PSF-2.0"
+        },
+        "extra_data": {
+          "channel_url": "https://conda.anaconda.org/conda-forge",
+          "environments": [
+            "default"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:pypi/requests@2.32.3",
+        "extracted_requirement": "2.32.3",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "pypi",
+          "name": "requests",
+          "version": "2.32.3",
+          "download_url": "https://files.pythonhosted.org/packages/ab/cd/requests-2.32.3-py3-none-any.whl",
+          "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        "extra_data": {
+          "requires_dist": [
+            "urllib3>=1.21.1",
+            "certifi>=2017.4.17"
+          ],
+          "requires_python": ">=3.8",
+          "environments": [
+            "default"
+          ]
+        }
+      },
+      {
+        "purl": "pkg:pypi/mkdocs@1.6.0",
+        "extracted_requirement": "1.6.0",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": false,
+        "resolved_package": {
+          "type": "pypi",
+          "name": "mkdocs",
+          "version": "1.6.0"
+        },
+        "extra_data": {
+          "source_url": "git+https://github.com/mkdocs/mkdocs#0123456789abcdef0123456789abcdef01234567",
+          "requires_dist": [
+            "click>=7.0"
+          ]
+        }
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "pixi_lock",
+    "purl": null
+  }
+]
