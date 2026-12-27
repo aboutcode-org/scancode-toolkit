@@ -179,6 +179,26 @@ def validate_depth(ctx, param, value):
     return value
 
 
+def validate_processes(ctx, param, value):
+    if value < -1:
+        raise click.BadParameter("processes needs to be an integer greater than or equal to -1")
+    return value
+
+
+def validate_timeout(ctx, param, value):
+    if not (value >= 0):
+        raise click.BadParameter("timeout needs to be a non-negative number")
+    return value
+
+
+def validate_max_in_memory(ctx, param, value):
+    if value < -1:
+        raise click.BadParameter(
+            "max-in-memory needs to be an integer greater than or equal to -1"
+        )
+    return value
+
+
 def validate_input_path(ctx, param, value):
     """
     Validate a ``value`` list of inputs path strings
@@ -263,6 +283,7 @@ def default_processes():
     type=int,
     default=default_processes(),
     metavar='INT',
+    callback=validate_processes,
     help='Set the number of parallel processes to use. '
          'Disable parallel processing if 0. Also disable threading if -1. [default: (number of CPUs)-1]',
     help_group=cliutils.CORE_GROUP, sort_order=10, cls=PluggableCommandLineOption)
@@ -271,6 +292,7 @@ def default_processes():
     type=float,
     default=DEFAULT_TIMEOUT,
     metavar='<seconds>',
+    callback=validate_timeout,
     help='Stop an unfinished file scan after a timeout in seconds. '
          f'[default: {DEFAULT_TIMEOUT} seconds]',
     help_group=cliutils.CORE_GROUP, sort_order=10, cls=PluggableCommandLineOption)
@@ -307,6 +329,7 @@ def default_processes():
     type=int,
     default=10000,
     show_default=True,
+    callback=validate_max_in_memory,
     help='Maximum number of files and directories scan details kept in memory '
          'during a scan. Additional files and directories scan details above this '
          'number are cached on-disk rather than in memory. '

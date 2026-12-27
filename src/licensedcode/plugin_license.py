@@ -12,6 +12,7 @@ import os
 from functools import partial
 
 import attr
+import click
 from commoncode.cliutils import PluggableCommandLineOption
 from commoncode.cliutils import SCAN_GROUP
 from commoncode.cliutils import SCAN_OPTIONS_GROUP
@@ -47,6 +48,12 @@ if TRACE or TRACE_REFERENCE:
 
     def logger_debug(*args):
         return logger.debug(' '.join(isinstance(a, str) and a or repr(a) for a in args))
+
+
+def validate_license_score(ctx, param, value):
+    if not (0 <= value <= 100):
+        raise click.BadParameter("license-score needs to be an integer between 0 and 100")
+    return value
 
 
 @scan_impl
@@ -93,6 +100,7 @@ class LicenseScanner(ScanPlugin):
             type=int,
             default=0,
             show_default=True,
+            callback=validate_license_score,
             required_options=['license'],
             help='Do not return license matches with a score lower than this score. '
                  'A number between 0 and 100.',
