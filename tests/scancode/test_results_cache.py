@@ -102,3 +102,36 @@ class TestResultsCache(FileDrivenTesting):
         )
         assert result == {}
 
+    def test_compute_results_cache_index_with_scan_options(self):
+        test_file_loc = self.get_test_loc('results_cache/package.json')
+        index_no_options = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+        )
+        index_empty_options = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options={},
+        )
+        assert index_no_options == index_empty_options == self.test_results_cache_index
+
+        index_without_text = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options={'license': True, 'license_text': False},
+        )
+        index_with_text = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options={'license': True, 'license_text': True},
+        )
+        assert index_without_text != index_with_text
+        assert index_without_text != index_no_options
+
+        index_reordered = results_cache.compute_results_cache_index(
+            location=test_file_loc,
+            filename='package.json',
+            scan_options={'license_text': True, 'license': True},
+        )
+        assert index_with_text == index_reordered
+
