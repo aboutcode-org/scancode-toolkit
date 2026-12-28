@@ -149,6 +149,33 @@ def remove_quotes(string):
         return string
 
 
+def parse_string_dependency(value):
+    """
+    Return a mapping of ``namespace``, ``name``, ``version`` and ``qualifiers``
+    parsed from a Gradle string dependency written in the form
+    ``group:name:version[:classifier][@extension]``.
+
+    See https://docs.gradle.org/current/dsl/org.gradle.api.artifacts.dsl.DependencyHandler.html
+    """
+    coordinate, _, extension = value.partition('@')
+    parts = coordinate.split(':')
+    dependency = {}
+    qualifiers = {}
+    if len(parts) > 0 and parts[0]:
+        dependency['namespace'] = parts[0]
+    if len(parts) > 1:
+        dependency['name'] = parts[1]
+    if len(parts) > 2 and parts[2]:
+        dependency['version'] = parts[2]
+    if len(parts) > 3 and parts[3]:
+        qualifiers['classifier'] = parts[3]
+    if extension:
+        qualifiers['type'] = extension
+    if qualifiers:
+        dependency['qualifiers'] = qualifiers
+    return dependency
+
+
 def get_dependencies_from_parse_tree(parse_tree):
     """
     Yield dependency mappings from a Pygmars parse tree.
@@ -242,25 +269,7 @@ def get_dependencies_from_parse_tree(parse_tree):
                         value = child_node.value
                         value = remove_quotes(value)
 
-                        namespace = ''
-                        name = ''
-                        version = ''
-                        split_value = value.split(':')
-                        split_value_length = len(split_value)
-                        if split_value_length == 4:
-                            # We are assuming `value` is in the form of "namespace:name:version:module"
-                            # We are currently not reporting down to the module level
-                            namespace, name, version, _ = split_value
-                        if split_value_length == 3:
-                            # We are assuming `value` is in the form of "namespace:name:version"
-                            namespace, name, version = split_value
-                        if split_value_length == 2:
-                            # We are assuming `value` is in the form of "namespace:name"
-                            namespace, name = split_value
-
-                        dependency['namespace'] = namespace
-                        dependency['name'] = name
-                        dependency['version'] = version
+                        dependency.update(parse_string_dependency(value))
                 yield dependency
 
             if tree_node.label == 'DEPENDENCY-3':
@@ -276,20 +285,9 @@ def get_dependencies_from_parse_tree(parse_tree):
                         value = child_node.value
                         value = remove_quotes(value)
 
-                        # We are assuming `value` is in the form of "namespace:name:version"
-                        split_dependency_string = value.split(':')
                         if TRACE:
-                            logger_debug('DEPENDENCY-3: is_literal_string: value', value, 'split_dependency_string:', split_dependency_string)
-                        length = len(split_dependency_string)
-                        if length == 3:
-                            namespace, name, version = split_dependency_string
-                            dependency['namespace'] = namespace
-                            dependency['name'] = name
-                            dependency['version'] = version
-                        elif length == 2:
-                            namespace, name = split_dependency_string
-                            dependency['namespace'] = namespace
-                            dependency['name'] = name
+                            logger_debug('DEPENDENCY-3: is_literal_string: value', value)
+                        dependency.update(parse_string_dependency(value))
 
                 yield dependency
 
@@ -341,6 +339,7 @@ def build_package(cls, dependencies, package_only=False):
 
         namespace = dependency.get('namespace', '')
         version = dependency.get('version', '')
+        qualifiers = dependency.get('qualifiers')
         scope = dependency.get('scope', '')
         is_runtime = True
         is_optional = False
@@ -354,7 +353,8 @@ def build_package(cls, dependencies, package_only=False):
                     type=cls.default_package_type,
                     namespace=namespace,
                     name=name,
-                    version=version
+                    version=version,
+                    qualifiers=qualifiers,
                 ).to_string(),
                 scope=scope,
                 extracted_requirement=version,
