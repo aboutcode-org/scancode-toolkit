@@ -1,0 +1,18 @@
+pkgbase = toolkit
+	pkgdesc = A split package
+	pkgver = 0.9.0
+	pkgrel = 1
+	url = https://example.com/toolkit
+	arch = any
+	license = custom
+	makedepends = cmake
+	depends = openssl
+
+pkgname = toolkit-core
+	pkgdesc = Core of the toolkit
+	depends = openssl
+	depends = libffi
+	depends_x86_64 = lib32-glibc
+
+pkgname = toolkit-extras
+	depends = toolkit-core
