@@ -28,6 +28,7 @@
     ],
     "homepage_url": "https://clap.rs/",
     "download_url": null,
+    "documentation_url": "https://docs.rs/clap/",
     "size": null,
     "sha1": null,
     "md5": null,
@@ -73,9 +74,7 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {
-      "documentation_url": "https://docs.rs/clap/"
-    },
+    "extra_data": {},
     "dependencies": [
       {
         "purl": "pkg:cargo/bitflags",

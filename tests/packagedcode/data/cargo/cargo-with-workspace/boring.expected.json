@@ -21,6 +21,7 @@
       ],
       "homepage_url": null,
       "download_url": null,
+      "documentation_url": "https://docs.rs/boring",
       "size": null,
       "sha1": null,
       "md5": null,
@@ -66,7 +67,6 @@
       "is_private": false,
       "is_virtual": false,
       "extra_data": {
-        "documentation_url": "https://docs.rs/boring",
         "rust_edition": "2021"
       },
       "repository_homepage_url": "https://crates.io/crates/boring",
@@ -98,6 +98,7 @@
       ],
       "homepage_url": null,
       "download_url": null,
+      "documentation_url": "https://docs.rs/boring-sys",
       "size": null,
       "sha1": null,
       "md5": null,
@@ -143,7 +144,6 @@
       "is_private": false,
       "is_virtual": false,
       "extra_data": {
-        "documentation_url": "https://docs.rs/boring-sys",
         "rust_edition": "2021"
       },
       "repository_homepage_url": "https://crates.io/crates/boring-sys",
@@ -172,6 +172,7 @@
       "keywords": [],
       "homepage_url": "https://github.com/cloudflare/boring",
       "download_url": null,
+      "documentation_url": "https://docs.rs/tokio-boring",
       "size": null,
       "sha1": null,
       "md5": null,
@@ -217,7 +218,6 @@
       "is_private": false,
       "is_virtual": false,
       "extra_data": {
-        "documentation_url": "https://docs.rs/tokio-boring",
         "rust_edition": "2021"
       },
       "repository_homepage_url": "https://crates.io/crates/tokio-boring",
@@ -246,6 +246,7 @@
       "keywords": [],
       "homepage_url": null,
       "download_url": null,
+      "documentation_url": "https://docs.rs/hyper-boring",
       "size": null,
       "sha1": null,
       "md5": null,
@@ -291,7 +292,6 @@
       "is_private": false,
       "is_virtual": false,
       "extra_data": {
-        "documentation_url": "https://docs.rs/hyper-boring",
         "rust_edition": "2021"
       },
       "repository_homepage_url": "https://crates.io/crates/hyper-boring",
@@ -961,6 +961,7 @@
           ],
           "homepage_url": null,
           "download_url": null,
+          "documentation_url": "https://docs.rs/boring-sys",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -1007,7 +1008,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "https://docs.rs/boring-sys",
             "rust_edition": "2021"
           },
           "dependencies": [
@@ -1093,6 +1093,7 @@
           ],
           "homepage_url": null,
           "download_url": null,
+          "documentation_url": "https://docs.rs/boring",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -1139,7 +1140,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "https://docs.rs/boring",
             "rust_edition": "2021"
           },
           "dependencies": [
@@ -1258,6 +1258,7 @@
           "keywords": [],
           "homepage_url": null,
           "download_url": null,
+          "documentation_url": "https://docs.rs/hyper-boring",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -1304,7 +1305,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "https://docs.rs/hyper-boring",
             "rust_edition": "2021"
           },
           "dependencies": [
@@ -1505,6 +1505,7 @@
           "keywords": [],
           "homepage_url": "https://github.com/cloudflare/boring",
           "download_url": null,
+          "documentation_url": "https://docs.rs/tokio-boring",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -1551,7 +1552,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "https://docs.rs/tokio-boring",
             "rust_edition": "2021"
           },
           "dependencies": [
