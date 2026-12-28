@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Generate package-only SPDX output when the ``sha1`` key is missing, and raise
+  an error when non-empty files have a null or empty ``sha1`` value.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3453
+
 v33.0.0 - 2026-10-30
 ------------------------
 
@@ -713,10 +717,6 @@ This is a minor bugfix release with the following updates:
   Reference: https://github.com/nexB/scancode-toolkit/issues/3421
 
 - Updated github actions, for more details see https://github.com/nexB/skeleton/issues/75
-
-- Generate package-only SPDX output when the sha1 key is missing, and raise
-  an error when non-empty files have a null sha1 value
-  https://github.com/aboutcode-org/scancode-toolkit/issues/3453
 
 v32.0.2 - 2023-05-26
 ---------------------
