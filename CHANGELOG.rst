@@ -4,6 +4,12 @@ Changelog
 Next release
 --------------
 
+- Include pinned top-level dependencies as components in the CycloneDX output,
+  and the direct pinned dependencies of a package in its ``dependencies``.
+  Before, a scan with dependencies but no package (such as a lone
+  ``requirements.txt``) had an empty CycloneDX output.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3878
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 

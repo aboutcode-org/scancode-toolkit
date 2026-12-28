@@ -1,0 +1,7 @@
+[project]
+name = "example-app"
+version = "0.1.0"
+dependencies = [
+    "jinja2==2.10",
+    "markupsafe>=1.0",
+]
