@@ -339,6 +339,12 @@ class TestPyprojectTomlFileHandler(PackageTester):
         expected_loc = self.get_test_loc('pypi/pyproject-toml/standard/attrs-pyproject.toml-expected.json')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_pyproject_toml_with_utf8_bom(self):
+        test_file = self.get_test_loc('pypi/pyproject-toml/standard/bom/pyproject.toml')
+        package = pypi.PyprojectTomlHandler.parse(test_file)
+        expected_loc = self.get_test_loc('pypi/pyproject-toml/standard/attrs-pyproject.toml-expected.json')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_pyproject_toml_standard_apache_airflow(self):
         test_file = self.get_test_loc('pypi/pyproject-toml/standard/apache-airflow/pyproject.toml')
         package = pypi.PyprojectTomlHandler.parse(test_file)

@@ -54,6 +54,13 @@ try:
 except ImportError:
     import tomllib
 
+
+def load_toml(location):
+    with open(location, 'rb') as fp:
+        data = fp.read()
+    return tomllib.loads(data.decode('utf-8-sig'))
+
+
 try:
     from zipfile import Path as ZipPath
 except ImportError:
@@ -472,8 +479,7 @@ class PyprojectTomlHandler(BaseExtractedPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            package_data = tomllib.load(fp)
+        package_data = load_toml(location)
         project_data = package_data.get("project")
         if not project_data:
             return
@@ -657,8 +663,7 @@ class PoetryPyprojectTomlHandler(BasePoetryPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         tool_data = toml_data.get('tool')
         if not tool_data:
@@ -736,8 +741,7 @@ class PoetryLockHandler(BasePoetryPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         packages = toml_data.get('package')
         if not packages:
@@ -948,8 +952,7 @@ class UvPyprojectTomlHandler(BaseUvPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         project_data = toml_data.get("project")
         if not project_data:
@@ -1015,8 +1018,7 @@ class UvLockHandler(BaseUvPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         packages = toml_data.get('package')
         if not packages:
