@@ -32,6 +32,7 @@
           ],
           "homepage_url": null,
           "download_url": null,
+          "documentation_url": "https://docs.rs/constant_time_eq",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -78,7 +79,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "https://docs.rs/constant_time_eq",
             "rust_version": "1.85.0",
             "rust_edition": "2024"
           },

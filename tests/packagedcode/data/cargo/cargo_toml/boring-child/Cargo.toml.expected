@@ -38,6 +38,7 @@
     ],
     "homepage_url": null,
     "download_url": null,
+    "documentation_url": "https://docs.rs/boring-sys",
     "size": null,
     "sha1": null,
     "md5": null,
@@ -86,8 +87,7 @@
     "extra_data": {
       "version": "workspace",
       "repository": "workspace",
-      "edition": "workspace",
-      "documentation_url": "https://docs.rs/boring-sys"
+      "edition": "workspace"
     },
     "dependencies": [
       {

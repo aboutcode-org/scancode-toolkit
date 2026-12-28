@@ -587,6 +587,7 @@
           "keywords": [],
           "homepage_url": "http://johnzon.apache.org/johnzon-jsonb",
           "download_url": null,
+          "documentation_url": "http://johnzon.apache.org/",
           "size": null,
           "sha1": null,
           "md5": null,
@@ -633,7 +634,6 @@
           "is_private": false,
           "is_virtual": false,
           "extra_data": {
-            "documentation_url": "http://johnzon.apache.org/",
             "pname": "Johnzon :: JSON-B Implementation"
           },
           "dependencies": [],

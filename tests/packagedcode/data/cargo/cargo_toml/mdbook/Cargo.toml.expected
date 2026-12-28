@@ -40,6 +40,7 @@
     ],
     "homepage_url": null,
     "download_url": null,
+    "documentation_url": "http://rust-lang-nursery.github.io/mdBook/index.html",
     "size": null,
     "sha1": null,
     "md5": null,
@@ -85,9 +86,7 @@
     "file_references": [],
     "is_private": false,
     "is_virtual": false,
-    "extra_data": {
-      "documentation_url": "http://rust-lang-nursery.github.io/mdBook/index.html"
-    },
+    "extra_data": {},
     "dependencies": [
       {
         "purl": "pkg:cargo/clap",

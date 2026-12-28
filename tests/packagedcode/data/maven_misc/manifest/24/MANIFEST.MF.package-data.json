@@ -16,8 +16,8 @@
   ],
   "vcs_url": null,
   "code_view_url": null,
+  "documentation_url": "http://www.oracle.com",
   "extra_data": {
-    "documentation_url": "http://www.oracle.com",
     "pname": "com.sun.mail.mailapi"
   }
 }

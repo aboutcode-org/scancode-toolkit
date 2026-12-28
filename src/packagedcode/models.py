@@ -582,6 +582,11 @@ class PackageData(IdentifiablePackageData):
     download_url = String(
         label='Download URL',
         help='A direct download URL.')
+
+    documentation_url = String(
+        label='Documentation URL',
+        help='A URL to the documentation for this package, if available '
+             'in its manifest or metadata.')
     
     size = Integer(
         default=None,
@@ -879,6 +884,23 @@ class PackageData(IdentifiablePackageData):
 
     def to_dict(self, with_details=True, **kwargs):
         mapping = super().to_dict(with_details=with_details, **kwargs)
+        # Only serialize documentation_url when a parser actually
+        # provides one. This keeps the output of the many parsers
+        # that do not provide a documentation URL unchanged.
+        # Nested packages (e.g. a dependency resolved_package) are
+        # serialized by attrs.asdict and bypass this method, so the
+        # cleanup is applied recursively.
+        def _strip_empty_documentation_url(node):
+            if isinstance(node, dict):
+                if not node.get('documentation_url'):
+                    node.pop('documentation_url', None)
+                for value in node.values():
+                    _strip_empty_documentation_url(value)
+            elif isinstance(node, list):
+                for item in node:
+                    _strip_empty_documentation_url(item)
+
+        _strip_empty_documentation_url(mapping)
         if not with_details:
             # these are not used in the Package subclass
             mapping.pop('file_references', None)
