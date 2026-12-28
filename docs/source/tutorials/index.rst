@@ -11,3 +11,4 @@
    configuring-scan-output-formats
    configuring-scan-detection
    adding-a-post-scan-plugin
+   cicd-integration
