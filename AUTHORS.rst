@@ -28,6 +28,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Dan Kegel @dankegel
 - Dennis Clark @DennisClark
 - Divyansh Sharma @Divyansh2512
+- Druva Teja C @Druva-Teja03
 - Duncan Howe @Duncan-Howe
 - Felix Kauselmann @selmf
 - François Granade @farialima
