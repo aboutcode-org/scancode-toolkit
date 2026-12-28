@@ -419,8 +419,11 @@ Comparing different ``json`` output formats
 
         Writing file-level SPDX requires the ``--info`` option so that each file has a SHA1
         checksum. SPDX 2.x requires exactly one SHA1 checksum per file and does not allow
-        empty or missing checksums. If ``--info`` is not enabled, ScanCode will report an
-        error listing the affected files.
+        empty or missing checksums. If ``--info`` is not enabled, ScanCode writes a
+        package-only SPDX document with ``FilesAnalyzed: false``, omitting file-level
+        information and the package verification code. If ``sha1`` data is present (for
+        example with ``--info`` or ``--from-json``) but any non-empty file has an empty or
+        missing SHA1 value, ScanCode raises an error listing the affected files.
 
     `SPDX <https://spdx.org/>`_ stands for "Software Package and Data Exchange" and is an open standard
     for communicating software bill of material information (including components, licenses,
