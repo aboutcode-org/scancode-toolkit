@@ -53,7 +53,7 @@ from multiprocessing import TimeoutError
 
 
 
-class ScanCodeTimeoutError(Exception):
+class ScanCodeTimeoutError(TimeoutError):
     pass
 
 
