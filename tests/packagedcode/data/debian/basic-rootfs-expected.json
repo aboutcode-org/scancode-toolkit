@@ -19,6 +19,13 @@
           "name": "Ubuntu Developers",
           "email": "ubuntu-devel-discuss@lists.ubuntu.com",
           "url": null
+        },
+        {
+          "type": null,
+          "role": "maintainer",
+          "name": "Craig Small",
+          "email": "csmall@debian.org",
+          "url": null
         }
       ],
       "keywords": [
@@ -26,7 +33,7 @@
       ],
       "homepage_url": "https://invisible-island.net/ncurses/",
       "download_url": null,
-      "size": null,
+      "size": 289792,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -214,6 +221,13 @@
           "name": "Ubuntu Developers",
           "email": "ubuntu-devel-discuss@lists.ubuntu.com",
           "url": null
+        },
+        {
+          "type": null,
+          "role": "maintainer",
+          "name": "Andrew Ayer",
+          "email": "agwa@andrewayer.name",
+          "url": null
         }
       ],
       "keywords": [
@@ -221,7 +235,7 @@
       ],
       "homepage_url": "http://libndp.org",
       "download_url": null,
-      "size": null,
+      "size": 41984,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -859,6 +873,13 @@
               "name": "Ubuntu Developers",
               "email": "ubuntu-devel-discuss@lists.ubuntu.com",
               "url": null
+            },
+            {
+              "type": null,
+              "role": "maintainer",
+              "name": "Craig Small",
+              "email": "csmall@debian.org",
+              "url": null
             }
           ],
           "keywords": [
@@ -866,7 +887,7 @@
           ],
           "homepage_url": "https://invisible-island.net/ncurses/",
           "download_url": null,
-          "size": null,
+          "size": 289792,
           "sha1": null,
           "md5": null,
           "sha256": null,
@@ -919,6 +940,13 @@
               "name": "Ubuntu Developers",
               "email": "ubuntu-devel-discuss@lists.ubuntu.com",
               "url": null
+            },
+            {
+              "type": null,
+              "role": "maintainer",
+              "name": "Andrew Ayer",
+              "email": "agwa@andrewayer.name",
+              "url": null
             }
           ],
           "keywords": [
@@ -926,7 +954,7 @@
           ],
           "homepage_url": "http://libndp.org",
           "download_url": null,
-          "size": null,
+          "size": 41984,
           "sha1": null,
           "md5": null,
           "sha256": null,

@@ -18,6 +18,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Craig Small",
+        "email": "csmall@debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -25,7 +32,7 @@
     ],
     "homepage_url": "https://invisible-island.net/ncurses/",
     "download_url": null,
-    "size": null,
+    "size": 289792,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -78,6 +85,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Theodore Y. Ts'o",
+        "email": "tytso@mit.edu",
+        "url": null
       }
     ],
     "keywords": [
@@ -85,7 +99,7 @@
     ],
     "homepage_url": "http://e2fsprogs.sourceforge.net",
     "download_url": null,
-    "size": null,
+    "size": 89088,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -138,6 +152,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "APT Development Team",
+        "email": "deity@lists.debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -145,7 +166,7 @@
     ],
     "homepage_url": null,
     "download_url": null,
-    "size": null,
+    "size": 3214336,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -198,6 +219,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Laurent Bigonville",
+        "email": "bigon@debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -205,7 +233,7 @@
     ],
     "homepage_url": "https://people.redhat.com/sgrubb/audit/",
     "download_url": null,
-    "size": null,
+    "size": 150528,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -258,6 +286,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Niko Tyni",
+        "email": "ntyni@debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -265,7 +300,7 @@
     ],
     "homepage_url": "http://dev.perl.org/perl5/",
     "download_url": null,
-    "size": null,
+    "size": 8013824,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -316,6 +351,13 @@
         "name": "Ubuntu Developers",
         "email": "ubuntu-devel-discuss@lists.ubuntu.com",
         "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Debian systemd Maintainers",
+        "email": "pkg-systemd-maintainers@lists.alioth.debian.org",
+        "url": null
       }
     ],
     "keywords": [
@@ -323,7 +365,7 @@
     ],
     "homepage_url": "https://www.freedesktop.org/wiki/Software/systemd",
     "download_url": null,
-    "size": null,
+    "size": 232448,
     "sha1": null,
     "md5": null,
     "sha256": null,

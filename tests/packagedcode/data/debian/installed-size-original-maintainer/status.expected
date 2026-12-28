@@ -1,0 +1,65 @@
+[
+  {
+    "type": "deb",
+    "namespace": "ubuntu",
+    "name": "hello",
+    "version": "2.10-2ubuntu2",
+    "qualifiers": {
+      "arch": "amd64"
+    },
+    "subpath": null,
+    "primary_language": null,
+    "description": "example package based on GNU hello",
+    "release_date": null,
+    "parties": [
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Ubuntu Developers",
+        "email": "ubuntu-devel-discuss@lists.ubuntu.com",
+        "url": null
+      },
+      {
+        "type": null,
+        "role": "maintainer",
+        "name": "Santiago Vila",
+        "email": "sanvila@debian.org",
+        "url": null
+      }
+    ],
+    "keywords": [
+      "devel"
+    ],
+    "homepage_url": null,
+    "download_url": null,
+    "size": 286720,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {},
+    "dependencies": [],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "debian_installed_status_db",
+    "purl": "pkg:deb/ubuntu/hello@2.10-2ubuntu2?arch=amd64"
+  }
+]

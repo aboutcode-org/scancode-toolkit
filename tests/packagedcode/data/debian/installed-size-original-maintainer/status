@@ -1,0 +1,10 @@
+Package: hello
+Status: install ok installed
+Priority: optional
+Section: devel
+Installed-Size: 280
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.10-2ubuntu2
+Description: example package based on GNU hello
+Original-Maintainer: Santiago Vila <sanvila@debian.org>
