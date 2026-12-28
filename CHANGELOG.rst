@@ -13,6 +13,11 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Report Maven dependencies with the ``compile`` scope, which is the default, as
+  runtime dependencies, and as optional only when the POM says so with
+  ``<optional>true</optional>``. Before, all of them were reported with
+  ``is_runtime: false`` and ``is_optional: true``.
+
 
 v33.0.0 - 2026-10-30
 ------------------------

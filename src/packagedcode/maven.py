@@ -1087,8 +1087,9 @@ def get_dependencies(pom):
                 )
 
             # TODO: handle dependency management and pom type
-            is_runtime = scope in ('runtime', 'system', 'provided')
-            is_optional = bool(scope in ('test', 'compile',) or not drequired)
+            # compile dependencies are in all classpaths, including the runtime one
+            is_runtime = scope in ('compile', 'runtime', 'system', 'provided')
+            is_optional = bool(scope == 'test' or not drequired)
 
             dep_pack = models.DependentPackage(
                 purl=str(dpurl),
