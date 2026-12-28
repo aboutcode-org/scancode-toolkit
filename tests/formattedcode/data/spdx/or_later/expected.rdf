@@ -1,55 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF
   xmlns:spdx="http://spdx.org/rdf/terms#"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 >
-  <spdx:Package rdf:about="http://spdx.org/spdxdocs/or_later-e7e65448-2e32-4275-9b51-07a322b70f7a#SPDXRef-001">
-    <spdx:packageVerificationCode>
-      <spdx:PackageVerificationCode rdf:nodeID="N287dcc29e4924295b3315f1a350e72fa">
-        <spdx:packageVerificationCodeValue>3d10812af2cfe561f6de355e5176505123a0bf57</spdx:packageVerificationCodeValue>
-      </spdx:PackageVerificationCode>
-    </spdx:packageVerificationCode>
-    <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LGPL-2.1-or-later"/>
+  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/or_later-7b0f3a1b-865a-47f3-8cd8-ac73dc35e971#SPDXRef-DOCUMENT">
     <spdx:relationship>
-      <spdx:Relationship rdf:nodeID="N96adc486625c4d0ab1ba5abdac6a03b9">
+      <spdx:Relationship rdf:nodeID="N13ccc44696144143ad1645be9aa31d87">
+        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_describes"/>
         <spdx:relatedSpdxElement>
-          <spdx:File rdf:about="http://spdx.org/spdxdocs/or_later-e7e65448-2e32-4275-9b51-07a322b70f7a#SPDXRef-1">
-            <spdx:checksum>
-              <spdx:Checksum rdf:nodeID="Nd00af277172d4641b8e754b1758f24d6">
-                <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
-                <spdx:checksumValue>0c5bf934430394112921e7a1a8128176606d32ca</spdx:checksumValue>
-              </spdx:Checksum>
-            </spdx:checksum>
-            <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LGPL-2.1-or-later"/>
-            <spdx:fileName>./test.java</spdx:fileName>
+          <spdx:Package rdf:about="http://spdx.org/spdxdocs/or_later-7b0f3a1b-865a-47f3-8cd8-ac73dc35e971#SPDXRef-001">
+            <spdx:licenseInfoFromFiles rdf:resource="http://spdx.org/licenses/LGPL-2.1-or-later"/>
             <spdx:copyrightText>Copyright 2010, Red Hat, Inc. and individual contributors
 </spdx:copyrightText>
+            <spdx:packageVerificationCode>
+              <spdx:PackageVerificationCode rdf:nodeID="N5b20fcb3eb7143ee978b3b2fc13407fe">
+                <spdx:packageVerificationCodeValue>3d10812af2cfe561f6de355e5176505123a0bf57</spdx:packageVerificationCodeValue>
+              </spdx:PackageVerificationCode>
+            </spdx:packageVerificationCode>
+            <spdx:relationship>
+              <spdx:Relationship rdf:nodeID="Ndecbf59a5c2d46c79ecde425d2ac84d4">
+                <spdx:relatedSpdxElement>
+                  <spdx:File rdf:about="http://spdx.org/spdxdocs/or_later-7b0f3a1b-865a-47f3-8cd8-ac73dc35e971#SPDXRef-1">
+                    <spdx:licenseInfoInFile rdf:resource="http://spdx.org/licenses/LGPL-2.1-or-later"/>
+                    <spdx:checksum>
+                      <spdx:Checksum rdf:nodeID="N77bd8c5988284cc1b73db8ac662735fb">
+                        <spdx:checksumValue>0c5bf934430394112921e7a1a8128176606d32ca</spdx:checksumValue>
+                        <spdx:algorithm rdf:resource="http://spdx.org/rdf/terms#checksumAlgorithm_sha1"/>
+                      </spdx:Checksum>
+                    </spdx:checksum>
+                    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+                    <spdx:fileName>./test.java</spdx:fileName>
+                    <spdx:copyrightText>Copyright 2010, Red Hat, Inc. and individual contributors
+</spdx:copyrightText>
+                  </spdx:File>
+                </spdx:relatedSpdxElement>
+                <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
+              </spdx:Relationship>
+            </spdx:relationship>
+            <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
+            <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
+            <spdx:name>or_later</spdx:name>
             <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-          </spdx:File>
+          </spdx:Package>
         </spdx:relatedSpdxElement>
-        <spdx:relationshipType rdf:resource="http://spdx.org/rdf/terms#relationshipType_contains"/>
       </spdx:Relationship>
     </spdx:relationship>
-    <spdx:filesAnalyzed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</spdx:filesAnalyzed>
-    <spdx:licenseConcluded rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:name>or_later</spdx:name>
-    <spdx:downloadLocation rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:licenseDeclared rdf:resource="http://spdx.org/rdf/terms#noassertion"/>
-    <spdx:copyrightText>Copyright 2010, Red Hat, Inc. and individual contributors
-</spdx:copyrightText>
-  </spdx:Package>
-  <spdx:SpdxDocument rdf:about="http://spdx.org/spdxdocs/or_later-e7e65448-2e32-4275-9b51-07a322b70f7a#SPDXRef-DOCUMENT">
-    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
-    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
     <spdx:name>SPDX Document created by ScanCode Toolkit</spdx:name>
     <spdx:creationInfo>
-      <spdx:CreationInfo rdf:nodeID="N7cf6c177d49540acba15ae9a4c491952">
+      <spdx:CreationInfo rdf:nodeID="Nd75db5e0d54d4fbbb617b40b259dbb71">
+        <spdx:created>2026-12-23T03:07:49Z</spdx:created>
         <spdx:licenseListVersion>3.28</spdx:licenseListVersion>
         <spdx:creator>Tool: scancode-toolkit 33.0.0</spdx:creator>
-        <spdx:created>2026-12-03T09:54:04Z</spdx:created>
       </spdx:CreationInfo>
     </spdx:creationInfo>
+    <spdx:specVersion>SPDX-2.2</spdx:specVersion>
+    <spdx:dataLicense rdf:resource="http://spdx.org/licenses/CC0-1.0"/>
     <rdfs:comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney

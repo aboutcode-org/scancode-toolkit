@@ -9,7 +9,7 @@ ScanCode is a free software code scanning tool from nexB Inc. and others.
 Visit https://github.com/nexB/scancode-toolkit/ for support and download.
 SPDX License List: 3.28</comment>
 	<creationInfo>
-		<created>2026-12-03T09:53:55Z</created>
+		<created>2026-12-23T03:07:27Z</created>
 		<creators>Tool: scancode-toolkit 33.0.0</creators>
 		<licenseListVersion>3.28</licenseListVersion>
 	</creationInfo>
@@ -62,7 +62,7 @@ SPDX License List: 3.28</comment>
 	</hasExtractedLicensingInfos>
 	<name>SPDX Document created by ScanCode Toolkit</name>
 	<spdxVersion>SPDX-2.2</spdxVersion>
-	<documentNamespace>http://spdx.org/spdxdocs/unicode-35a33535-e2df-496c-998e-5abfb8f45ce9</documentNamespace>
+	<documentNamespace>http://spdx.org/spdxdocs/unicode-43ea1e56-6291-4fc8-86dd-81577c74312a</documentNamespace>
 	<packages>
 		<SPDXID>SPDXRef-001</SPDXID>
 		<copyrightText>Copyright (c) 2005 Agere Systems Inc.
@@ -90,6 +90,11 @@ Copyright (c) 2005 Agere Systems Inc.
 		<licenseConcluded>NOASSERTION</licenseConcluded>
 		<licenseInfoInFiles>LicenseRef-scancode-agere-bsd</licenseInfoInFiles>
 	</files>
+	<relationships>
+		<spdxElementId>SPDXRef-DOCUMENT</spdxElementId>
+		<relatedSpdxElement>SPDXRef-001</relatedSpdxElement>
+		<relationshipType>DESCRIBES</relationshipType>
+	</relationships>
 	<relationships>
 		<spdxElementId>SPDXRef-001</spdxElementId>
 		<relatedSpdxElement>SPDXRef-1</relatedSpdxElement>

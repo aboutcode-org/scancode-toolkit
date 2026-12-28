@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Add missing ``SPDXRef-DOCUMENT DESCRIBES SPDXRef-001`` relationship to SPDX
+  output documents.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5547
+
+
 v33.0.0 - 2026-10-30
 ------------------------
 
@@ -40,6 +45,7 @@ v33.0.0 - 2026-10-30
 
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
+
 
 v33.0.0rc1 - 2026-05-14
 ------------------------

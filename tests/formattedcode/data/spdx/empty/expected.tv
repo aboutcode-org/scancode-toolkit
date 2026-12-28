@@ -3,7 +3,7 @@ SPDXVersion: SPDX-2.2
 DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: SPDX Document created by ScanCode Toolkit
-DocumentNamespace: http://spdx.org/spdxdocs/scan-005ae0a1-5d85-4878-8b02-7931db8e2b07
+DocumentNamespace: http://spdx.org/spdxdocs/scan-153d7b02-c3b8-44a8-815a-f7000d86923c
 DocumentComment: <text>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
 ScanCode should be considered or used as legal advice. Consult an Attorney
@@ -15,7 +15,7 @@ SPDX License List: 3.28</text>
 ## Creation Information
 LicenseListVersion: 3.28
 Creator: Tool: scancode-toolkit 33.0.0
-Created: 2026-12-03T09:54:40Z
+Created: 2026-12-23T03:08:01Z
 
 ## Package Information
 PackageName: scan
@@ -28,4 +28,6 @@ PackageLicenseInfoFromFiles: NONE
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NONE
 
+## Relationships
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-001
 
