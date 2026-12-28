@@ -1260,7 +1260,15 @@ def run_scanners(
     scanners = []
     for plugin in plugins:
         func = plugin.get_scanner(**kwargs)
-        scanners.append(Scanner(name=plugin.name, function=func))
+        try:
+            default_func = plugin.get_scanner()
+        except TypeError:
+            default_func = None
+        cache_options = results_cache.get_scanner_cache_options(
+            scanner_func=func,
+            default_func=default_func,
+        )
+        scanners.append(Scanner(name=plugin.name, function=func, cache_options=cache_options))
 
     if TRACE_DEEP: logger_debug('run_scanners: scanners:', scanners)
     if not scanners:
@@ -1521,19 +1529,32 @@ def scan_resource(
     # and start returning values. The kill timeout is otherwise there
     # as a gatekeeper for runaway processes.
 
-    results_cache_index = ''
+    scanner_cache_indices = {}
     if use_cached_results and is_file:
-        # compute results_cache_index
+        # compute base file+filename index once and derive per-scanner cache keys
         filename = commoncode.fileutils.file_name(location)
-        results_cache_index = results_cache.compute_results_cache_index(location=location, filename=filename)
+        base_results_cache_index = results_cache.compute_results_cache_index(
+            location=location,
+            filename=filename,
+        )
 
         # update `results` with cached data or add scanner to scanners_to_run if no
         # cache data is available
         for scanner in scanners:
+            scan_options = (
+                scanner.cache_options
+                if scanner.cache_options is not None
+                else results_cache.get_scanner_cache_options(scanner.function)
+            )
+            scanner_cache_index = results_cache.scope_results_cache_index(
+                results_cache_index=base_results_cache_index,
+                scan_options=scan_options,
+            )
+            scanner_cache_indices[scanner.name] = scanner_cache_index
             # get resource_cache_data
             resource_cache_data = results_cache.get_results_cache_data(
-                results_cache_index=results_cache_index,
-                plugin_name=scanner.name
+                results_cache_index=scanner_cache_index,
+                plugin_name=scanner.name,
             )
             if resource_cache_data:
                 results.update(resource_cache_data)
@@ -1564,7 +1585,7 @@ def scan_resource(
                 results.update(values_mapping)
                 if use_cached_results and is_file:
                     results_cache.update_results_cache_data(
-                        results_cache_index=results_cache_index,
+                        results_cache_index=scanner_cache_indices[scanner.name],
                         plugin_name=scanner.name,
                         results=values_mapping,
                     )

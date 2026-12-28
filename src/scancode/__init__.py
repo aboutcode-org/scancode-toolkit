@@ -43,9 +43,8 @@ class ScancodeCliUsageError(ScancodeError, click.UsageError):
     """Exception for command line usage errors"""
 
 
-# Holds a scan plugin result "key and the corresponding function.
-# click.Parameter instance
-Scanner = namedtuple('Scanner', 'name function')
+# Holds a scan plugin result key, its scanner callable, and optional cache options.
+Scanner = namedtuple('Scanner', ('name', 'function', 'cache_options'), defaults=(None,))
 
 notice = '''Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
 OR CONDITIONS OF ANY KIND, either express or implied. No content created from
