@@ -100,6 +100,21 @@ class TestGemSpec(PackageTester):
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
 
+    def test_rubygems_gemspec_without_author_or_email(self):
+        gemspec_file = self.get_temp_file('demo.gemspec')
+        with open(gemspec_file, 'w') as f:
+            f.write(
+                'Gem::Specification.new do |s|\n'
+                '  s.name = "demo"\n'
+                '  s.version = "1.0.0"\n'
+                'end\n'
+            )
+        packages = list(rubygems.GemspecHandler.parse(gemspec_file))
+        assert len(packages) == 1
+        assert packages[0].name == 'demo'
+        assert packages[0].version == '1.0.0'
+        assert packages[0].parties == []
+
 
 class TestRubyGemMetadata(FileBasedTesting):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')

@@ -692,7 +692,7 @@ LICENSES_MAPPING = {
 }
 
 
-def party_mapper(role, names=[], emails=[]):
+def party_mapper(role, names=None, emails=None):
     """
     Yields Party with ``role`` objects from a ``names`` list of string.
     """
@@ -706,6 +706,7 @@ def party_mapper(role, names=[], emails=[]):
             models.Party(type=models.party_person, email=email, role=role)
             for email in emails
         )
+    return ()
 
 
 def get_parties(gem_data):
