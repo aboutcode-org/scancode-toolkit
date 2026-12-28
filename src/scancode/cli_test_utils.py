@@ -175,6 +175,7 @@ def check_json_scan(
     check_headers=False,
     remove_uuid=True,
     remove_types=False,
+    normalize=None,
 ):
     """
     Check the scan `result_file` JSON results against the `expected_file`
@@ -188,6 +189,8 @@ def check_json_scan(
     If `check_headers` is True, the scan headers attribute is not removed.
     If `remove_uuid` is True, removes UUID from Package and Dependency.
     and if also `regen` is True then regenerate expected file with old UUIDs present already.
+    If `normalize` is provided, it mutates each scan in place before comparison
+    or fixture regeneration.
     """
     results = load_json_result(location=result_file, remove_file_date=remove_file_date)
     if remove_uuid:
@@ -197,6 +200,8 @@ def check_json_scan(
 
     if not check_headers:
         results.pop('headers', None)
+    if normalize is not None:
+        normalize(results)
 
     if regen:
         with open(expected_file, 'w') as reg:
@@ -210,6 +215,8 @@ def check_json_scan(
             expected.pop('headers', None)
         if remove_types:
             expected = remove_types_from_scan(expected)
+        if normalize is not None:
+            normalize(expected)
 
     # NOTE we redump the JSON as a YAML string for easier display of
     # the failures comparison/diff
