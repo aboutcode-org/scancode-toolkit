@@ -4,10 +4,20 @@ Changelog
 Next release
 --------------
 
+- Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
+  resolution issues.
+
+- Add new licenses, license rules and license data updates
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4885
+
+- Add support for SPDX JSON, XML, and YAML output formats
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3698
+
 - Report Maven dependencies with the ``compile`` scope, which is the default, as
   runtime dependencies, and as optional only when the POM says so with
   ``<optional>true</optional>``. Before, all of them were reported with
   ``is_runtime: false`` and ``is_optional: true``.
+
 
 v33.0.0 - 2026-10-30
 ------------------------
@@ -37,14 +47,6 @@ v33.0.0 - 2026-10-30
 - Add a new CLI option for a compact JSON output with ``--compact-json``
   https://github.com/aboutcode-org/scancode-toolkit/issues/4555
 
-- Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
-  resolution issues.
-
-- Add new licenses, license rules and license data updates
-  https://github.com/aboutcode-org/scancode-toolkit/issues/4885
-
-- Add support for SPDX JSON, XML, and YAML output formats
-  https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
 v33.0.0rc1 - 2026-05-14
 ------------------------
