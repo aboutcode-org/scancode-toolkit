@@ -159,6 +159,7 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     nuget.NugetNupkgHandler,
     nuget.NugetNuspecHandler,
     nuget.NugetPackagesLockHandler,
+    nuget.DotNetDepsJsonHandler,
 
     opam.OpamFileHandler,
 
