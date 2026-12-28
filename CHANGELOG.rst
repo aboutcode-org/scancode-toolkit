@@ -13,6 +13,11 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Report again all the files listed in the metadata of installed Python packages
+  as ``file_references`` when using ``importlib_metadata`` 6.3.0 or later, which
+  skips the files that do not exist.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4447
+
 
 v33.0.0 - 2026-10-30
 ------------------------
