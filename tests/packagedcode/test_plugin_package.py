@@ -225,7 +225,7 @@ class TestPlugins(PackageTester):
             raise Exception("This SCAN should raise an AssertionError for conflicting CLI options")
         except AssertionError:
             pass
-    
+
     def test_plugin_package_only_fails_with_summary_scan(self):
         test_dir = self.get_test_loc('maven2')
         result_file = self.get_temp_file('json')
