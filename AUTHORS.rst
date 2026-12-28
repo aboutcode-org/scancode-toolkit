@@ -21,6 +21,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Bruno Oliveira @nicoddemus
 - Carmen Bianca Bakker @carmenbianca
 - Chaitya Shah @Chaitya62
+- Chaitanya Reddy @chaitanya-y20
 - Chin-Yeung Li @chinyeungli
 - Clement Poulain @FOSS117
 - Conley Owens @cco3

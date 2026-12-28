@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Document all the supported SPDX output options in the CLI output format
+  reference: ``--spdx-json``, ``--spdx-rdf``, ``--spdx-tv``, ``--spdx-xml``
+  and ``--spdx-yaml``.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5614
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
@@ -12,7 +17,6 @@ Next release
 
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
-
 
 v33.0.0 - 2026-10-30
 ------------------------
