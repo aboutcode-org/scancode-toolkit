@@ -8,6 +8,7 @@
 #
 
 import os
+from pathlib import Path
 from unittest.case import skipIf
 
 import pytest
@@ -195,6 +196,39 @@ class TestPypiWheelAndEggArchive(PackageTester):
 
 class TestPypiInstalledWheel(PackageTester):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def test_get_file_references_includes_files_missing_on_disk(self):
+        dist_info = os.path.join(self.get_temp_dir(), 'foo-1.0.dist-info')
+        os.makedirs(dist_info)
+        with open(os.path.join(dist_info, 'RECORD'), 'w') as record:
+            record.write(
+                'foo/__init__.py,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0\n'
+                '"foo/a,b.py",,\n'
+                '\n'
+                'foo-1.0.dist-info/RECORD,,\n'
+            )
+
+        dist = pypi.importlib_metadata.PathDistribution(Path(dist_info))
+        results = [(ref.path, ref.size, ref.sha256) for ref in pypi.get_file_references(dist)]
+        assert results == [
+            (
+                'foo/__init__.py',
+                0,
+                'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+            ),
+            ('foo/a,b.py', None, None),
+            ('foo-1.0.dist-info/RECORD', None, None),
+        ]
+
+    def test_get_file_references_from_egg_info_sources(self):
+        egg_info = os.path.join(self.get_temp_dir(), 'foo.egg-info')
+        os.makedirs(egg_info)
+        with open(os.path.join(egg_info, 'SOURCES.txt'), 'w') as sources:
+            sources.write('setup.py\nfoo/a,b.py\n')
+
+        dist = pypi.importlib_metadata.PathDistribution(Path(egg_info))
+        results = [ref.path for ref in pypi.get_file_references(dist)]
+        assert results == ['setup.py', 'foo/a,b.py']
 
     def test_parse_with_unpacked_wheel_meta_v20_1(self):
         test_file = self.get_test_loc('pypi/unpacked_wheel/metadata-2.0/Jinja2-2.10.dist-info/METADATA')

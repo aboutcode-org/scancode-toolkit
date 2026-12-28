@@ -10,6 +10,7 @@
 import ast
 import base64
 import copy
+import csv
 import json
 import logging
 import os
@@ -1317,14 +1318,40 @@ def urlsafe_b64decode(data):
     return base64.urlsafe_b64decode(data.encode('ASCII') + pad)
 
 
+def get_listed_files(dist):
+    """
+    Return a list of PackagePath for all the files listed in the RECORD or
+    SOURCES.txt of a ``dist`` importlib_metadata.Distribution, or an empty list.
+
+    Do not use ``dist.files`` as importlib_metadata 6.3.0 and later skip the
+    files that do not exist on disk, and we need to report these too.
+    """
+    record = dist.read_text('RECORD')
+    if record:
+        rows = csv.reader(record.splitlines())
+    else:
+        # each line is a path that may contain commas
+        sources = dist.read_text('SOURCES.txt') or ''
+        rows = ([path] for path in sources.splitlines())
+
+    files = []
+    for row in rows:
+        if not row:
+            continue
+        # RECORD rows are path, hash and size where hash and size can be empty
+        path, filehash, size = (row + ['', ''])[:3]
+        filepath = importlib_metadata.PackagePath(path)
+        filepath.hash = importlib_metadata.FileHash(filehash) if filehash else None
+        filepath.size = int(size) if size else None
+        files.append(filepath)
+    return files
+
+
 def get_file_references(dist):
     """
     Yield FileReference found in a ``dist`` importlib_metadata.Distribution.
     """
-    if not dist.files:
-        return
-
-    for filepath in dist.files or []:
+    for filepath in get_listed_files(dist):
         # FIXME: the path is relative to the "site-packages" directory or the
         # root of a wheel but this should be a scan path
         ref = models.FileReference(
