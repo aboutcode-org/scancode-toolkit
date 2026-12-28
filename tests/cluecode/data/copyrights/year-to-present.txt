@@ -1,0 +1,5 @@
+Copyright (c) 2024 to present, Marco Gorelli
+
+Copyright © 2026 to present Pydantic Services Inc. and individual contributors.
+Copyright © 2020, Encode OSS Ltd.
+All rights reserved.
