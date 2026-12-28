@@ -11,6 +11,9 @@ import os
 import pytest
 from pathlib import Path
 
+from click.testing import CliRunner
+
+from licensedcode.license_db import dump_scancode_license_data
 from licensedcode.license_db import generate
 from commoncode.testcase import FileBasedTesting
 from commoncode.testcase import FileDrivenTesting
@@ -24,7 +27,7 @@ class LicenseDbTest(FileBasedTesting):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data/license_db')
 
     def test_generate_license_dump_from_license_data(self):
-        
+
         licenses = self.get_test_loc('licenses')
         licenses_dump = self.get_test_loc('license_dump')
 
@@ -33,7 +36,7 @@ class LicenseDbTest(FileBasedTesting):
         license_index_json = self.get_test_loc('license_dump/index.json')
         license_index_yaml = self.get_test_loc('license_dump/index.yml')
         license_index_html = self.get_test_loc('license_dump/index.html')
-        
+
         index_json_path = Path(license_index_json)
         index_html_path = Path(license_index_html)
         index_yaml_path = Path(license_index_yaml)
@@ -44,6 +47,13 @@ class LicenseDbTest(FileBasedTesting):
 
         expected_license_index_json = self.get_test_loc('index.json-expected.json')
         load_both_and_check_json(expected_license_index_json, license_index_json, regen=REGEN_TEST_FIXTURES)
+
+    def test_scancode_license_data_missing_path_option(self):
+        runner = CliRunner()
+        result = runner.invoke(dump_scancode_license_data, [])
+        assert result.exit_code == 2
+        assert "Error: Missing option '--path'." in result.output
+
 
 class LicenseDBScanTest(FileDrivenTesting):
 

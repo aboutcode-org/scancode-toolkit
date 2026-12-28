@@ -18,7 +18,8 @@ in a structured format that is API, and this includes:
 The data and HTML pages are dumped into a folder specified by the required
 CLI option ``--path``.
 
-The licensedb is also hosted at https://scancode-licensedb.aboutcode.org/ and is
+The licensedb is also hosted at https://scancode-licensedb.aboutcode.org/
+(generated from https://github.com/aboutcode-org/scancode-licensedb) and is
 updated daily from the latest added licenses from the scancode ``develop`` branch
 using the ``scancode-license-data`` CLI option.
 
@@ -32,3 +33,41 @@ Usage: ``scancode-license-data [OPTIONS]``
                 [required]
 -h, --help      Show this message and exit.
 
+----
+
+``--path`` Option:
+^^^^^^^^^^^^^^^^^^
+
+The ``--path`` option is mandatory and defines the directory where the
+license data will be stored.
+
+Here is an example of dumping license data with the ``--path DIR`` option:
+
+.. code-block:: none
+
+    scancode-license-data --path ~/licenses
+
+    Dumping license data to: /home/user/licenses
+
+Each of the licenses contains four files: '.LICENSE', '.html', '.json', and '.yml'.
+
+The dumped licenses directory looks like this:
+
+.. code-block:: none
+
+    licenses/
+    ├── 389-exception.LICENSE
+    ├── 389-exception.html
+    ├── 389-exception.json
+    ├── 389-exception.yml
+    ├── 3com-microcode.LICENSE
+    ├── 3com-microcode.html
+    ├── 3com-microcode.json
+    ├── 3com-microcode.yml
+    .
+    .
+    .
+
+In addition, an "index.html" is provided (for example, ``see ~/licenses/index.html``)
+to open and browse the static LicenseDB website locally in your browser, just like
+the public ScanCode LicenseDB webpage at https://scancode-licensedb.aboutcode.org/
