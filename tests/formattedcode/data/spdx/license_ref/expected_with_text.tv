@@ -26,9 +26,9 @@ PackageVerificationCode: b49eeefd776fb76555378d07fd05d986a249a2b3
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseInfoFromFiles: Apache-2.0
 PackageLicenseInfoFromFiles: CC0-1.0
-PackageLicenseInfoFromFiles: LicenseRef-scancode-other-copyleft
-PackageLicenseInfoFromFiles: LicenseRef-scancode-other-permissive
-PackageLicenseInfoFromFiles: LicenseRef-scancode-scancode-acknowledgment
+PackageLicenseInfoFromFiles: LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+PackageLicenseInfoFromFiles: LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1
+PackageLicenseInfoFromFiles: LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: <text>Copyright (c) 2017 nexB Inc. and others
 </text>
@@ -38,16 +38,12 @@ FileName: ./scan/NOTICE
 SPDXID: SPDXRef-2
 FileChecksum: SHA1: f9c28fa2714ad0c2e36d3e5561afb0031fa76831
 LicenseConcluded: NOASSERTION
-LicenseInfoInFile: Apache-2.0
-LicenseInfoInFile: LicenseRef-scancode-scancode-acknowledgment
-LicenseInfoInFile: CC0-1.0
-LicenseInfoInFile: LicenseRef-scancode-other-permissive
-LicenseInfoInFile: LicenseRef-scancode-other-copyleft
+LicenseInfoInFile: Apache-2.0 AND LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND CC0-1.0 AND LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1 AND LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 FileCopyrightText: <text>Copyright (c) 2017 nexB Inc. and others
 </text>
 
 ## License Information
-LicenseID: LicenseRef-scancode-scancode-acknowledgment
+LicenseID: LicenseRef-scancode-scancode-acknowledgment-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 ExtractedText: <text>Software license
 ================
 
@@ -105,10 +101,9 @@ ScanCode includes datasets (e.g. for license detection) that are dedicated
 to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</text>
 LicenseName: ScanCode acknowledgment
-LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+LicenseComment: <text>See details at https://scancode-licensedb.aboutcode.org/scancode-acknowledgment.LICENSE
 </text>
-
-LicenseID: LicenseRef-scancode-other-permissive
+LicenseID: LicenseRef-scancode-other-permissive-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 ExtractedText: <text>Software license
 ================
 
@@ -166,10 +161,9 @@ ScanCode includes datasets (e.g. for license detection) that are dedicated
 to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</text>
 LicenseName: Other Permissive Licenses
-LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
+LicenseComment: <text>See details at https://scancode-licensedb.aboutcode.org/other-permissive.LICENSE
 </text>
-
-LicenseID: LicenseRef-scancode-other-copyleft
+LicenseID: LicenseRef-scancode-other-copyleft-34ecce5a-0469-7ba8-2159-5beccaf95bc1
 ExtractedText: <text>Software license
 ================
 
@@ -227,7 +221,5 @@ ScanCode includes datasets (e.g. for license detection) that are dedicated
 to the Public Domain using the Creative Commons CC0 1.0 Universal (CC0 1.0)
 Public Domain Dedication: http://creativecommons.org/publicdomain/zero/1.0/</text>
 LicenseName: Other Copyleft Licenses
-LicenseComment: <text>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+LicenseComment: <text>See details at https://scancode-licensedb.aboutcode.org/other-copyleft.LICENSE
 </text>
-
-
