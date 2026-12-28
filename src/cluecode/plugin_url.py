@@ -10,12 +10,19 @@
 from functools import partial
 
 import attr
+import click
 
 from commoncode.cliutils import PluggableCommandLineOption
 from commoncode.cliutils import OTHER_SCAN_GROUP
 from commoncode.cliutils import SCAN_OPTIONS_GROUP
 from plugincode.scan import ScanPlugin
 from plugincode.scan import scan_impl
+
+
+def validate_max_url(ctx, param, value):
+    if value < 0:
+        raise click.BadParameter("max-url needs to be a positive integer or 0")
+    return value
 
 
 @scan_impl
@@ -40,6 +47,7 @@ class UrlScanner(ScanPlugin):
             type=int,
             default=50,
             metavar='INT',
+            callback=validate_max_url,
             required_options=['url'],
             show_default=True,
             help='Report only up to INT urls found in a file. Use 0 for no limit.',

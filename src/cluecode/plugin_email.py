@@ -10,12 +10,19 @@
 from functools import partial
 
 import attr
+import click
 
 from commoncode.cliutils import PluggableCommandLineOption
 from commoncode.cliutils import SCAN_OPTIONS_GROUP
 from plugincode.scan import ScanPlugin
 from plugincode.scan import scan_impl
 from commoncode.cliutils import OTHER_SCAN_GROUP
+
+
+def validate_max_email(ctx, param, value):
+    if value < 0:
+        raise click.BadParameter("max-email needs to be a positive integer or 0")
+    return value
 
 
 @scan_impl
@@ -40,6 +47,7 @@ class EmailScanner(ScanPlugin):
             default=50,
             metavar='INT',
             show_default=True,
+            callback=validate_max_email,
             required_options=['email'],
             help='Report only up to INT emails found in a file. Use 0 for no limit.',
             help_group=SCAN_OPTIONS_GROUP),

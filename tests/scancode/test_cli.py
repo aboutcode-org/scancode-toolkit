@@ -1078,3 +1078,46 @@ def test_use_cached_results():
     results = run_scan_plain(options=args, env=env)
     expected = test_env.get_test_loc('results_cache/expected.json')
     check_json_scan(expected, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES, remove_types=True)
+
+
+invalid_numeric_options = [
+    (['--license', '--license-score', '200'], '--license-score', 'between 0 and 100'),
+    (['--license', '--license-score', '-10'], '--license-score', 'between 0 and 100'),
+    (['--timeout', '-1'], '--timeout', 'non-negative'),
+    (['--timeout', 'nan'], '--timeout', 'non-negative'),
+    (['--email', '--max-email', '-1'], '--max-email', 'positive integer or 0'),
+    (['--url', '--max-url', '-1'], '--max-url', 'positive integer or 0'),
+    (['-n', '-5'], '--processes', 'greater than or equal to -1'),
+    (['--processes', '-2'], '--processes', 'greater than or equal to -1'),
+    (['--max-in-memory', '-5'], '--max-in-memory', 'greater than or equal to -1'),
+    (['--max-depth', '-1'], '--max-depth', 'positive integer or 0'),
+]
+
+
+@pytest.mark.parametrize('option_args, option_name, expected_message', invalid_numeric_options)
+def test_scan_validates_numeric_cli_options_upfront(option_args, option_name, expected_message):
+    test_file = test_env.get_test_loc('single/iproute.c')
+    args = option_args + ['--info', test_file, '--json', '-']
+    result = run_scan_click(args, expected_rc=2, retry=False)
+    assert 'Error: Invalid value for' in result.output
+    assert option_name in result.output
+    assert expected_message in result.output
+
+
+def test_scan_accepts_valid_boundary_numeric_cli_options():
+    test_file = test_env.get_test_loc('single/iproute.c')
+    args = [
+        '--info',
+        '--email',
+        '--max-email', '0',
+        '--url',
+        '--max-url', '0',
+        '-n', '-1',
+        '--max-in-memory', '-1',
+        '--max-depth', '0',
+        '--timeout', '0',
+        test_file,
+        '--json', '-',
+    ]
+    run_scan_click(args, expected_rc=0, retry=False)
+
