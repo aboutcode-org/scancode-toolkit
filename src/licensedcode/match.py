@@ -1955,8 +1955,24 @@ def filter_short_matches_scattered_on_too_many_lines(
             qregion_lines_len = match.qregion_lines_len()
 
             # Matches to license tag are special and can be scattered on a few
-            # extra lines.
+            # extra lines, unless they match across lines into the prefix of a
+            # longer identifier (e.g., "## License\n\n_unicode-foo_" or
+            # "## License\n\n_unicode_utils_").
             if rule.is_license_tag:
+                if qregion_lines_len > 1:
+                    matched_text = match.matched_text(whole_lines=False, highlight=False)
+                    if (
+                        matched_text.endswith(('-', '_'))
+                        and not rule.text.rstrip().endswith(('-', '_'))
+                    ):
+                        full_lines = match.matched_text(whole_lines=True, highlight=False)
+                        pos = full_lines.find(matched_text)
+                        after_pos = pos + len(matched_text)
+                        if pos != -1 and after_pos < len(full_lines) and full_lines[after_pos].isalnum():
+                            if trace: logger_debug('    ==> DISCARDING SCATTERED:', match)
+                            match.discard_reason = reason
+                            discarded_append(match)
+                            continue
                 matched_len += 2
 
             # a match is scattered if it uses more lines than its token length
