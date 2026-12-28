@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: ZeroMQ
 homepage_url: https://github.com/zeromq/zeromq3-x/blob/master/COPYING.LESSER
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 faq_url: https://github.com/zeromq/zeromq3-x/blob/master/README
 other_urls:
     - https://github.com/zeromq/zeromq3-x/blob/master/COPYING

@@ -5,6 +5,15 @@ name: OpenSSL exception to GPL 3.0 or later
 category: Copyleft
 owner: Tildeslash
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-1.0-plus
+    - gpl-1.0
+    - lgpl-2.1-plus
+    - lgpl-2.1
 spdx_license_key: cryptsetup-OpenSSL-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-openssl-exception-gpl-3.0-plus

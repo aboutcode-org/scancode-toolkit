@@ -5,6 +5,9 @@ name: rsync Linking Exception
 category: Copyleft Limited
 owner: rsync project
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: rsync-linking-exception
 other_urls:
     - https://github.com/RsyncProject/rsync/blob/master/COPYING

@@ -5,6 +5,9 @@ name: FreeRTOS exception to GPL 2.0
 category: Copyleft Limited
 owner: FreeRTOS
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: freertos-exception-2.0
 faq_url: https://aws.amazon.com/blogs/opensource/announcing-freertos-kernel-v10/
 other_urls:

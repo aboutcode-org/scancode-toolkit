@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 notes: replaced by guile-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 ---
 
 This library is free software; you can redistribute it and/or modify it

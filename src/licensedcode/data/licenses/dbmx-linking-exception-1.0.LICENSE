@@ -5,6 +5,9 @@ name: Kyoto Products Specific FOSS Library Linking Exception v1.0
 category: Copyleft Limited
 owner: Mikio Hirabayashi
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: LicenseRef-scancode-dbmx-linking-exception-1.0
 ignorable_urls:
     - http://www.graphlab.ml.cmu.edu/

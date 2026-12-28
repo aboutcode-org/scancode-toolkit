@@ -9,6 +9,11 @@ category: Copyleft Limited
 owner: Broadcom
 notes: The exception does not apply when modified
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - lgpl-2.1
+    - lgpl-2.1-plus
 spdx_license_key: LicenseRef-scancode-broadcom-linking-unmodified
 ---
 

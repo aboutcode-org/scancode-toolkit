@@ -5,6 +5,9 @@ name: OpenJDK Classpath exception to GPL 2.0
 category: Copyleft Limited
 owner: Oracle (Sun)
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-openjdk-classpath-exception2.0
 other_spdx_license_keys:
     - LicenseRef-scancode-openjdk-classpath-exception-2.0

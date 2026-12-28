@@ -9,6 +9,11 @@ category: Copyleft Limited
 owner: Broadcom
 notes: replaced by broadcom-linking-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - lgpl-2.1
+    - lgpl-2.1-plus
 ---
 
 Unless you and Broadcom execute a separate written software license

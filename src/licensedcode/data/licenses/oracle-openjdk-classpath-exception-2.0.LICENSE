@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Oracle Corporation
 homepage_url: http://openjdk.java.net/legal/gplv2+ce.html
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-oracle-openjdk-exception-2.0
 other_spdx_license_keys:
     - LicenseRef-scancode-oracle-openjdk-classpath-exception-2.0

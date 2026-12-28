@@ -5,6 +5,13 @@ name: Spelling Provider LGPL exception
 category: Copyleft Limited
 owner: Reuben Thomas
 is_exception: yes
+exception_to:
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: Spelling-Provider-LGPL-exception
 other_urls:
     - https://github.com/rrthomas/enchant/blob/774ff6dc2e441ba2b9b786f8edbe00e014960408/lib/internal.vapi#L18

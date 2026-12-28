@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: I2P Network
 homepage_url: https://geti2p.net/en/get-involved/develop/licenses#java_exception
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: i2p-gpl-java-exception
 other_urls:
     - http://geti2p.net/en/get-involved/develop/licenses#java_exception

@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: OpenVPN
 homepage_url: https://spdx.org/licenses/openvpn-openssl-exception.html
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: openvpn-openssl-exception
 other_urls:
     - http://openvpn.net/index.php/license.html

@@ -6,6 +6,8 @@ category: Permissive
 owner: Fujion Clinical
 homepage_url: https://github.com/fujionclinical/fujion-clinical-plugins/blob/c2b48c04daca42e4759e3b49c234f3436a2d5ccd/DISCLAIMER.txt
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: LicenseRef-scancode-fujion-exception-to-apache-2.0
 ---
 

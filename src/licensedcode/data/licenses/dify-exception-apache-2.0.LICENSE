@@ -6,6 +6,8 @@ category: Commercial
 owner: Dify
 homepage_url: https://github.com/langgenius/dify/blob/main/LICENSE
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: LicenseRef-scancode-dify-exception-apache-2.0
 ignorable_urls:
     - http://www.apache.org/licenses/LICENSE-2.0

@@ -11,5 +11,6 @@ It’s more about helping you grasp how it works than giving you a step-by-step 
 
    scancode-license-detection
    scancode-license-detection-updates
+   license-exception-resolution
    scancode-versioning
    facets

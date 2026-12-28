@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Kevin Atkinson
 homepage_url: http://www.kevina.org/avisynth_c/readme.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: LicenseRef-scancode-avisynth-c-exception
 ---
 

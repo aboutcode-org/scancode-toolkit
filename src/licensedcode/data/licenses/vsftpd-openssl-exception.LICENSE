@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Richard Cochran
 homepage_url: https://github.com/richardcochran/vsftpd/blob/master/COPYING
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: vsftpd-openssl-exception
 other_urls:
     - https://git.stg.centos.org/source-git/vsftpd/blob/f727873674d9c9cd7afcae6677aa782eb54c8362/f/LICENSE

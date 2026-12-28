@@ -12,6 +12,9 @@ owner: psycopg
 homepage_url: http://initd.org/psycopg/license/
 notes: this is a composite and exception
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 ---
 
 psycopg2 and the LGPL

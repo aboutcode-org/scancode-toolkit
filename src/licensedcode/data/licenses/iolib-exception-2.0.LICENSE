@@ -5,6 +5,9 @@ name: GNU IO Library exception to GPL 2.0
 category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: GNU-compiler-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-iolib-exception-2.0

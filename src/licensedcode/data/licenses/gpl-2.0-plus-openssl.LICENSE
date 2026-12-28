@@ -10,6 +10,13 @@ owner: magnumripper
 homepage_url: https://github.com/magnumripper/JohnTheRipper/blob/1.8.0/doc/LICENSE
 notes: replaced by openssl-exception-gpl-2.0-plus
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 ---
 
 As a special exception to the GNU General Public License terms,

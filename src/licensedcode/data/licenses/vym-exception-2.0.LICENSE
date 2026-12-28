@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Uwe Drechsel
 homepage_url: https://github.com/insilmaril/vym/blob/develop/LICENSE.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-vym-exception-2.0
 text_urls:
     - https://raw.githubusercontent.com/insilmaril/vym/refs/heads/develop/LICENSE.txt

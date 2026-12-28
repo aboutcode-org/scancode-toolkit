@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: RTEMS
 homepage_url: https://www.rtems.org/license/license/
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: LicenseRef-scancode-rtems-exception-2.0
 text_urls:
     - https://www.rtems.org/license/license/license.pdf

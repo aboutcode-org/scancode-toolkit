@@ -6,6 +6,9 @@ category: Copyleft
 owner: pretix
 homepage_url: https://github.com/pretix/pretix/blob/master/LICENSE#L1
 is_exception: yes
+exception_to:
+    - agpl-3.0
+    - agpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-pretix-exception-3.0
 text_urls:
     - https://raw.githubusercontent.com/pretix/pretix/refs/heads/master/LICENSE

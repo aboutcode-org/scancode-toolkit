@@ -6,6 +6,8 @@ category: Permissive
 owner: Android Open Source Project
 homepage_url: https://android.googlesource.com/platform/external/fmtlib/+/refs/heads/master/LICENSE.rst
 is_exception: yes
+exception_to:
+    - mit
 spdx_license_key: fmt-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-object-form-exception-to-mit

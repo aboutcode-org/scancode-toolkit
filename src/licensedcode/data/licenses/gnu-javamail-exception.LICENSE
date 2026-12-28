@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: GNU Project
 homepage_url: https://www.gnu.org/software/classpathx/javamail/javamail.html
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: gnu-javamail-exception
 other_urls:
     - http://www.gnu.org/licenses/gpl-2.0.txt

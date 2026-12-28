@@ -12,6 +12,9 @@ notes: |
     use a GPL with the openjdk-exception or with the classpath-exception-2.0
     instead
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 ---
 
 This library is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2, or (at your option) any later version.

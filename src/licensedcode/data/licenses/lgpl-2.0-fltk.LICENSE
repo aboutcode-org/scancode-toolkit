@@ -10,6 +10,13 @@ owner: FLTK
 homepage_url: http://www.fltk.org/COPYING.php
 notes: replaced by fltk-exception-lgpl-2.0
 is_exception: yes
+exception_to:
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-3.0-plus
+    - lgpl-3.0
 ---
 
                              FLTK License

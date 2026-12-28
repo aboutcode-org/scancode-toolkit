@@ -6,6 +6,13 @@ category: Permissive
 owner: MakeHuman Project
 homepage_url: http://www.makehuman.org/index.php
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
+    - agpl-3.0
+    - agpl-3.0-plus
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-make-human-exception
 text_urls:
     - http://www.makehuman.org/license.php

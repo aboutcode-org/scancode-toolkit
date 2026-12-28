@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Appcelerator
 homepage_url: https://github.com/aptana/studio3/blob/development/README.md
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-aptana-exception-3.0
 faq_url: http://www.aptana.com/legal/gpl
 other_urls:

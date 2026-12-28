@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: RibbonSoft GmbH
 homepage_url: https://github.com/qcad/qcad/blob/master/gpl-3.0-exceptions.txt
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-qcad-exception-gpl
 ---
 

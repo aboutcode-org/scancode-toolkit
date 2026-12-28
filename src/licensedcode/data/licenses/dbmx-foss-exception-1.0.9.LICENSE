@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Mikio Hirabayashi
 homepage_url: https://metadata.ftp-master.debian.org/changelogs//main/k/kyotocabinet/kyotocabinet_1.2.79-2_copyright
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: LicenseRef-scancode-dbmx-foss-exception-1.0.9
 ---
 

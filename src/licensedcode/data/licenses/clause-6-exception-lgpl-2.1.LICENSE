@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Malcolm Wallace
 homepage_url: http://hackage.haskell.org/package/HaXml-1.25.4/src/COPYRIGHT
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-3.0
+    - lgpl-3.0-plus
 spdx_license_key: polyparse-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-clause-6-exception-lgpl-2.1

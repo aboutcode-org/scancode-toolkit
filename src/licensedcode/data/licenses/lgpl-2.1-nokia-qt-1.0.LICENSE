@@ -9,6 +9,13 @@ category: Copyleft Limited
 owner: Nokia
 notes: Replaced by qt-company-exception-lgpl-2.1
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-3.0
+    - lgpl-3.0-plus
 ---
 
 As a special exception to the GNU Lesser General Public License version 2.1, the

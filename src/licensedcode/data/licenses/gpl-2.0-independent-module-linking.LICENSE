@@ -10,6 +10,13 @@ owner: ICSharpCode
 homepage_url: http://icsharpcode.github.io/SharpZipLib/
 notes: this is a classpath exception
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 ---
 
 This library is free software; you can redistribute it and/or modify it

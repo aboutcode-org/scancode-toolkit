@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Red Hat
 homepage_url: https://github.com/gplcc/gplcc/blob/eee52346dd48bdf985657f082bb847f12f40c464/Project/COMMITMENT
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
 spdx_license_key: GPL-CC-1.0
 faq_url: https://github.com/gplcc/gplcc/blob/master/README.md
 other_urls:

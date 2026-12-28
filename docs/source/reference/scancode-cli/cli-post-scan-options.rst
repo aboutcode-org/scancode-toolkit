@@ -430,7 +430,8 @@ To see all plugins available via command line help, use ``--plugins``.
     added with the ``--license-references`` option:
 
     - ``license_references`` with details from scancode licenses (which are each a
-      ``.LICENSE`` file)
+      ``.LICENSE`` file). For exception licenses (``is_exception: true``), this also
+      includes ``exception_to`` when configured (omitted when empty).
     - ``license_rule_references`` with details from scancode license rules
       (which are each a ``.RULE`` file)
 

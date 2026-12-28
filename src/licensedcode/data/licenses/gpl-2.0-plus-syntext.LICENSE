@@ -9,6 +9,11 @@ category: Copyleft Limited
 owner: Syntext
 homepage_url: https://github.com/ydirson/serna-free/blob/master/GPL_EXCEPTION.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-3.0-plus
 ---
 
 Syntext, Inc. GPL License Exception for Syntext Serna Free Edition 

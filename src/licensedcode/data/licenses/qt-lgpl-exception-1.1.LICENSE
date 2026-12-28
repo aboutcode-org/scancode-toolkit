@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Qt Company
 homepage_url: http://code.qt.io/cgit/qt/qtbase.git/tree/LGPL_EXCEPTION.txt
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - lgpl-2.0
+    - lgpl-2.0-plus
+    - lgpl-3.0
+    - lgpl-3.0-plus
 spdx_license_key: Qt-LGPL-exception-1.1
 other_spdx_license_keys:
     - Nokia-Qt-exception-1.1

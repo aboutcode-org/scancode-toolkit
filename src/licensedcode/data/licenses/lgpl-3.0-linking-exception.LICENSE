@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: https://spdx.org/licenses/LGPL-3.0-linking-exception.html
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: LGPL-3.0-linking-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-lgpl-3-plus-linking

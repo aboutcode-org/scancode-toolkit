@@ -10,6 +10,8 @@ owner: Apache Software Foundation
 homepage_url: https://lists.spdx.org
 notes: Replaced by llvm-exception
 is_exception: yes
+exception_to:
+    - apache-2.0
 text_urls:
     - https://lists.spdx.org/pipermail/spdx-legal/2017-December/002421.html
 ---

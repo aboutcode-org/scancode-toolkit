@@ -6,6 +6,9 @@ category: Copyleft
 owner: Red Hat
 homepage_url: https://fedoraproject.org/wiki/Licensing:LiberationFontLicense
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-liberation-font-exception
 text_urls:
     - https://fedoraproject.org/wiki/Licensing:LiberationFontLicense

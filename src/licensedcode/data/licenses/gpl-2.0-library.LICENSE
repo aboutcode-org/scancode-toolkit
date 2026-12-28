@@ -12,6 +12,9 @@ notes: |
     grammatica and is no longer relevant. Use the classpath-exception-2.0
     instead.
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 other_urls:
     - http://grammatica.percederberg.net/index.html
 ---

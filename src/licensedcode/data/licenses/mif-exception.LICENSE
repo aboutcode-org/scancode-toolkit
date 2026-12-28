@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 homepage_url: https://spdx.org/licenses/mif-exception.html
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: mif-exception
 other_urls:
     - http://dev.bertos.org/doxygen/

@@ -8,6 +8,9 @@ name: GPL 2.0 with Qt-QCA exception
 category: Copyleft Limited
 owner: Psi Project
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 other_urls:
     - http://downloads.sourceforge.net/psi/psi-0.15.tar.bz2
 ---

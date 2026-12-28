@@ -5,6 +5,9 @@ name: Patent Disclaimer for OpenSSL
 category: Patent License
 owner: Nokia
 is_exception: yes
+exception_to:
+    - openssl-ssleay
+    - openssl
 spdx_license_key: LicenseRef-scancode-openssl-nokia-psk-contribution
 ignorable_authors:
     - Mika Kousa and Pasi Eronen of Nokia Corporation

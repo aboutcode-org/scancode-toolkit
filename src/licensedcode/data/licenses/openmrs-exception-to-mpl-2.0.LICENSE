@@ -6,6 +6,8 @@ category: Copyleft Limited
 owner: OpenMRS Project
 homepage_url: https://openmrs.org/license/
 is_exception: yes
+exception_to:
+    - mpl-2.0
 spdx_license_key: LicenseRef-scancode-openmrs-exception-to-mpl-2.0
 text_urls:
     - https://github.com/openmrs/openmrs-core/blob/master/LICENSE#L366

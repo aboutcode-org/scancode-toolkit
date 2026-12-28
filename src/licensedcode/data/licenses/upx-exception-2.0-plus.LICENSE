@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: UPX
 homepage_url: https://github.com/upx/upx/blob/master/LICENSE
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: LicenseRef-scancode-upx-exception-2.0-plus
 other_urls:
     - http://wildsau.idv.uni-linz.ac.at/mfx/upx.html

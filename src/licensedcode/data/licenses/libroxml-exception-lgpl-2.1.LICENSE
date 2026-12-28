@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Tristan Lelong
 homepage_url: https://github.com/blunderer/libroxml/blob/76e6f423b1e055e221a6604e5bf1a9e810f62c75/License.txt
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
 spdx_license_key: LicenseRef-scancode-libroxml-exception-lgpl-2.1
 ---
 

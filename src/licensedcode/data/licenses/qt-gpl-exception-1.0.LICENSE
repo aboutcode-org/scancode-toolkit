@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Qt Company
 homepage_url: http://code.qt.io/cgit/qt/qtbase.git/tree/LICENSE.GPL3-EXCEPT
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
 spdx_license_key: Qt-GPL-exception-1.0
 ---
 

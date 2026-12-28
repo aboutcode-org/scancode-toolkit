@@ -11,6 +11,9 @@ notes: |
     use a GPL with the openjdk-exception or with the classpath-exception-2.0
     instead
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 faq_url: http://openjdk.java.net/legal/exception-modules-2007-05-08.html
 ---
 

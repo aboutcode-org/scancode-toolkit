@@ -6,6 +6,11 @@ category: Copyleft
 owner: Trolltech
 notes: Trolltech is now The Qt Company
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-3.0
+    - gpl-2.0-plus
+    - gpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-trolltech-gpl-exception-1.2
 ---
 

@@ -7,6 +7,9 @@ owner: iPXE
 homepage_url: https://github.com/ipxe/ipxe/blob/master/COPYING.UBDL
 notes: this is a rare license that extends extra persmission on top of the GPL
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: UBDL-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-ubdl

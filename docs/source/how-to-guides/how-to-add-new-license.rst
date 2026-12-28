@@ -48,6 +48,21 @@ And more attributes which are not mandatory but always nice to have (if applicab
 - `minimum_coverage`
 - `standard_notice`
 - `notes`
+- `is_exception` (set to `yes` if this entry is a license exception)
+- `exception_to` (ordered list of compatible base license keys that this exception
+  applies to; only valid when `is_exception` is `yes`)
+
+For license exceptions, the order of keys in `exception_to` matters: the first license key
+is used as the default base license when the exception is detected without an unambiguous
+compatible base license. For example, in `gcc-exception-3.1.LICENSE`::
+
+    is_exception: yes
+    exception_to:
+        - gpl-3.0-plus
+        - gpl-3.0
+
+See :ref:`license-exception-resolution` for details on how `exception_to` is used during
+license detection and the SPDX 2.x limitation for non-official SPDX exceptions.
 
 We want to use `minimum_coverage` when there are other licenses that are very similar
 and we want to make sure we match these licenses correctly, and `notes` for interesting

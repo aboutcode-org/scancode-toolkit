@@ -6,6 +6,11 @@ category: Copyleft
 owner: Metabase
 homepage_url: https://github.com/metabase/metabase/blob/666b1b453a71a1fca19e7b81739a58ce7fa45a14/LICENSE.txt#L663-L665
 is_exception: yes
+exception_to:
+    - gpl-3.0
+    - gpl-3.0-plus
+    - agpl-3.0
+    - agpl-3.0-plus
 spdx_license_key: LicenseRef-scancode-clojure-exception-to-gpl-3.0
 text_urls:
     - https://github.com/metabase/metabase/blob/666b1b453a71a1fca19e7b81739a58ce7fa45a14/LICENSE.txt#L663-L665

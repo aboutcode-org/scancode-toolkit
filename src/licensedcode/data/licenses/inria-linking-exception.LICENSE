@@ -6,6 +6,8 @@ category: Copyleft Limited
 owner: INRIA
 homepage_url: http://para.inria.fr/~maranget/hevea/distri/LICENSE
 is_exception: yes
+exception_to:
+    - qpl-1.0
 spdx_license_key: QPL-1.0-INRIA-2004-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-inria-linking-exception

@@ -10,6 +10,9 @@ owner: Oracle Corporation
 homepage_url: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 notes: replaced by mysql-connector-odbc-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 text_urls:
     - http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 ---

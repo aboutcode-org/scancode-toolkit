@@ -9,6 +9,9 @@ notes: |
     this exception is the combination of the classpath exception with extra
     terms and found only in the OpenJDK
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-openjdk-exception
 other_spdx_license_keys:
     - Assembly-exception

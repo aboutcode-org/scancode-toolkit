@@ -6,6 +6,9 @@ category: Copyleft
 owner: OpenPACE Project
 homepage_url: https://github.com/frankmorgner/openpace/blob/812ecb1f60188e6df89998c7a3704b8021c8bfd7/COPYING#L676
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: LicenseRef-scancode-openpace-exception-gpl
 other_spdx_license_keys:
     - LicenseRef-scancode-opensc-openssl-openpace-exception-gpl

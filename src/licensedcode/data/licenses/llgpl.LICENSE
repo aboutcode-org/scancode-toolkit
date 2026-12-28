@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Franz Inc
 homepage_url: http://opensource.franz.com/preamble.html
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
 spdx_license_key: LLGPL
 other_spdx_license_keys:
     - LicenseRef-scancode-llgpl

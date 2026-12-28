@@ -5,6 +5,13 @@ name: Unlimited Binary Use Exception
 category: Permissive
 owner: nexB
 is_exception: yes
+exception_to:
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: LicenseRef-scancode-unlimited-binary-use-exception
 ---
 

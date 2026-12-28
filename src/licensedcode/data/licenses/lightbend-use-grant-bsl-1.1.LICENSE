@@ -5,6 +5,8 @@ name: Lightbend Additional Use Grant for BSL 1.1
 category: Source-available
 owner: Typesafe
 is_exception: yes
+exception_to:
+    - bsl-1.1
 spdx_license_key: LicenseRef-scancode-lightbend-use-grant-bsl-1.1
 ignorable_copyrights:
     - (c) 2022 Lightbend Inc.

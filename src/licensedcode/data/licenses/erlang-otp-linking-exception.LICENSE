@@ -5,6 +5,9 @@ name: Erlang/OTP Linking Exception
 category: Copyleft Limited
 owner: Erlang
 is_exception: yes
+exception_to:
+    - agpl-3.0-plus
+    - agpl-3.0
 spdx_license_key: erlang-otp-linking-exception
 other_urls:
     - https://www.gnu.org/licenses/gpl-faq.en.html#GPLIncompatibleLibs

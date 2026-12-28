@@ -6,6 +6,9 @@ category: Copyleft
 owner: Insecure.Com
 homepage_url: https://web.archive.org/web/20201031231920/https://svn.nmap.org/nmap/LICENSE
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-npsl-exception-0.92
 other_urls:
     - https://nmap.org/book/man-legal.html

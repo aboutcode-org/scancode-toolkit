@@ -6,6 +6,9 @@ category: Copyleft
 owner: Tamas K Lengyel
 homepage_url: https://github.com/tklengyel/drakvuf/blob/main/COPYING
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-drakvuf-exception-2.0
 other_urls:
     - https://github.com/CERT-Polska/drakvuf-sandbox/blob/master/LICENSE

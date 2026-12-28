@@ -207,12 +207,20 @@ class License:
             help='Flag set to True if this is a builtin standard license.')
     )
 
-    # TODO: add the license key(s) this exception applies to
     is_exception = attr.ib(
         default=False,
         repr=False,
         metadata=dict(
             help='Flag set to True if this is a license exception')
+    )
+
+    exception_to = attr.ib(
+        default=attr.Factory(list),
+        repr=False,
+        metadata=dict(
+            help='Ordered list of compatible base license keys that this '
+            'exception applies to, only if is_exception is True. '
+            'The first license key is used as the default base license.')
     )
 
     is_unknown = attr.ib(
@@ -481,6 +489,8 @@ class License:
         # ... but ignore deprecated
         data.pop('is_deprecated', None)
         data.pop('replaced_by', None)
+        if not data.get('exception_to'):
+            data.pop('exception_to', None)
 
         data['scancode_url'] = self.scancode_url
         data['licensedb_url'] = self.licensedb_url
@@ -646,6 +656,24 @@ class License:
 
             if lic.is_deprecated and not lic.replaced_by:
                 error('a list of replaced_by expressions is required with is_deprecated_flag')
+
+            if lic.exception_to and not lic.is_exception:
+                error('exception_to is only valid when is_exception is True')
+
+            if lic.is_exception and not lic.is_deprecated and not lic.exception_to:
+                error('a list of exception_to license keys is required when is_exception is True')
+            if lic.exception_to and lic.is_exception:
+                if not check_is_list_of_strings(lic.exception_to):
+                    error('exception_to must be a list of strings')
+                else:
+                    if len(set(lic.exception_to)) != len(lic.exception_to):
+                        error('exception_to cannot contain duplicate license keys')
+                    for base_key in lic.exception_to:
+                        base_lic = licenses.get(base_key)
+                        if not base_lic:
+                            error(f'Unknown license key in exception_to: {base_key}')
+                        elif base_lic.is_exception:
+                            error(f'License key in exception_to cannot be an exception: {base_key}')
 
             # URLS dedupe and consistency
             if no_dupe_urls:

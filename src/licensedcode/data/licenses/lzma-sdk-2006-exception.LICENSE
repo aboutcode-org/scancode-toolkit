@@ -7,6 +7,10 @@ owner: Igor Pavlov
 homepage_url: http://www.7-zip.org/sdk.html
 notes: this version of the license existed around 2006
 is_exception: yes
+exception_to:
+    - lgpl-2.1
+    - lgpl-2.1-plus
+    - cpl-1.0
 spdx_license_key: LicenseRef-scancode-lzma-sdk-2006-exception
 other_urls:
     - http://sourceforge.net/projects/sevenzip/

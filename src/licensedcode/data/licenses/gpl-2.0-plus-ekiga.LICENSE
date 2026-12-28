@@ -10,6 +10,9 @@ category: Copyleft Limited
 owner: Ekiga
 homepage_url: http://www.ekiga.org/download-ekiga-binaries-or-source-code
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 ---
 
 This program is free software; you can redistribute it and/or modify

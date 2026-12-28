@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Fawkes Development Team
 homepage_url: https://www.fawkesrobotics.org/about/license/
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: Fawkes-Runtime-exception
 other_urls:
     - http://www.fawkesrobotics.org/about/license/

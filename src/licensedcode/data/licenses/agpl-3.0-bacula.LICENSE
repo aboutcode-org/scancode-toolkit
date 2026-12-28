@@ -15,6 +15,9 @@ category: Copyleft
 owner: Bacula
 notes: composite
 is_exception: yes
+exception_to:
+    - agpl-3.0
+    - agpl-3.0-plus
 other_urls:
     - http://www.gnu.org/licenses/
 ---

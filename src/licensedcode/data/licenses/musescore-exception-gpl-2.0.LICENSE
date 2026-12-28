@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: MuseScore Project
 homepage_url: https://musescore.org/en/about/gnu-general-public-license
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-musescore-exception-gpl-2.0
 other_urls:
     - https://musescore.org/en/about/musescore-license-policy

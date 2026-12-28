@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 notes: This is unlimited-linking-exception-lgpl.LICENSE with a note.
 is_exception: yes
+exception_to:
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: GCC-exception-2.0-note
 other_urls:
     - https://sourceware.org/git/?p=glibc.git;a=blob;f=sysdeps/x86_64/start.S

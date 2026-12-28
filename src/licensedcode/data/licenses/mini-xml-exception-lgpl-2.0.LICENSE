@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: Mini-XML
 homepage_url: http://www.minixml.org/documentation.php/license.html
 is_exception: yes
+exception_to:
+    - lgpl-2.0-plus
+    - lgpl-2.0
 spdx_license_key: LicenseRef-scancode-mini-xml-exception-lgpl-2.0
 other_urls:
     - http://www.gnu.org/licenses/lgpl-2.0.txt

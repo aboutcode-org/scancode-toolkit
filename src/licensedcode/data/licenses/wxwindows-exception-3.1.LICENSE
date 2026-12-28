@@ -7,6 +7,13 @@ owner: wxWidgets
 homepage_url: http://www.wxwidgets.org/about/newlicen.htm
 notes: formerly was SPDX id wxWindows
 is_exception: yes
+exception_to:
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-3.0-plus
+    - lgpl-3.0
 spdx_license_key: WxWindows-exception-3.1
 osi_url: https://opensource.org/licenses/WXwindows
 other_urls:

@@ -5,6 +5,13 @@ name: Ada linking exception to GPL 2.0 or later
 category: Copyleft Limited
 owner: Dmitriy Anisimkov
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: GNAT-exception
 other_spdx_license_keys:
     - LicenseRef-scancode-ada-linking-exception

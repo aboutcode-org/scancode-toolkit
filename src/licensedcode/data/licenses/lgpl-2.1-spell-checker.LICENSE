@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: AbiSource
 notes: replaced by spell-checker-exception-lgpl-2.1-plus
 is_exception: yes
+exception_to:
+    - lgpl-2.1-plus
+    - lgpl-2.1
 text_urls:
     - https://github.com/AbiWord/enchant/blob/master/src/enchant.h
 other_urls:

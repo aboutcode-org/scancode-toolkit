@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: Cygwin Project
 homepage_url: https://cygwin.com/licensing.html
 is_exception: yes
+exception_to:
+    - lgpl-3.0-plus
+    - lgpl-3.0
 other_urls:
     - https://cygwin.com/COPYING.LIB
 ---

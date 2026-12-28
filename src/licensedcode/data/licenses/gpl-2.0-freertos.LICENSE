@@ -10,6 +10,9 @@ owner: FreeRTOS
 homepage_url: http://www.freertos.org/a00114.html
 notes: replaced by freertos-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 text_urls:
     - http://www.freertos.org/
 ---

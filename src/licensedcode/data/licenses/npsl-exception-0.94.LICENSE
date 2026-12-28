@@ -6,6 +6,9 @@ category: Copyleft
 owner: Insecure.Com
 homepage_url: https://web.archive.org/web/20211215231956/https://svn.nmap.org/nmap/LICENSE
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-npsl-exception-0.94
 faq_url: https://nmap.org/npsl/
 ignorable_copyrights:

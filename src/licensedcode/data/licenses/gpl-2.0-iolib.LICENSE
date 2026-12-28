@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 notes: replaced by iolib-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 ---
 
 This is part of libio/iostream, providing -*- C++ -*- input/output.

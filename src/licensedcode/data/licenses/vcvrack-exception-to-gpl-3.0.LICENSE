@@ -6,6 +6,9 @@ category: Non-Commercial
 owner: VCVRack
 homepage_url: https://github.com/VCVRack/Rack/blob/v2/LICENSE.md#vcv-rack-non-commercial-plugin-license-exception
 is_exception: yes
+exception_to:
+    - gpl-3.0-plus
+    - gpl-3.0
 spdx_license_key: LicenseRef-scancode-vcvrack-exception-to-gpl-3.0
 faq_url: https://vcvrack.com/manual/PluginLicensing
 standard_notice: |

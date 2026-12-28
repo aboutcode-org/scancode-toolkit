@@ -7,6 +7,9 @@ owner: Trolltech
 homepage_url: http://www.trolltech.com/products/qt/gplexception/
 notes: Trolltech is now The Qt Company
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-trolltech-gpl-exception-1.0
 ---
 

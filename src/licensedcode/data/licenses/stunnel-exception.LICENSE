@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: Stunnel
 notes: similar to the strongswan-exception LICENSE
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: stunnel-exception
 other_urls:
     - https://github.com/mtrojnar/stunnel/blob/master/COPYING.md

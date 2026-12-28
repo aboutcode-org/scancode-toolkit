@@ -5,6 +5,9 @@ name: Qt-QCA exception to GPL 2.0
 category: Copyleft Limited
 owner: Psi Project
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: LicenseRef-scancode-qt-qca-exception-2.0
 other_urls:
     - http://www.gnu.org/licenses/gpl-2.0.txt

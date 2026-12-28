@@ -9,6 +9,19 @@ category: Copyleft Limited
 owner: Free Software Foundation (FSF)
 notes: replaced by libtool-exception-2.0
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
+    - lgpl-2.0-plus
+    - lgpl-2.0
+    - lgpl-2.1-plus
+    - lgpl-2.1
+    - lgpl-3.0-plus
+    - lgpl-3.0
 ---
 
 This library is free software; you can redistribute it and/or modify it under 

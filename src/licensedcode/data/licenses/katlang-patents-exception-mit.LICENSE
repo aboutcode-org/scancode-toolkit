@@ -6,6 +6,8 @@ category: Patent License
 owner: KatLang
 homepage_url: https://github.com/katlangorg/katlangnet/blob/main/PATENTS
 is_exception: yes
+exception_to:
+    - mit
 spdx_license_key: LicenseRef-scancode-katlang-patents-exception-mit
 ---
 

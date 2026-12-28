@@ -8,6 +8,13 @@ name: GPL 2.0 or later with Ada exception
 category: Copyleft Limited
 owner: Dmitriy Anisimkov
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 other_urls:
     - http://ada-ru.org/
     - http://zlib-ada.sourceforge.net/

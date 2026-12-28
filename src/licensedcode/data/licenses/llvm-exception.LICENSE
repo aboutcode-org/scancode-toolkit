@@ -6,6 +6,8 @@ category: Permissive
 owner: llvm Project
 homepage_url: http://llvm.org/foundation/relicensing/LICENSE.txt
 is_exception: yes
+exception_to:
+    - apache-2.0
 spdx_license_key: LLVM-exception
 other_urls:
     - http://www.apache.org/licenses/LICENSE-2.0.txt

@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Add exception_to license attribute and resolve license exception
+https://github.com/aboutcode-org/scancode-toolkit/issues/3484
+
 v33.0.0 - 2026-10-30
 ------------------------
 
@@ -40,6 +43,7 @@ v33.0.0 - 2026-10-30
 
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
+
 
 v33.0.0rc1 - 2026-05-14
 ------------------------

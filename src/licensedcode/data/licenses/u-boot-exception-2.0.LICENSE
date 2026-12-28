@@ -5,6 +5,9 @@ name: U-Boot exception to GPL 2.0
 category: Copyleft Limited
 owner: U-Boot
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
 spdx_license_key: u-boot-exception-2.0
 other_urls:
     - http://git.denx.de/?p=u-boot.git;a=blob;f=Licenses/Exceptions

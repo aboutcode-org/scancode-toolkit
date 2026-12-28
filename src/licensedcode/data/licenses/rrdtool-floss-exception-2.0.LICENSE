@@ -6,6 +6,9 @@ category: Copyleft Limited
 owner: RRDtool Project
 homepage_url: https://raw.github.com/oetiker/rrdtool-1.x/master/COPYRIGHT
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 spdx_license_key: RRDtool-FLOSS-exception-2.0
 other_spdx_license_keys:
     - LicenseRef-scancode-rrdtool-floss-exception-2.0

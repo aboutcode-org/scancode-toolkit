@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: DUNE Project
 homepage_url: https://dune-project.org/about/license/
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
+    - gpl-3.0
+    - gpl-3.0-plus
+    - gpl-1.0
+    - gpl-1.0-plus
 spdx_license_key: LicenseRef-scancode-dune-exception
 text_urls:
     - https://github.com/dune-project/dune-common/blob/master/LICENSE.md

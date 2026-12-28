@@ -6,6 +6,22 @@ category: Proprietary Free
 owner: Corporate Accountability Lab
 homepage_url: https://legaldesign.org/cccal-license
 is_exception: yes
+exception_to:
+    - cc-by-nc-4.0
+    - cc-by-nc-sa-4.0
+    - cc-by-nc-nd-4.0
+    - cc-by-nc-3.0
+    - cc-by-nc-sa-3.0
+    - cc-by-nc-nd-3.0
+    - cc-by-nc-2.5
+    - cc-by-nc-sa-2.5
+    - cc-by-nc-nd-2.5
+    - cc-by-nc-2.0
+    - cc-by-nc-sa-2.0
+    - cc-by-nc-nd-2.0
+    - cc-by-nc-1.0
+    - cc-by-nc-sa-1.0
+    - cc-by-nc-nd-1.0
 spdx_license_key: LicenseRef-scancode-accountability-commercial-1.1
 other_spdx_license_keys:
     - LicenseRef-scancode-corporate-accountability-commercial-1.1

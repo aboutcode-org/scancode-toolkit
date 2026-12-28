@@ -6,6 +6,13 @@ category: Copyleft Limited
 owner: PyInstaller Project
 homepage_url: https://github.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt
 is_exception: yes
+exception_to:
+    - gpl-2.0-plus
+    - gpl-2.0
+    - gpl-3.0-plus
+    - gpl-3.0
+    - gpl-1.0-plus
+    - gpl-1.0
 spdx_license_key: Bootloader-exception
 other_urls:
     - http://www.gnu.org/licenses/gpl-2.0.txt

@@ -9,6 +9,9 @@ category: Copyleft Limited
 owner: Linux Foundation
 notes: replaced by linux-syscall-exception-gpl
 is_exception: yes
+exception_to:
+    - gpl-2.0
+    - gpl-2.0-plus
 ---
 
 NOTE! This copyright does *not* cover user programs that use kernel
