@@ -16,6 +16,7 @@ from commoncode.resource import Codebase
 from scancode.cli_test_utils import run_scan_click
 from scancode.cli_test_utils import check_json_scan
 from scancode_config import REGEN_TEST_FIXTURES
+from summarycode.classify import is_manifest_path
 from summarycode.classify import set_classification_flags
 from summarycode.classify_plugin import FileClassifier
 
@@ -77,3 +78,37 @@ class TestClassify(FileDrivenTesting):
         expected_file = self.get_test_loc('classify/with_package_data.expected.json')
         run_scan_click(['--info', '--classify', '--package', '--json-pp', result_file, test_dir])
         check_json_scan(expected_file, result_file, remove_file_date=True, regen=REGEN_TEST_FIXTURES)
+
+    def test_is_manifest_path_dynamic_handler_patterns(self):
+        manifest_paths = [
+            'go.mod',
+            'sub/go.sum',
+            'uv.lock',
+            'poetry.lock',
+            'requirements.txt',
+            'requirements/dev.txt',
+            'package-lock.json',
+            'yarn.lock',
+            'pnpm-lock.yaml',
+            'Cargo.lock',
+            'Gemfile',
+            'Gemfile.lock',
+            'pubspec.yaml',
+            'pubspec.lock',
+            'Package.resolved',
+            'build.gradle.kts',
+            'pom.properties',
+        ]
+        for path in manifest_paths:
+            assert is_manifest_path(path), f'Expected manifest path: {path}'
+
+        non_manifest_paths = [
+            'src/main.py',
+            'README.md',
+            'app.exe',
+            'lib.dll',
+            'my_package.json',
+            'archive.jar',
+        ]
+        for path in non_manifest_paths:
+            assert not is_manifest_path(path), f'Unexpected manifest path: {path}'
