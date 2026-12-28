@@ -46,4 +46,6 @@ license:
     Exception IDs on the right-hand side of ``WITH`` and proposes using a single
     ``LicenseRef-`` identifier that encompasses both the base license terms and the
     exception clause. ScanCode retains ``WITH`` to preserve the distinction between the
-    base license and the exception.
+    base license and the exception. As a result, SPDX 2.x validators (such
+    as ``pyspdxtools``) may report validation errors for ``WITH LicenseRef-scancode-...``
+    expressions (especially when a detection UUID suffix is appended in SPDX outputs).
