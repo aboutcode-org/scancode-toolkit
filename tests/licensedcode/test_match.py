@@ -2083,3 +2083,36 @@ class TestCollectLicenseMatchTexts(FileBasedTesting):
             expected_texts=expected_texts,
             whole_lines=True,
         )
+
+    def test_license_tag_does_not_match_across_lines_into_hyphenated_identifier(self):
+        idx = cache.get_index()
+        query_string = (
+            '## License\n\n'
+            '_unicode-match-property-value-ecmascript_ is available under the '
+            '[MIT](https://mths.be/mit) license.\n'
+        )
+        matches = idx.match(query_string=query_string)
+        assert [m.rule.license_expression for m in matches] == ['mit', 'mit']
+
+        # Underscore-joined identifier across lines is also not matched
+        query_underscore = (
+            '## License\n\n'
+            '_unicode_utils_ is available under the MIT license.\n'
+        )
+        matches_underscore = idx.match(query_string=query_underscore)
+        assert [m.rule.license_expression for m in matches_underscore] == ['mit']
+
+        # Standalone tag across a blank line still matches (including italicized)
+        matches_standalone = idx.match(query_string='## License\n\nUnicode\n')
+        assert [m.rule.license_expression for m in matches_standalone] == ['unicode']
+
+        matches_italic = idx.match(query_string='## License\n\n_Unicode_ is the license.\n')
+        assert [m.rule.license_expression for m in matches_italic] == ['unicode']
+
+        # License name split across lines at a hyphen still matches
+        matches_split_hyphen = idx.match(query_string='## License\n\nBSD-\nstyle\n')
+        assert [m.rule.license_expression for m in matches_split_hyphen] == ['bsd-new']
+
+        # Single-line hyphenated tag still matches
+        matches_hyphen = idx.match(query_string='License: BSD-style\n')
+        assert [m.rule.license_expression for m in matches_hyphen] == ['bsd-new']
