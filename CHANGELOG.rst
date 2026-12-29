@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Normalize FreeBSD compact manifest license and category values, ignore malformed
+  text fields, and skip non-mapping documents instead of crashing.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5745
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
