@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Show and wire the LicenseDB search box across all generated HTML pages
+  (list, detail, and help pages).
+  https://github.com/aboutcode-org/scancode-licensedb/issues/42
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
