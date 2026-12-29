@@ -1,6 +1,6 @@
 [
   {
-    "type": "pubspec",
+    "type": "pub",
     "namespace": null,
     "name": null,
     "version": null,
@@ -38,29 +38,7 @@
     "extra_data": {},
     "dependencies": [
       {
-        "purl": "pkg:pubspec/dart",
-        "extracted_requirement": ">=2.12.0 <3.0.0",
-        "scope": "sdk",
-        "is_runtime": true,
-        "is_optional": false,
-        "is_pinned": false,
-        "is_direct": true,
-        "resolved_package": {},
-        "extra_data": {}
-      },
-      {
-        "purl": "pkg:pubspec/flutter",
-        "extracted_requirement": ">=1.24.0-7.0",
-        "scope": "sdk",
-        "is_runtime": true,
-        "is_optional": false,
-        "is_pinned": false,
-        "is_direct": true,
-        "resolved_package": {},
-        "extra_data": {}
-      },
-      {
-        "purl": "pkg:pubspec/async@2.6.1",
+        "purl": "pkg:pub/async@2.6.1",
         "extracted_requirement": "2.6.1",
         "scope": "transitive",
         "is_runtime": true,
@@ -68,10 +46,18 @@
         "is_pinned": true,
         "is_direct": true,
         "resolved_package": {},
-        "extra_data": {}
+        "extra_data": {
+          "dependency": "transitive",
+          "description": {
+            "name": "async",
+            "url": "https://pub.dartlang.org"
+          },
+          "source": "hosted",
+          "version": "2.6.1"
+        }
       },
       {
-        "purl": "pkg:pubspec/cupertino_icons@1.0.3",
+        "purl": "pkg:pub/cupertino_icons@1.0.3",
         "extracted_requirement": "1.0.3",
         "scope": "direct main",
         "is_runtime": true,
@@ -79,10 +65,18 @@
         "is_pinned": true,
         "is_direct": true,
         "resolved_package": {},
-        "extra_data": {}
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "name": "cupertino_icons",
+            "url": "https://pub.dartlang.org"
+          },
+          "source": "hosted",
+          "version": "1.0.3"
+        }
       },
       {
-        "purl": "pkg:pubspec/equatable@2.0.3",
+        "purl": "pkg:pub/equatable@2.0.3",
         "extracted_requirement": "2.0.3",
         "scope": "transitive",
         "is_runtime": true,
@@ -90,10 +84,18 @@
         "is_pinned": true,
         "is_direct": true,
         "resolved_package": {},
-        "extra_data": {}
+        "extra_data": {
+          "dependency": "transitive",
+          "description": {
+            "name": "equatable",
+            "url": "https://pub.dartlang.org"
+          },
+          "source": "hosted",
+          "version": "2.0.3"
+        }
       },
       {
-        "purl": "pkg:pubspec/fake_async@1.2.0",
+        "purl": "pkg:pub/fake_async@1.2.0",
         "extracted_requirement": "1.2.0",
         "scope": "transitive",
         "is_runtime": true,
@@ -101,10 +103,18 @@
         "is_pinned": true,
         "is_direct": true,
         "resolved_package": {},
-        "extra_data": {}
+        "extra_data": {
+          "dependency": "transitive",
+          "description": {
+            "name": "fake_async",
+            "url": "https://pub.dartlang.org"
+          },
+          "source": "hosted",
+          "version": "1.2.0"
+        }
       },
       {
-        "purl": "pkg:pubspec/firebase_auth@2.0.0",
+        "purl": "pkg:pub/firebase_auth@2.0.0",
         "extracted_requirement": "2.0.0",
         "scope": "direct main",
         "is_runtime": true,
@@ -112,7 +122,15 @@
         "is_pinned": true,
         "is_direct": true,
         "resolved_package": {},
-        "extra_data": {}
+        "extra_data": {
+          "dependency": "direct main",
+          "description": {
+            "name": "firebase_auth",
+            "url": "https://pub.dartlang.org"
+          },
+          "source": "hosted",
+          "version": "2.0.0"
+        }
       }
     ],
     "repository_homepage_url": null,
