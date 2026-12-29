@@ -77,10 +77,14 @@
         "paging": false,
         "ordering": true,
         "info": true,
+        "language": {
+          "info": "Showing _TOTAL_ licenses",
+          "infoFiltered": "(filtered from _MAX_ total licenses)",
+          "infoEmpty": "Showing 0 licenses"
+        },
         "infoCallback": function(settings, start, end, max, total, pre) {
-          let show_active_link = ' (<a id="toggle-deprecated" href="#">show deprecated</a>)';
           let show_deprecated_link = ' (<a id="toggle-deprecated" href="#">show deprecated</a>)';
-          return pre.replace(/entries/g, "licenses") + show_deprecated_link;
+          return pre + show_deprecated_link;
         },
         // Display "info" on top
         "sDom": '<"top"<"actions">lfpi<"clear">><"clear">rt<"bottom">',
