@@ -173,6 +173,72 @@ class TestCargo(PackageTester):
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
 
+    def test_cargo_crate_files_are_assigned_to_package(self):
+        import json
+
+        crate_dir = self.get_temp_dir('crate')
+        src_dir = os.path.join(crate_dir, 'src')
+        os.makedirs(src_dir)
+
+        with open(os.path.join(crate_dir, 'Cargo.toml'), 'w') as f:
+            f.write(
+                '[package]\n'
+                'name = "example_crate"\n'
+                'version = "0.1.0"\n'
+                'license = "MIT"\n'
+            )
+        with open(os.path.join(crate_dir, 'Cargo.lock'), 'w') as f:
+            f.write('version = 3\n')
+        with open(os.path.join(crate_dir, 'README.md'), 'w') as f:
+            f.write('# Example\n')
+        with open(os.path.join(src_dir, 'lib.rs'), 'w') as f:
+            f.write('pub fn hello() {}\n')
+
+        result_file = self.get_temp_file('results.json')
+        run_scan_click(['--package', crate_dir, '--json', result_file])
+        with open(result_file) as f:
+            scan_data = json.load(f)
+
+        assert len(scan_data['packages']) == 1
+        package_uid = scan_data['packages'][0]['package_uid']
+        for resource in scan_data['files']:
+            assert package_uid in resource['for_packages'], resource['path']
+
+    def test_cargo_nested_crate_is_not_assigned_to_parent(self):
+        import json
+
+        parent_dir = self.get_temp_dir('parent')
+        parent_src = os.path.join(parent_dir, 'src')
+        child_dir = os.path.join(parent_dir, 'child')
+        child_src = os.path.join(child_dir, 'src')
+        os.makedirs(parent_src)
+        os.makedirs(child_src)
+
+        with open(os.path.join(parent_dir, 'Cargo.toml'), 'w') as f:
+            f.write('[package]\nname = "parent"\nversion = "0.1.0"\n')
+        with open(os.path.join(parent_src, 'lib.rs'), 'w') as f:
+            f.write('pub fn parent() {}\n')
+        with open(os.path.join(child_dir, 'Cargo.toml'), 'w') as f:
+            f.write('[package]\nname = "child"\nversion = "0.1.0"\n')
+        with open(os.path.join(child_src, 'lib.rs'), 'w') as f:
+            f.write('pub fn child() {}\n')
+
+        result_file = self.get_temp_file('results.json')
+        run_scan_click(['--package', parent_dir, '--json', result_file])
+        with open(result_file) as f:
+            scan_data = json.load(f)
+
+        uids_by_name = {pkg['name']: pkg['package_uid'] for pkg in scan_data['packages']}
+        parent_uid = uids_by_name['parent']
+        child_uid = uids_by_name['child']
+
+        by_path = {res['path']: res['for_packages'] for res in scan_data['files']}
+        assert by_path['parent/Cargo.toml'] == [parent_uid]
+        assert by_path['parent/src/lib.rs'] == [parent_uid]
+        assert by_path['parent/child'] == [child_uid]
+        assert by_path['parent/child/Cargo.toml'] == [child_uid]
+        assert by_path['parent/child/src/lib.rs'] == [child_uid]
+
 
 PERSON_PARSER_TEST_TABLE = [
     ('Barney Rubble <b@rubble.com>', ('Barney Rubble ', '<b@rubble.com>')),
