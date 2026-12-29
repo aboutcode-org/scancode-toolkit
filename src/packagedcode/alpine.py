@@ -1423,7 +1423,7 @@ def detect_declared_license(declared):
         (cleaned declared license, detected license expression, license_detections)
     - cleaned declared license and detected license expression are strings.
     - license_detections is a list of LicenseDetection.
-    - Any of these can be None.
+    - Any of the two strings can be None.
     """
     if alpine_detection := get_alpine_license_detection(declared):
         return (
@@ -1432,7 +1432,7 @@ def detect_declared_license(declared):
             alpine_detection.license_detections,
         )
     else:
-        return None, None, None
+        return None, None, []
 
 
 def get_license_symbols(extra_licenses):
