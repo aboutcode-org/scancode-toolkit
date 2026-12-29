@@ -9,13 +9,16 @@
 
 import os
 import fnmatch
+import hashlib
 import pickle
+import sys
 import multiregex
 
 import attr
 import click
 
 from collections import defaultdict
+from contextlib import suppress
 
 from commoncode.fileutils import create_dir
 from packagedcode import APPLICATION_PACKAGE_DATAFILE_HANDLERS
@@ -38,7 +41,9 @@ PICKLE_PROTOCOL = 4
 
 PACKAGE_INDEX_LOCK_TIMEOUT = 60
 PACKAGE_INDEX_DIR = 'package_patterns_index'
-PACKAGE_INDEX_FILENAME = 'index_cache'
+# Increase this when the way the cached index is built or stored changes, so
+# that caches saved by older code are not loaded.
+PACKAGE_INDEX_FORMAT_VERSION = 1
 PACKAGE_LOCKFILE_NAME = 'scancode_package_index_lockfile'
 
 
@@ -81,10 +86,16 @@ class PkgManifestPatternsCache:
         - If the cache exists, it is returned unless corrupted.
         - If ``force`` is True, or if the cache does not exist a new index is built
           and cached.
+        - If the new index cannot be saved, for instance because the cache
+          directory is read-only, it is still returned unless ``force`` is True.
         """
         idx_cache_dir = os.path.join(packagedcode_cache_dir, PACKAGE_INDEX_DIR)
         create_dir(idx_cache_dir)
-        cache_file = os.path.join(idx_cache_dir, PACKAGE_INDEX_FILENAME)
+        cache_file_name = get_cache_file_name(
+            system_package_datafile_handlers=system_package_datafile_handlers,
+            application_package_datafile_handlers=application_package_datafile_handlers,
+        )
+        cache_file = os.path.join(idx_cache_dir, cache_file_name)
         has_cache = os.path.exists(cache_file) and os.path.getsize(cache_file)
 
         # bypass build if cache exists
@@ -129,7 +140,16 @@ class PkgManifestPatternsCache:
                     application_package_matcher=application_package_matcher,
                     all_package_matcher=all_package_matcher,
                 )
-                package_cache.dump(cache_file)
+                try:
+                    package_cache.dump(cache_file)
+                except OSError:
+                    # for instance a read-only cache directory: use the new
+                    # index without saving it, and do not leave a partially
+                    # written cache file behind
+                    if force:
+                        raise
+                    with suppress(OSError):
+                        os.remove(cache_file)
                 return package_cache
 
         except lockfile.LockTimeout:
@@ -142,6 +162,34 @@ class PkgManifestPatternsCache:
         """
         with open(cache_file, 'wb') as fn:
             pickle.dump(self, fn, protocol=PICKLE_PROTOCOL)
+
+
+def get_cache_file_name(
+    system_package_datafile_handlers,
+    application_package_datafile_handlers,
+):
+    r"""
+    Return the name of the cache file for the given datafile handlers and the
+    running Python version.
+
+    The cached regex patterns are built with fnmatch.translate(), whose output
+    depends on the Python version: Python 3.11 and up use atomic groups "(?>...)"
+    that Python 3.10 cannot compile, and Python 3.14 ends patterns with "\z" that
+    older versions cannot compile. The cache also needs to be rebuilt when the
+    handlers or their path patterns change, such as after an upgrade, and when
+    PACKAGE_INDEX_FORMAT_VERSION changes.
+    """
+    python_tag = f'py{sys.version_info.major}{sys.version_info.minor}'
+    patterns_by_handler = [
+        [(handler.datasource_id, list(handler.path_patterns)) for handler in datafile_handlers]
+        for datafile_handlers in (
+            system_package_datafile_handlers,
+            application_package_datafile_handlers,
+        )
+    ]
+    cache_key = repr((PACKAGE_INDEX_FORMAT_VERSION, patterns_by_handler))
+    cache_digest = hashlib.sha256(cache_key.encode('utf-8')).hexdigest()[:16]
+    return f'index_cache-{python_tag}-{cache_digest}'
 
 
 def get_prematchers_from_glob_pattern(pattern):

@@ -44,6 +44,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Jiyeong Seok @dd-jy
 - Johannes Najjar @joshovi
 - Jose Nazario @paralax
+- Joshua Herbert Japheth @stredevirad
 - Kevin Ji @KevinJi22
 - Lali Akhil Raj @lf32
 - Lemo Shi @lemoshi
