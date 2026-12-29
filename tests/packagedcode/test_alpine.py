@@ -8,8 +8,10 @@
 #
 
 import os.path
+from pathlib import Path
 
 from packagedcode import alpine
+from packagedcode.plugin_package import get_installed_packages
 from packages_test_utils  import build_tests
 from packages_test_utils import check_result_equals_expected_json
 from packages_test_utils import PackageTester
@@ -71,6 +73,20 @@ class TestAlpineInstalledPackage(PackageTester):
         expected_file = self.get_test_loc('alpine/alpine-container-layer.tar.xz-get-installed-expected.json')
         results = list(get_installed_packages(test_dir))
         self.check_packages_data(results, expected_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+    def test_get_installed_packages_alpine_with_virtual_package_without_license(self):
+        test_dir = self.get_temp_dir()
+        database = Path(test_dir, 'lib/apk/db/installed')
+        database.parent.mkdir(parents=True)
+        database.write_text(
+            'P:.redis-rundeps\nV:20261123.191044\nT:virtual meta package\nL:\n\n'
+            'P:musl\nV:1.2.5-r0\nT:the musl c library\nL:MIT\n\n'
+        )
+        results = [
+            (package.name, package.declared_license_expression)
+            for package in get_installed_packages(test_dir)
+        ]
+        assert results == [('.redis-rundeps', None), ('musl', 'mit')]
 
 
 def apkbuild_tester(location):
