@@ -110,6 +110,11 @@
         }
       });
 
+      searchbox.closest("form").on("submit", function(event) {
+        event.preventDefault();
+        searchbox.keyup();
+      });
+
       let search = url_params.get('search');
       if (search) {
         searchbox.val(search);
