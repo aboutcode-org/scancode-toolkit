@@ -13,6 +13,11 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Fix the import typo in ``commoncode.fetch.ping_url``: it imported
+  ``urlib.request`` and fell back to ``urllib2``, so ``ping_url()`` always
+  raised ``ModuleNotFoundError`` on Python 3.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5423
+
 
 v33.0.0 - 2026-10-30
 ------------------------
