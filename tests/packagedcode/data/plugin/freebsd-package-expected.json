@@ -11,7 +11,7 @@
       },
       "subpath": null,
       "primary_language": null,
-      "description": "Dmidecode is a tool or dumping a computer's DMI (some say SMBIOS) table\ncontents in a human-readable format. The output contains a description of the\nsystem's hardware components, as well as other useful pieces of information\nsuch as serial numbers and BIOS revision.\n\nWWW: http://www.nongnu.org/dmidecode/",
+      "description": "Dmidecode is a tool or dumping a computer's DMI (some say SMBIOS) table\ncontents in a human-readable format. The output contains a description of the\nsystem's hardware components, as well as other useful pieces of information\nsuch as serial numbers and BIOS revision.",
       "release_date": null,
       "parties": [
         {
@@ -27,7 +27,7 @@
       ],
       "homepage_url": "http://www.nongnu.org/dmidecode/",
       "download_url": "https://pkg.freebsd.org/freebsd:10:x86:64/latest/All/dmidecode-2.12.txz",
-      "size": null,
+      "size": 188874,
       "sha1": null,
       "md5": null,
       "sha256": null,
@@ -102,7 +102,7 @@
           },
           "subpath": null,
           "primary_language": null,
-          "description": "Dmidecode is a tool or dumping a computer's DMI (some say SMBIOS) table\ncontents in a human-readable format. The output contains a description of the\nsystem's hardware components, as well as other useful pieces of information\nsuch as serial numbers and BIOS revision.\n\nWWW: http://www.nongnu.org/dmidecode/",
+          "description": "Dmidecode is a tool or dumping a computer's DMI (some say SMBIOS) table\ncontents in a human-readable format. The output contains a description of the\nsystem's hardware components, as well as other useful pieces of information\nsuch as serial numbers and BIOS revision.",
           "release_date": null,
           "parties": [
             {
@@ -118,7 +118,7 @@
           ],
           "homepage_url": "http://www.nongnu.org/dmidecode/",
           "download_url": "https://pkg.freebsd.org/freebsd:10:x86:64/latest/All/dmidecode-2.12.txz",
-          "size": null,
+          "size": 188874,
           "sha1": null,
           "md5": null,
           "sha256": null,

@@ -13,6 +13,8 @@ import logging
 
 import saneyaml
 
+from packageurl import PackageURL
+
 from packagedcode import models
 
 """
@@ -93,6 +95,13 @@ class CompactManifestHandler(models.DatafileHandler):
             value = yaml_data.get(source) or None
             if value:
                 func(value, package_data)
+
+        flatsize = yaml_data.get('flatsize')
+        if isinstance(flatsize, int):
+            package_data.size = flatsize
+
+        package_data.description = strip_www_line(package_data.description)
+        package_data.dependencies = get_dependencies(yaml_data.get('deps'))
 
         # license_mapper needs multiple fields
         license_mapper(yaml_data, package_data)
@@ -184,6 +193,49 @@ def license_mapper(freebsd_manifest, package):
 
     package.extracted_license_statement = extracted_license_statement
     return
+
+
+def strip_www_line(description):
+    """
+    Return ``description`` without its trailing "WWW: <url>" line. FreeBSD ports
+    repeat the homepage there and it is already stored in ``homepage_url``.
+    """
+    if not description:
+        return description
+    lines = description.rstrip().splitlines()
+    if lines and lines[-1].strip().startswith('WWW:'):
+        lines = lines[:-1]
+    return '\n'.join(lines).strip() or None
+
+
+def get_dependencies(deps):
+    """
+    Return a list of DependentPackage mappings from a manifest ``deps`` mapping of
+    {name: {"origin": ..., "version": ...}}.
+    """
+    dependencies = []
+    if not isinstance(deps, dict):
+        return dependencies
+    for name, details in deps.items():
+        details = details if isinstance(details, dict) else {}
+        version = details.get('version') or None
+        origin = details.get('origin') or None
+        purl = PackageURL(
+            type='freebsd',
+            name=name,
+            version=version,
+            qualifiers=dict(origin=origin) if origin else None,
+        )
+        dependency = models.DependentPackage(
+            purl=purl.to_string(),
+            extracted_requirement=version,
+            scope='runtime',
+            is_runtime=True,
+            is_optional=False,
+            is_pinned=bool(version),
+        )
+        dependencies.append(dependency.to_dict())
+    return dependencies
 
 
 def maintainer_mapper(maintainer, package):
