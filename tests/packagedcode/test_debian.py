@@ -8,6 +8,7 @@
 #
 
 import os.path
+from pathlib import Path
 from unittest.case import skipIf
 
 from commoncode.system import on_windows
@@ -19,6 +20,7 @@ from scancode.cli_test_utils import run_scan_click
 from scancode_config import REGEN_TEST_FIXTURES
 from packagedcode.debian import build_package_data_from_package_filename
 from packagedcode.debian import DebianDebPackageHandler
+from packagedcode.plugin_package import get_installed_packages
 
 
 @skipIf(on_windows, 'These tests contain files that are not legit on Windows.')
@@ -45,6 +47,46 @@ class TestDebianPackageGetInstalledPackages(PackageTester):
         expected_file = self.get_test_loc('debian/debian-container-layer.tar.xz.get-installed-expected.json')
         results = list(get_installed_packages(test_dir))
         self.check_packages_data(results, expected_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+    def create_rootfs(self, status_path):
+        """
+        Return the location of a directory containing a file and a "rootfs". This
+        rootfs has a "foo" package, installed using the dpkg database at
+        ``status_path``, and another rootfs nested in "srv".
+        """
+        test_dir = Path(self.get_temp_dir()) / 'host'
+        rootfs = test_dir / 'rootfs'
+        contents_by_path = {
+            status_path: 'Package: foo\nStatus: install ok installed\nVersion: 1.0\n',
+            'var/lib/dpkg/info/foo.md5sums': 'abc  usr/bin/foo\ndef  ../outside\n',
+            '../outside': 'outside',
+            'usr/bin/foo': 'foo',
+            'usr/share/doc/foo/copyright': 'License: MIT\n',
+            'srv/usr/share/doc/foo/copyright': 'License: GPL-2.0\n',
+        }
+        for path, content in contents_by_path.items():
+            location = rootfs / path
+            location.parent.mkdir(parents=True, exist_ok=True)
+            location.write_text(content)
+        return str(test_dir)
+
+    def test_get_installed_packages_debian_only_uses_files_of_the_package_rootfs(self):
+        test_dir = self.create_rootfs(status_path='var/lib/dpkg/status')
+        package, = get_installed_packages(test_dir)
+        assert sorted(resource.path for resource in package.resources) == [
+            'host/rootfs/usr/bin/foo',
+            'host/rootfs/usr/share/doc/foo/copyright',
+            'host/rootfs/var/lib/dpkg/info/foo.md5sums',
+        ]
+        missing = package.extra_data['missing_file_references']
+        assert [ref['path'] for ref in missing] == ['../outside']
+
+    def test_get_installed_packages_distroless_only_uses_files_of_the_package_rootfs(self):
+        test_dir = self.create_rootfs(status_path='var/lib/dpkg/status.d/foo')
+        package, = get_installed_packages(test_dir)
+        assert [resource.path for resource in package.resources] == [
+            'host/rootfs/usr/share/doc/foo/copyright',
+        ]
 
 
 class TestDebian(PackageTester):

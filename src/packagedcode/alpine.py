@@ -28,6 +28,7 @@ from packagedcode.licensing import get_declared_license_expression_spdx
 from packagedcode.licensing import get_license_detections_and_expression
 from packagedcode.utils import combine_expressions
 from packagedcode.utils import get_ancestor
+from packagedcode.utils import get_descendant
 from textcode.analysis import as_unicode
 
 
@@ -99,14 +100,14 @@ class AlpineInstalledDatabaseHandler(models.DatafileHandler):
         }
 
         resources = []
-        for res in root_resource.walk(codebase):
-            ref = file_references_by_path.get(res.path)
-            if not ref:
+        for ref_path, ref in list(file_references_by_path.items()):
+            res = get_descendant(ref.path, root_resource, codebase)
+            if not res:
                 continue
 
             # path is found and processed: remove it, so we can check if we
             # found all of them
-            del file_references_by_path[res.path]
+            del file_references_by_path[ref_path]
             resources.append(res)
 
         # if we have left over file references, add these to extra data

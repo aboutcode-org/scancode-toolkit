@@ -7,6 +7,8 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
+from pathlib import PurePosixPath
+
 from packageurl import PackageURL
 
 try:
@@ -164,6 +166,19 @@ def get_ancestor(levels_up, resource, codebase):
             return
         rounds += 1
     return resource
+
+
+def get_descendant(path, resource, codebase):
+    """
+    Return the descendant Resource of ``resource`` at the relative ``path`` in
+    ``codebase`` or None.
+    """
+    descendant_path = str(PurePosixPath(resource.path, path))
+    descendant = codebase.get_resource(descendant_path)
+    # get_resource() resolves "..", which may lead outside of the resource
+    is_exact_path = descendant and descendant.path == descendant_path
+    if is_exact_path and descendant_path != resource.path:
+        return descendant
 
 
 def find_root_from_paths(paths, resource, codebase):

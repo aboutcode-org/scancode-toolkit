@@ -7,8 +7,12 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from commoncode.resource import Codebase
+from packagedcode.utils import get_descendant
 from packagedcode.utils import normalize_vcs_url
 
 
@@ -128,3 +132,16 @@ class TestPackageUtils(TestCase):
         assert normalize_vcs_url(None) == None
         assert normalize_vcs_url('') == None
         assert normalize_vcs_url(' ') == None
+
+    def test_get_descendant(self):
+        with TemporaryDirectory() as temp_dir:
+            Path(temp_dir, 'codebase/rootfs/bin').mkdir(parents=True)
+            Path(temp_dir, 'codebase/outside').mkdir()
+            codebase = Codebase(str(Path(temp_dir, 'codebase')))
+
+        rootfs = codebase.get_resource('codebase/rootfs')
+        assert get_descendant('bin', rootfs, codebase).path == 'codebase/rootfs/bin'
+        assert get_descendant('./bin', rootfs, codebase).path == 'codebase/rootfs/bin'
+        assert get_descendant('missing', rootfs, codebase) is None
+        assert get_descendant('../outside', rootfs, codebase) is None
+        assert get_descendant('', rootfs, codebase) is None
