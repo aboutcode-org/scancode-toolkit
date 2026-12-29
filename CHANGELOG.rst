@@ -13,6 +13,8 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Detect the short "This code is subject to the GNU General Public License v3"
+  notice as ``gpl-3.0``.
 
 v33.0.0 - 2026-10-30
 ------------------------

@@ -13,6 +13,7 @@ import pytest
 from commoncode.testcase import FileDrivenTesting
 
 from scancode.api import get_licenses
+from scancode.cli_test_utils import check_json
 from scancode.cli_test_utils import check_json_scan
 from scancode.cli_test_utils import run_scan_click
 from scancode_config import REGEN_TEST_FIXTURES
@@ -29,6 +30,13 @@ def test_license_detection_api_works():
     test_loc = test_env.get_test_loc('plugin_license/scan/e2fsprogs/e2fsprogs-copyright')
     detections = list(get_licenses(location=test_loc))
     assert detections
+
+
+def test_license_detection_api_gpl_v3_notice():
+    test_loc = test_env.get_test_loc('plugin_license/license-expression/gpl-v3-notice.txt')
+    expected = test_env.get_test_loc('plugin_license/license-expression/gpl-v3-notice.expected.json')
+    results = get_licenses(location=test_loc, include_text=True)
+    check_json(expected, results, regen=REGEN_TEST_FIXTURES)
 
 
 def test_license_detection_plugin_works():
