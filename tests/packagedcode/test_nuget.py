@@ -72,3 +72,10 @@ class TestNuget(PackageTester):
     def test_package_lock_json_is_package_data_file(self):
         test_file = self.get_test_loc('nuget/packages.lock.json')
         assert nuget.NugetPackagesLockHandler.is_datafile(test_file)
+
+    def test_parse_packages_lock_json_without_dependencies(self):
+        test_file = self.get_temp_file('packages.lock.json')
+        with open(test_file, 'w') as lock_file:
+            lock_file.write('{"version": 1, "dependencies": {}}')
+        packages = list(nuget.NugetPackagesLockHandler.parse(test_file))
+        assert [package.dependencies for package in packages] == [[]]
