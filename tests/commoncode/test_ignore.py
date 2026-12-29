@@ -198,6 +198,40 @@ class IgnoreTest(commoncode.testcase.FileBasedTesting):
         assert ignore.is_ignored(test_symlink, {"asdf": "skip"}, {}, skip_special=True)
         assert not ignore.is_ignored(test_symlink, {"asdf": "skip"}, {}, skip_special=False)
 
+    def test_get_ignores_include_exclude_comment_and_blank(self):
+        location = os.path.join(self.get_temp_dir(), "ignore-patterns")
+        with open(location, "w") as patterns_file:
+            patterns_file.write(
+                "\n".join(
+                    [
+                        "/foo/*",
+                        "!/foobar/*",
+                        "",
+                        "#comment",
+                        "   ",
+                        "bar/*",
+                    ]
+                )
+                + "\n"
+            )
+
+        ignores, unignores = ignore.get_ignores(location, include_defaults=False)
+        assert ignores == {"/foo/*": location, "bar/*": location}
+        assert unignores == {"/foobar/*": location}
+
+        ignores, unignores = ignore.get_ignores(location, include_defaults=True)
+        assert ignores["/foo/*"] == location
+        assert ignores["bar/*"] == location
+        assert unignores == {"/foobar/*": location}
+        assert ".git" in ignores
+
+        empty_location = os.path.join(self.get_temp_dir(), "empty-ignore")
+        with open(empty_location, "w") as patterns_file:
+            patterns_file.write("\n#comment\n\n")
+        ignores, unignores = ignore.get_ignores(empty_location, include_defaults=False)
+        assert ignores == {}
+        assert unignores == {}
+
     @skipIf(on_mac or on_windows, "We are only testing on posix for now")
     def test_is_ignored_real_location_skip_special(self):
         test_file_location = self.get_test_loc("ignore/vcs.tgz")
