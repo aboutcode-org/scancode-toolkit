@@ -140,6 +140,25 @@ class BaseNpmHandler(models.DatafileHandler):
                     extra_data = workspace_package.get('extra_data')
                     workspaces = extra_data.get('workspaces')
 
+        # Also look for Nx workspace configuration (nx.json)
+        nx_workspace = None
+        if workspace_root:
+            nx_workspace_path = os.path.join(workspace_root_path, 'nx.json')
+            nx_workspace = codebase.get_resource(path=nx_workspace_path)
+            if nx_workspace and nx_workspace.package_data:
+                nx_extra_data = nx_workspace.package_data[0].get('extra_data')
+                if nx_extra_data:
+                    pkg_data.extra_data = pkg_data.extra_data or {}
+                    pkg_data.extra_data['nx'] = nx_extra_data
+
+        def attach_nx_datafile(pkg):
+            if nx_workspace and nx_workspace.package_data:
+                if nx_workspace.path not in pkg.datafile_paths:
+                    pkg.datafile_paths.append(nx_workspace.path)
+                nx_datasource_id = nx_workspace.package_data[0].get('datasource_id')
+                if nx_datasource_id and nx_datasource_id not in pkg.datasource_ids:
+                    pkg.datasource_ids.append(nx_datasource_id)
+
         workspace_members = cls.get_workspace_members(
             workspaces=workspaces,
             codebase=codebase,
@@ -154,6 +173,7 @@ class BaseNpmHandler(models.DatafileHandler):
                 package_data=pkg_data,
                 datafile_path=package_resource.path,
             )
+            attach_nx_datafile(package)
             package_uid = package.package_uid
 
             package.populate_license_fields()
@@ -169,20 +189,22 @@ class BaseNpmHandler(models.DatafileHandler):
             yield package_resource
 
         elif workspaces:
+            has_root_package = bool((pnpm_workspace or nx_workspace) and pkg_data.purl)
             yield from cls.create_packages_from_workspaces(
                 workspace_members=workspace_members,
                 workspace_root=workspace_root,
                 codebase=codebase,
                 package_adder=package_adder,
-                pnpm=pnpm_workspace and pkg_data.purl,
+                pnpm=has_root_package,
             )
 
             package_uid = None
-            if pnpm_workspace and pkg_data.purl:
+            if has_root_package:
                 package = models.Package.from_package_data(
                     package_data=pkg_data,
                     datafile_path=package_resource.path,
                 )
+                attach_nx_datafile(package)
                 package_uid = package.package_uid
 
                 package.populate_license_fields()
@@ -218,13 +240,13 @@ class BaseNpmHandler(models.DatafileHandler):
         # we yield this as we do not want this further processed
         yield package_resource
 
-        for lock_file in package_resource.siblings(codebase):
-            if lock_file.name in cls.lockfile_names:
-                yield from yield_dependencies_from_package_resource(lock_file, package_uid)
+        for sibling in package_resource.siblings(codebase):
+            if sibling.name in cls.lockfile_names or sibling.name == 'nx.json':
+                yield from yield_dependencies_from_package_resource(sibling, package_uid)
 
-                if package_uid and package_uid not in lock_file.for_packages:
-                    package_adder(package_uid, lock_file, codebase)
-                yield lock_file
+                if package_uid and package_uid not in sibling.for_packages:
+                    package_adder(package_uid, sibling, codebase)
+                yield sibling
 
     @classmethod
     def create_packages_from_workspaces(

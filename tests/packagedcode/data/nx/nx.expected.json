@@ -1,0 +1,164 @@
+[
+  {
+    "type": "npm",
+    "namespace": null,
+    "name": null,
+    "version": null,
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "JavaScript",
+    "description": null,
+    "release_date": null,
+    "parties": [],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": null,
+    "declared_license_expression_spdx": null,
+    "license_detections": [],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": null,
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "defaultProject": "products",
+      "defaultBase": "master",
+      "plugins": [
+        {
+          "plugin": "@nx/eslint/plugin",
+          "options": {
+            "targetName": "lint"
+          }
+        },
+        {
+          "plugin": "@nx/cypress/plugin",
+          "options": {
+            "targetName": "e2e",
+            "ciTargetName": "e2e-ci",
+            "componentTestingTargetName": "component-test"
+          }
+        },
+        {
+          "plugin": "@nx/jest/plugin",
+          "options": {
+            "targetName": "test"
+          }
+        },
+        {
+          "plugin": "@nx/js/typescript",
+          "options": {
+            "typecheck": {
+              "targetName": "typecheck"
+            },
+            "build": {
+              "targetName": "build",
+              "configName": "tsconfig.lib.json",
+              "buildDepsName": "build-deps",
+              "watchDepsName": "watch-deps"
+            }
+          }
+        },
+        {
+          "plugin": "@nx/rsbuild",
+          "options": {
+            "buildTargetName": "build",
+            "devTargetName": "serve",
+            "previewTargetName": "preview",
+            "inspectTargetName": "inspect"
+          }
+        },
+        "@nx/dotnet"
+      ],
+      "nxCloudId": "6818fa611ce2ae97e1fc984f",
+      "nxCloudUrl": "https://staging.nx.app"
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:npm/%40nx/eslint",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:npm/%40nx/cypress",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:npm/%40nx/jest",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:npm/%40nx/js",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:npm/%40nx/rsbuild",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:npm/%40nx/dotnet",
+        "extracted_requirement": null,
+        "scope": "plugins",
+        "is_runtime": false,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "nx_json",
+    "purl": null
+  }
+]
