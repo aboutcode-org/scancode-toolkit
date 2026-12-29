@@ -10,7 +10,7 @@
     },
     "subpath": null,
     "primary_language": null,
-    "description": "Facets is a large collection of core extension methods and module\nadditions for the Ruby programming language. The core extensions\nare unique by virtue of their atomicity. Methods are stored in their\nown files, allowing for highly granular control of requirements.\nThe modules include a variety of useful classes, mixins and\nmicroframeworks, from the Functor to a full-blown SI Units system.\n\nWWW: http://rubyworks.github.io/facets/",
+    "description": "Facets is a large collection of core extension methods and module\nadditions for the Ruby programming language. The core extensions\nare unique by virtue of their atomicity. Methods are stored in their\nown files, allowing for highly granular control of requirements.\nThe modules include a variety of useful classes, mixins and\nmicroframeworks, from the Functor to a full-blown SI Units system.",
     "release_date": null,
     "parties": [
       {
@@ -27,7 +27,7 @@
     ],
     "homepage_url": "http://rubyworks.github.io/facets/",
     "download_url": "https://pkg.freebsd.org/freebsd:10:*/latest/All/rubygem-facets-3.1.0.txz",
-    "size": null,
+    "size": 6402463,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -95,7 +95,30 @@
     "is_private": false,
     "is_virtual": false,
     "extra_data": {},
-    "dependencies": [],
+    "dependencies": [
+      {
+        "purl": "pkg:freebsd/ruby@2.4.4%2C1?origin=lang/ruby24",
+        "extracted_requirement": "2.4.4,1",
+        "scope": "runtime",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:freebsd/ruby24-gems@2.7.6?origin=devel/ruby-gems",
+        "extracted_requirement": "2.7.6",
+        "scope": "runtime",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
     "repository_homepage_url": null,
     "repository_download_url": null,
     "api_data_url": null,

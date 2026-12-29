@@ -10,7 +10,7 @@
     },
     "subpath": null,
     "primary_language": null,
-    "description": "Font Metrics Parser for Prawn\n\nWWW: https://github.com/prawnpdf/ttfunk",
+    "description": "Font Metrics Parser for Prawn",
     "release_date": null,
     "parties": [
       {
@@ -27,7 +27,7 @@
     ],
     "homepage_url": "https://github.com/prawnpdf/ttfunk",
     "download_url": "https://pkg.freebsd.org/freebsd:10:*/latest/All/rubygem-ttfunk-1.5.1.txz",
-    "size": null,
+    "size": 1656569,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -117,7 +117,30 @@
     "is_private": false,
     "is_virtual": false,
     "extra_data": {},
-    "dependencies": [],
+    "dependencies": [
+      {
+        "purl": "pkg:freebsd/ruby@2.4.4%2C1?origin=lang/ruby24",
+        "extracted_requirement": "2.4.4,1",
+        "scope": "runtime",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:freebsd/ruby24-gems@2.7.6?origin=devel/ruby-gems",
+        "extracted_requirement": "2.7.6",
+        "scope": "runtime",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
     "repository_homepage_url": null,
     "repository_download_url": null,
     "api_data_url": null,

@@ -10,7 +10,7 @@
     },
     "subpath": null,
     "primary_language": null,
-    "description": "0d1n is a tool for automating customized attacks against web applications.\nSome of its features:\n\n  - Brute force login names and passwords in authentication forms\n  - Directory disclosure (brute over PATH list and find HTTP status codes)\n  - Tests to find SQL injection and XSS vulnerabilities\n  - Options to load ANTI-CSRF token for each request\n  - Options to use random proxy per request\n\nWWW: https://github.com/CoolerVoid/0d1n",
+    "description": "0d1n is a tool for automating customized attacks against web applications.\nSome of its features:\n\n  - Brute force login names and passwords in authentication forms\n  - Directory disclosure (brute over PATH list and find HTTP status codes)\n  - Tests to find SQL injection and XSS vulnerabilities\n  - Options to load ANTI-CSRF token for each request\n  - Options to use random proxy per request",
     "release_date": null,
     "parties": [
       {
@@ -26,7 +26,7 @@
     ],
     "homepage_url": "https://github.com/CoolerVoid/0d1n",
     "download_url": "https://pkg.freebsd.org/freebsd:10:x86:64/latest/All/0d1n-2.3.txz",
-    "size": null,
+    "size": 85754,
     "sha1": null,
     "md5": null,
     "sha256": null,
@@ -72,7 +72,19 @@
     "is_private": false,
     "is_virtual": false,
     "extra_data": {},
-    "dependencies": [],
+    "dependencies": [
+      {
+        "purl": "pkg:freebsd/curl@7.60.0?origin=ftp/curl",
+        "extracted_requirement": "7.60.0",
+        "scope": "runtime",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
     "repository_homepage_url": null,
     "repository_download_url": null,
     "api_data_url": null,
