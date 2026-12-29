@@ -214,6 +214,7 @@ class NugetPackagesLockHandler(models.DatafileHandler):
             return
 
         top_dependencies = []
+        extra_data = {}
         for target_framework, packages in parsed.get('dependencies', {}).items():
             extra_data = dict(
                 target_framework=target_framework,
