@@ -8,6 +8,7 @@
 #
 
 import os
+import tempfile
 from packagedcode import buildpack
 from packages_test_utils import PackageTester
 from scancode.cli_test_utils import check_json_scan
@@ -79,4 +80,66 @@ class TestBuildpack(PackageTester):
         result_file = self.get_temp_file('results.json')
         run_scan_click(['--package', test_file, '--json-pp', result_file])
         check_json_scan(expected_file, result_file, regen=REGEN_TEST_FIXTURES)
+
+
+def parse_buildpack(content):
+    with tempfile.NamedTemporaryFile(
+        'w', suffix='buildpack.toml', delete=False
+    ) as test_file:
+        test_file.write(content)
+        location = test_file.name
+    try:
+        return list(buildpack.BuildpackHandler.parse(location))
+    finally:
+        os.unlink(location)
+
+
+class TestBuildpackTypeVariations:
+    def test_numeric_version_and_id(self):
+        packages = parse_buildpack(
+            'api = "0.2"\n[buildpack]\nid = "foo/bar"\nversion = 1.2\n'
+        )
+        assert packages[0].version == '1.2'
+
+        packages = parse_buildpack(
+            'api = "0.2"\n[buildpack]\nid = 42\nversion = 2\n'
+        )
+        assert packages[0].version == '2'
+        assert packages[0].extra_data['id'] == '42'
+
+    def test_string_licenses_and_keywords(self):
+        packages = parse_buildpack(
+            'api = "0.2"\n[buildpack]\nid = "foo/bar"\nversion = "1.0"\n'
+            'keywords = "java"\nlicenses = ["Apache-2.0"]\n'
+        )
+        assert packages[0].keywords == ['java']
+        assert 'Apache-2.0' in packages[0].extracted_license_statement
+
+    def test_non_table_dependencies_and_order_groups_are_skipped(self):
+        packages = parse_buildpack(
+            'api = "0.2"\n[buildpack]\nid = "foo/bar"\nversion = "1.0"\n'
+            '[metadata]\ndependencies = ["bar"]\n'
+            '[[order]]\ngroup = ["x"]\n'
+        )
+        assert packages[0].dependencies == []
+
+    def test_dependency_with_numeric_version(self):
+        packages = parse_buildpack(
+            'api = "0.2"\n[buildpack]\nid = "foo/bar"\nversion = "1.0"\n'
+            '[[metadata.dependencies]]\nname = "bar"\nversion = 2\n'
+        )
+        assert packages[0].dependencies[0].purl == 'pkg:generic/bar@2'
+
+    def test_non_table_sections_do_not_crash(self):
+        assert parse_buildpack('buildpack = "foo"\n') == []
+        packages = parse_buildpack(
+            'api = "0.2"\nmetadata = "x"\norder = "x"\n'
+            '[buildpack]\nid = "foo/bar"\nversion = "1.0"\n'
+        )
+        assert packages[0].name == 'bar'
+        packages = parse_buildpack(
+            '[buildpack]\nid = "foo/bar"\nversion = "1.0"\n'
+            '[publish]\nIgnore = "files"\n'
+        )
+        assert packages[0].name == 'bar'
 

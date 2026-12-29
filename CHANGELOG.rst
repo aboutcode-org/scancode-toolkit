@@ -13,6 +13,9 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Fix buildpack.toml parsing crashes on type variations such as an
+  unquoted numeric version or id, string licenses/keywords, and
+  non-table metadata, dependencies, order groups or publish sections.
 
 v33.0.0 - 2026-10-30
 ------------------------
