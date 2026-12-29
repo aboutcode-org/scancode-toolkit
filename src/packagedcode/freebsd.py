@@ -57,8 +57,8 @@ class CompactManifestHandler(models.DatafileHandler):
             datasource_id=cls.datasource_id,
             type=cls.default_package_type,
             qualifiers=dict(
-                arch=yaml_data.get('arch'),
-                origin=yaml_data.get('origin'),
+                arch=text_field(yaml_data.get('arch')),
+                origin=text_field(yaml_data.get('origin')),
             )
         )
 
@@ -68,16 +68,16 @@ class CompactManifestHandler(models.DatafileHandler):
             ('version', 'version'),
             ('www', 'homepage_url'),
             ('desc', 'description'),
-            ('categories', 'keywords'),
         ]
 
         for source, target in plain_fields:
-            value = yaml_data.get(source)
+            value = text_field(yaml_data.get(source))
             if value:
-                if isinstance(value, str):
-                    value = value.strip()
-                if value:
-                    setattr(package_data, target, value)
+                setattr(package_data, target, value)
+
+        categories = text_list(yaml_data.get('categories'))
+        if categories:
+            package_data.keywords = categories
 
         # mapping of top level +COMPACT_MANIFEST items to a function accepting as
         # arguments the package.json element value and returning an iterable of key,
@@ -90,7 +90,7 @@ class CompactManifestHandler(models.DatafileHandler):
 
         for source, func in field_mappers:
             logger.debug('parse: %(source)r, %(func)r' % locals())
-            value = yaml_data.get(source) or None
+            value = text_field(yaml_data.get(source))
             if value:
                 func(value, package_data)
 
@@ -116,7 +116,8 @@ class CompactManifestHandler(models.DatafileHandler):
         with io.open(location, encoding='utf-8') as loc:
             yaml_data = saneyaml.load(loc)
 
-        yield cls._parse(yaml_data, package_only)
+        if isinstance(yaml_data, dict):
+            yield cls._parse(yaml_data, package_only)
 
     @staticmethod
     def get_license_detections_and_expression(package_data):
@@ -163,22 +164,35 @@ class CompactManifestHandler(models.DatafileHandler):
         )
 
 
+def text_field(value):
+    """Return a nonempty text field, or None for malformed values."""
+    return (value.strip() or None) if isinstance(value, str) else None
+
+
+def text_list(value):
+    """Normalize a scalar string or a list of strings without splitting text."""
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    return [item.strip() for item in value if isinstance(item, str) and item.strip()]
+
+
 def license_mapper(freebsd_manifest, package):
     """
     Update ``package`` Package declared licensing using ``freebsd_manifest`` and
     return package. Licensing structure for FreeBSD packages is a list of
     FreeBSD own license keys and a 'licenselogic' field.
     """
-    licenses = freebsd_manifest.get('licenses')
+    licenses = text_list(freebsd_manifest.get('licenses'))
 
     if not licenses:
         return
 
     extracted_license_statement = {}
-    lics = [l.strip() for l in licenses if l and l.strip()]
-    extracted_license_statement['licenses'] = lics
+    extracted_license_statement['licenses'] = licenses
 
-    license_logic = freebsd_manifest.get('licenselogic')
+    license_logic = text_field(freebsd_manifest.get('licenselogic'))
     if license_logic:
         extracted_license_statement['licenselogic'] = license_logic
 
