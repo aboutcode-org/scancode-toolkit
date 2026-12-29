@@ -30,9 +30,7 @@ class BowerJsonHandler(models.DatafileHandler):
             package_data = json.load(loc)
 
         name = package_data.get('name')
-        is_private = False
-        if not name:
-            is_private = True
+        is_private = not name or package_data.get('private') is True
 
         description = package_data.get('description')
         version = package_data.get('version')
