@@ -7,6 +7,7 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
+import json
 import os.path
 
 from packagedcode import swift
@@ -62,6 +63,59 @@ class TestSwiftHandler(PackageTester):
         )
         packages = swift.SwiftShowDependenciesDepLockHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_for_show_dependencies_deplock_missing_or_null_dependencies(self):
+        cases = [
+            ({"name": "my-app", "version": "1.0.0"}, []),
+            ({"name": "my-app", "version": "1.0.0", "dependencies": None}, []),
+            (
+                {
+                    "name": "my-app",
+                    "version": "1.0.0",
+                    "dependencies": [
+                        {
+                            "url": "https://github.com/example/dep-a.git",
+                            "version": "1.0.0",
+                            "dependencies": None,
+                        }
+                    ],
+                },
+                ["dep-a"],
+            ),
+            (
+                {
+                    "name": "my-app",
+                    "version": "1.0.0",
+                    "dependencies": [
+                        {
+                            "url": "https://github.com/example/dep-a.git",
+                            "version": "1.0.0",
+                            "dependencies": [
+                                {
+                                    "url": "https://github.com/example/dep-b.git",
+                                    "version": "1.0.0",
+                                    "dependencies": None,
+                                }
+                            ],
+                        }
+                    ],
+                },
+                ["dep-a", "dep-b"],
+            ),
+        ]
+
+        for payload, expected_dep_names in cases:
+            test_file = self.get_temp_file("json")
+            with open(test_file, "w") as f:
+                json.dump(payload, f)
+
+            packages = list(swift.SwiftShowDependenciesDepLockHandler.parse(test_file))
+            assert len(packages) == 1
+            assert packages[0].name == "my-app"
+            deps = packages[0].dependencies or []
+            assert len(deps) == len(expected_dep_names)
+            for expected_name in expected_dep_names:
+                assert any(expected_name in dep.purl for dep in deps)
 
 
 class TestSwiftEndtoEnd(PackageTester):

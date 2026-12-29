@@ -395,12 +395,14 @@ def get_flatten_dependencies(dependency_tree):
     Get the list of dependencies from the dependency graph where each
     element is a DependentPackage containing its 1st order dependencies.
     """
+    if not dependency_tree:
+            return []
     dependencies = []
     transitive_dependencies = []
 
     # process direct dependency
     for dependency in dependency_tree:
-        transitives = dependency.get("dependencies", [])
+        transitives = dependency.get("dependencies") or []
         transitive_dependencies.append(transitives)
         parent_child_dep = get_dependent_package_from_subtree(
             dependency=dependency,
@@ -415,7 +417,7 @@ def get_flatten_dependencies(dependency_tree):
             continue
 
         for transitive in transitive_dependency_tree:
-            dependencies_of_transitive_dependency = transitive.get("dependencies", [])
+            dependencies_of_transitive_dependency = transitive.get("dependencies") or []
             # add nested dependencies in transitive_dependencies queue for processing
             transitive_dependencies.append(dependencies_of_transitive_dependency)
 
@@ -438,7 +440,7 @@ def get_dependent_package_from_subtree(dependency, is_top_level_dependency):
     dependencies_of_parent = []
     repository_url = dependency.get("url")
     version = dependency.get("version")
-    transitives = dependency.get("dependencies", [])
+    transitives = dependency.get("dependencies") or []
     namespace, name = get_namespace_and_name(repository_url)
     purl = PackageURL(
         type="swift",
