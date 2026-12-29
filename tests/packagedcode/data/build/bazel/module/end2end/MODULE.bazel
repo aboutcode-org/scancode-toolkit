@@ -1,0 +1,16 @@
+# Test fixture for the assembly of a Bazel module with its MODULE.bazel,
+# MODULE.bazel.lock and BUILD files. This is a minimal module modeled on the
+# examples at https://bazel.build/external/module and
+# https://github.com/bazelbuild/examples/tree/main/bzlmod
+# The MODULE.bazel.lock hashes are from the lockfile of
+# https://github.com/google/allocation-instrumenter/blob/master/MODULE.bazel.lock
+
+module(
+    name = "hello_module",
+    version = "1.2.0",
+    compatibility_level = 1,
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "platforms", version = "1.0.0", dev_dependency = True)
