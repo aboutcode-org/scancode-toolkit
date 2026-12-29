@@ -15,15 +15,20 @@ https://fontforge.github.io/en-US/documentation/developers/sfdformat/
 
 def get_text_lines(location):
     """
-    Return a list of unicode text lines extracted from a spline font DB file at
-    `location`.
+    Yield raw metadata lines from a spline font DB file at `location`.
     """
+    for _, line in get_numbered_text_lines(location):
+        yield line
+
+
+def get_numbered_text_lines(location, start_line=1):
+    """Yield source line numbers and raw metadata lines from a spline font DB."""
     interesting_lines = (
         b'Copyright:', b'LangName:',
         b'FontName:', b'FullName:',
         b'FamilyName:', b'Version:',
     )
     with open(location, 'rb') as sfdb_file:
-        for line in sfdb_file:
+        for number, line in enumerate(sfdb_file, start_line):
             if line.startswith(interesting_lines):
-                yield line
+                yield number, line
