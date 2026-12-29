@@ -9,6 +9,19 @@
 
 from packageurl import PackageURL
 
+# tomli was added to the stdlib as tomllib in Python 3.11.
+try:
+    import tomli as tomllib
+except ImportError:
+    import tomllib
+
+
+def load_toml(location):
+    with open(location, 'rb') as fp:
+        data = fp.read()
+    return tomllib.loads(data.decode('utf-8-sig'))
+
+
 try:
     from license_expression import Licensing
     from license_expression import combine_expressions as le_combine_expressions

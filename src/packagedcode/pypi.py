@@ -44,21 +44,7 @@ from packagedcode.utils import parse_maintainer_name_email
 from packagedcode.utils import yield_dependencies_from_package_data
 from packagedcode.utils import yield_dependencies_from_package_resource
 from packagedcode.utils import get_base_purl
-
-# tomli was added to the stdlib as tomllib in Python 3.11.
-# It's the same code.
-# Still, prefer tomli if it's installed, as on newer Python versions, it is
-# compiled with mypyc and is more performant.
-try:
-    import tomli as tomllib
-except ImportError:
-    import tomllib
-
-
-def load_toml(location):
-    with open(location, 'rb') as fp:
-        data = fp.read()
-    return tomllib.loads(data.decode('utf-8-sig'))
+from packagedcode.utils import load_toml
 
 
 try:
