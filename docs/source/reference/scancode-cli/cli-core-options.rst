@@ -11,6 +11,80 @@ Quick reference
 
 ----
 
+.. _cli-ignore-option:
+
+``--ignore <pattern>``
+----------------------
+
+    In a scan, all files inside the directory specified as an input argument is scanned. But if
+    there are some files which you don't want to scan, the ``--ignore`` option can be used to do
+    the same.
+
+    **Example**
+
+    .. code-block:: shell
+
+        scancode --ignore "*.java" samples samples.json
+
+    Here, ScanCode ignores files ending with `.java`, and continues with other files as usual.
+
+    More information on :ref:`glob-pattern-matching`.
+
+----
+
+.. _cli-processes-option:
+
+``-n, --processes INT``
+-----------------------
+
+    This option sets the number of parallel processes used to scan files. ScanCode is mostly
+    CPU-bound and benefits from using multiple CPU cores, though setting ``--processes`` higher
+    than the number of available CPU cores typically provides no additional speedup.
+
+    Important values for ``-n, --processes``:
+
+    - **(number of CPUs) - 1** - Default (or ``1`` on a single-CPU machine)
+    - **0** - Disable multiprocessing (useful for debugging)
+    - **-1** - Disable both multiprocessing and multithreading (useful for debugging)
+
+    .. note::
+
+        For local machines running additional applications like browsers, IDEs,
+        or chat tools, it's recommended to allocate (number of CPUs) minus 2,
+        or fewer, based on current CPU usage for optimal stability.
+
+    **Example**
+
+    .. code-block:: shell
+
+        scancode -clpieu -n 4 --json-pp sample.json samples
+
+----
+
+.. _cli-config-option:
+
+``--config-file <path>``
+------------------------
+
+    Location of the configuration file containing path patterns to ignore.
+
+    **Example**
+
+    .. code-block:: shell
+
+        scancode --config-file scancode-config.yaml samples samples.json
+
+    .. code-block:: yaml
+
+        ignored_patterns:
+        - '*.java'
+        - '*/licenses/*'
+
+    ScanCode will then ignore files ending with `.java` and the `licenses` directory,
+    and continue with other files as usual.
+
+----
+
 .. _cli-quiet-verbose-options:
 
 Comparing progress message options
@@ -84,8 +158,9 @@ Comparing progress message options
 ``--from-json``
 ---------------
 
-    If you want to input scan results from a .json file, and run a scan again on those same files,
-    with some other options/output format, you can do so using the ``--from-json`` option.
+    If you want to input scan results from a ``.json`` file and run a scan with some other
+    options/output formats, without accessing or re-scanning the original source files, you can
+    do so using the ``--from-json`` option.
 
     **Example**
 
@@ -95,6 +170,25 @@ Comparing progress message options
 
     This inputs the scan results from ``sample.json``, runs the post-scan plugin ``--classify`` and
     outputs the results for this scan to ``sample_2.json``.
+
+    You can also convert the input ``.json`` file to another output format
+    without using any scan option.
+
+    For instance:
+
+    .. code-block:: shell
+
+        scancode --from-json sample.json --yaml sample.yml
+
+    The above command takes ``sample.json`` as input and generates a file in ``.yml`` format.
+
+    .. note::
+
+        File scan options (such as ``--license`` or ``--info``) cannot be used with ``--from-json``
+        because they require access to source files. Output format, output filter, pre-scan
+        (``--facet``), and post-scan options that operate on the loaded scan data (such as
+        ``--classify``, ``--summary``, or ``--todo``) can be used, provided any required options or
+        scan data they depend on are available.
 
 ----
 
@@ -145,54 +239,6 @@ Comparing progress message options
 
     This would scan the file ``samples/levelone/leveltwo/file`` but ignore
     ``samples/levelone/leveltwo/levelthree/file``
-
-----
-
-.. _cli-ignore-option:
-
-``--ignore <pattern>``
-----------------------
-
-    In a scan, all files inside the directory specified as an input argument is scanned. But if
-    there are some files which you don't want to scan, the ``--ignore`` option can be used to do
-    the same.
-
-    **Example**
-
-    .. code-block:: shell
-
-        scancode --ignore "*.java" samples samples.json
-
-    Here, ScanCode ignores files ending with `.java`, and continues with other files as usual.
-
-    More information on :ref:`glob-pattern-matching`.
-
-----
-
-.. _cli-config-option:
-
-``--config-file <path>``
-------------------------
-
-    Path patterns which should be ignored in the scan can also be provided
-    through a configuration file.
-
-    **Example**
-
-    .. code-block:: shell
-
-        scancode --config-file scancode-config.yaml samples samples.json
-
-    .. code-block:: yaml
-
-        ignored_patterns:
-        - '*.java'
-        - '*/licenses/*'
-
-    Here, ScanCode ignores files ending with `.java` and the `licenses` directory,
-    and continues with other files as usual.
-
-    This is also compatible with the `scancode.io configuration file <https://scancodeio.readthedocs.io/en/latest/project-configuration.html#ignored-patterns>`_.
 
 ----
 
