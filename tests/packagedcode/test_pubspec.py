@@ -34,6 +34,29 @@ class TestPubspecDatadriven(PackageTester):
         package_data = pubspec.DartPubspecLockHandler.parse(test_loc)
         self.check_packages_data(package_data, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_build_package_with_dict_and_empty_dependencies(self):
+        pubspec_data = {
+            'name': 'json_serializable',
+            'version': '6.15.2',
+            'dependencies': {
+                'async': '^2.10.0',
+                'unconstrained_pkg': None,
+            },
+            'dev_dependencies': {
+                '_json_serial_shared_test': {'path': '../shared_test'},
+                'git_dep': {'git': 'https://example.com/repo.git'},
+            },
+        }
+        package_data = pubspec.build_package(pubspec_data)
+        assert package_data is not None
+        assert package_data.name == 'json_serializable'
+        assert package_data.version == '6.15.2'
+        deps = {dep.purl: dep.extracted_requirement for dep in package_data.dependencies}
+        assert deps['pkg:pubspec/async'] == '^2.10.0'
+        assert deps['pkg:pubspec/unconstrained_pkg'] is None
+        assert deps['pkg:pubspec/_json_serial_shared_test'] == 'path: ../shared_test'
+        assert deps['pkg:pubspec/git_dep'] == 'git: https://example.com/repo.git'
+
 
 def pub_tester(location,):
     manifests = []

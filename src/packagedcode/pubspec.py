@@ -208,12 +208,12 @@ def build_dep(name, version, scope, is_runtime=True, is_optional=False):
     # TODO: these can be more complex for SDKs
     # https://dart.dev/tools/pub/dependencies#dependency-sources
 
-    if isinstance(version, dict) and 'sdk' in version:
-        # {'sdk': 'flutter'} type of deps....
+    if isinstance(version, dict):
+        # {'sdk': 'flutter'}, {'path': '../shared_test'}, {'git': ...} type of deps....
         # which is a wart that we keep as a requiremnet
         version = ', '.join(': '.join([k, str(v)]) for k, v in version.items())
 
-    if version.replace('.', '').isdigit():
+    if version and version.replace('.', '').isdigit():
         # version is pinned exactly if it is only made of dots and digits
         purl = PackageURL(
             type='pubspec',
