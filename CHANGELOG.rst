@@ -4,6 +4,10 @@ Changelog
 Next release
 --------------
 
+- Update LicenseDB DataTables stats wording to omit paging range and use
+  "licenses" directly via ``language`` options.
+  https://github.com/aboutcode-org/scancode-licensedb/issues/17
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
