@@ -21,6 +21,7 @@ from packageurl import PackageURL
 
 from packagedcode import models
 from packagedcode.utils import get_ancestor
+from packagedcode.utils import get_descendant
 from packagedcode.utils import parse_maintainer_name_email
 
 """
@@ -300,7 +301,7 @@ class DebianInstalledStatusDatabaseHandler(models.DatafileHandler):
 
         # collect .list, .md5sum, and copyright file for this package
         # and assemble package data
-        assemblable_paths = tuple(set([
+        assemblable_paths = sorted(set([
             # we try both with and without arch in path for multi-arch support
             f'var/lib/dpkg/info/{package_name}.md5sums',
             f'var/lib/dpkg/info/{package_name}{arch_path}.md5sums',
@@ -312,10 +313,11 @@ class DebianInstalledStatusDatabaseHandler(models.DatafileHandler):
         ]))
         resources = []
         # TODO: keep track of missing files
-        for res in root_resource.walk(codebase):
+        for path in assemblable_paths:
+            res = get_descendant(path, root_resource, codebase)
             if TRACE:
                 logger_debug(f'   debian: assemble: root_walk: res: {res}')
-            if not res.path.endswith(assemblable_paths):
+            if not res:
                 continue
 
             for pkgdt in res.package_data:
@@ -369,13 +371,13 @@ class DebianInstalledStatusDatabaseHandler(models.DatafileHandler):
             else:
                 file_references_by_path[ref_path] = ref
 
-        for res in root_resource.walk(codebase):
-            ref = file_references_by_path.get(res.path)
-            if not ref:
+        for ref_path, ref in list(file_references_by_path.items()):
+            res = get_descendant(ref.path, root_resource, codebase)
+            if not res:
                 continue
 
             # path is found and processed: remove it, so we can check if we found all of them
-            del file_references_by_path[res.path]
+            del file_references_by_path[ref_path]
             package_adder(package_uid, res, codebase)
 
             resources.append(res)
@@ -444,8 +446,9 @@ class DebianDistrolessInstalledDatabaseHandler(models.DatafileHandler):
         )
         resources = []
         if package_uid:
-            for res in root_resource.walk(codebase):
-                if not res.path.endswith(assemblable_paths):
+            for path in assemblable_paths:
+                res = get_descendant(path, root_resource, codebase)
+                if not res:
                     continue
 
                 for pkgdt in res.package_data:
