@@ -106,8 +106,11 @@ def build_copyright_paragraphs(codebase, **kwargs):
         if scanned_file['type'] == 'directory':
             continue
         dfiles = scanned_file['path']
-        dlicense = build_license(codebase, scanned_file)
-        dcopyright = build_copyright_field(scanned_file)
+        # Copyright and License are required fields in a Files stanza:
+        # https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/#files-stanza
+        # Use placeholders when no copyright or license was detected.
+        dlicense = build_license(codebase, scanned_file) or 'UNKNOWN'
+        dcopyright = build_copyright_field(scanned_file) or 'no-info-found'
 
         file_para = CopyrightFilesParagraph.from_dict(dict(
             files=dfiles,

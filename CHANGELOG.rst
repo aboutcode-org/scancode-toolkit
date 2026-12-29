@@ -13,6 +13,11 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Add the mandatory ``Copyright`` and ``License`` fields to the Debian
+  copyright output (``--debian``), using ``no-info-found`` and ``UNKNOWN``
+  placeholders when no copyright holder or license is detected.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3714
+
 
 v33.0.0 - 2026-10-30
 ------------------------

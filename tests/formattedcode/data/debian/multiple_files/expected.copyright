@@ -102,6 +102,7 @@ License: gpl-2.0 OR apache-2.0
 
 Files: scan/subdir/copy3.c
 Copyright: ACME, Inc.
+License: UNKNOWN
 
 Files: scan/subdir/copy4.c
 Copyright: ACME, Inc.
@@ -110,6 +111,7 @@ License: gpl-2.0
  license gpl-2.0
 
 Files: scan/subdir/copy5.c
+Copyright: no-info-found
 License: lgpl-2.1-plus
  This library is free software; you can redistribute it and/or
  modify it under the terms of the GNU Lesser General Public
@@ -125,4 +127,8 @@ License: lgpl-2.1-plus
  License along with this library; if not, write to the Free Software
  Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
  02110-1301  USA
+
+Files: scan/subdir/copy6.c
+Copyright: no-info-found
+License: UNKNOWN
 
