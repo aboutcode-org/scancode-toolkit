@@ -53,12 +53,20 @@ class CompactManifestHandler(models.DatafileHandler):
 
     @classmethod
     def _parse(cls, yaml_data, package_only=False):
+        if not isinstance(yaml_data, dict):
+            return
+
+        arch = yaml_data.get('arch')
+        arch = arch.strip() if isinstance(arch, str) else None
+        origin = yaml_data.get('origin')
+        origin = origin.strip() if isinstance(origin, str) else None
+
         package_data = models.PackageData(
             datasource_id=cls.datasource_id,
             type=cls.default_package_type,
             qualifiers=dict(
-                arch=yaml_data.get('arch'),
-                origin=yaml_data.get('origin'),
+                arch=arch or None,
+                origin=origin or None,
             )
         )
 
@@ -68,16 +76,24 @@ class CompactManifestHandler(models.DatafileHandler):
             ('version', 'version'),
             ('www', 'homepage_url'),
             ('desc', 'description'),
-            ('categories', 'keywords'),
         ]
 
         for source, target in plain_fields:
             value = yaml_data.get(source)
-            if value:
-                if isinstance(value, str):
-                    value = value.strip()
+            if isinstance(value, str):
+                value = value.strip()
                 if value:
                     setattr(package_data, target, value)
+
+        categories = yaml_data.get('categories')
+        if isinstance(categories, str):
+            categories = [categories]
+        if isinstance(categories, list):
+            keywords = [
+                cat.strip() for cat in categories if isinstance(cat, str) and cat.strip()
+            ]
+            if keywords:
+                package_data.keywords = keywords
 
         # mapping of top level +COMPACT_MANIFEST items to a function accepting as
         # arguments the package.json element value and returning an iterable of key,
@@ -90,9 +106,11 @@ class CompactManifestHandler(models.DatafileHandler):
 
         for source, func in field_mappers:
             logger.debug('parse: %(source)r, %(func)r' % locals())
-            value = yaml_data.get(source) or None
-            if value:
-                func(value, package_data)
+            value = yaml_data.get(source)
+            if isinstance(value, str):
+                value = value.strip()
+                if value:
+                    func(value, package_data)
 
         # license_mapper needs multiple fields
         license_mapper(yaml_data, package_data)
@@ -116,7 +134,9 @@ class CompactManifestHandler(models.DatafileHandler):
         with io.open(location, encoding='utf-8') as loc:
             yaml_data = saneyaml.load(loc)
 
-        yield cls._parse(yaml_data, package_only)
+        package_data = cls._parse(yaml_data, package_only)
+        if package_data:
+            yield package_data
 
     @staticmethod
     def get_license_detections_and_expression(package_data):
@@ -174,13 +194,22 @@ def license_mapper(freebsd_manifest, package):
     if not licenses:
         return
 
-    extracted_license_statement = {}
-    lics = [l.strip() for l in licenses if l and l.strip()]
-    extracted_license_statement['licenses'] = lics
+    if isinstance(licenses, str):
+        licenses = [licenses]
+    elif not isinstance(licenses, list):
+        return
+
+    lics = [l.strip() for l in licenses if isinstance(l, str) and l.strip()]
+    if not lics:
+        return
+
+    extracted_license_statement = {'licenses': lics}
 
     license_logic = freebsd_manifest.get('licenselogic')
-    if license_logic:
-        extracted_license_statement['licenselogic'] = license_logic
+    if isinstance(license_logic, str):
+        license_logic = license_logic.strip()
+        if license_logic:
+            extracted_license_statement['licenselogic'] = license_logic
 
     package.extracted_license_statement = extracted_license_statement
     return
@@ -190,8 +219,10 @@ def maintainer_mapper(maintainer, package):
     """
     Update package parties with FreeBSD port maintainer and return package.
     """
+    if not isinstance(maintainer, str) or not maintainer.strip():
+        return package
     # maintainer in this case is just an email
-    package.parties.append(models.Party(email=maintainer, role='maintainer', type=models.party_person))
+    package.parties.append(models.Party(email=maintainer.strip(), role='maintainer', type=models.party_person))
     return package
 
 
@@ -199,6 +230,9 @@ def origin_mapper(origin, package):
     """
     Update package code_view_url using FreeBSD origin information and return package.
     """
+    if not isinstance(origin, str) or not origin.strip():
+        return package
+    origin = origin.strip()
     # the 'origin' field allows us to craft a code_view_url
     # TODO: the origin may need to be the namespace??
     package.qualifiers['origin'] = origin
@@ -210,6 +244,9 @@ def arch_mapper(arch, package):
     """
     Update package download_url using FreeBSD arch information and return package.
     """
+    if not isinstance(arch, str) or not arch.strip():
+        return package
+    arch = arch.strip()
     # the 'arch' field allows us to craft a binary download_url
     # FIXME: due to the rolling-release nature of binary ports, some download URLs
     # will lead to 404 errors if a newer release of a particular port is availible
