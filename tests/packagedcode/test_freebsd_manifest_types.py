@@ -7,10 +7,10 @@ import pytest
 from packagedcode import freebsd
 
 
-def parse_manifest(tmp_path, data):
+def parse_manifest(tmp_path, data, package_only=True):
     manifest = tmp_path / '+COMPACT_MANIFEST'
     manifest.write_text(data, encoding='utf-8')
-    return list(freebsd.CompactManifestHandler.parse(str(manifest), package_only=True))
+    return list(freebsd.CompactManifestHandler.parse(str(manifest), package_only=package_only))
 
 
 def test_scalar_license_and_category(tmp_path):
@@ -63,3 +63,31 @@ def test_valid_manifest_preserves_lists_and_maintainer(tmp_path):
     }
     assert package.keywords == ['devel', 'python']
     assert package.parties[0].email == 'a@example.com'
+
+
+@pytest.mark.parametrize('licenses', ['GPLv2', ['GPLv2']], ids=['scalar', 'list'])
+def test_full_parse_detects_scalar_license(tmp_path, licenses):
+    # The existing FreeBSD basic fixture establishes the expected GPLv2
+    # mapping. Exercise license detection, not just package-only extraction.
+    [package] = parse_manifest(tmp_path, json.dumps({
+        'name': 'example',
+        'version': '1.0',
+        'licenses': licenses,
+        'licenselogic': 'single',
+    }), package_only=False)
+
+    assert package.declared_license_expression == 'gpl-2.0'
+    assert package.declared_license_expression_spdx == 'GPL-2.0-only'
+    assert package.license_detections
+
+
+def test_invalid_origin_and_arch_do_not_generate_urls(tmp_path):
+    [package] = parse_manifest(tmp_path, json.dumps({
+        'name': 'example',
+        'version': '1.0',
+        'origin': ['devel/example'],
+        'arch': {'name': 'freebsd:10:x86:64'},
+    }))
+
+    assert not package.code_view_url
+    assert not package.download_url
