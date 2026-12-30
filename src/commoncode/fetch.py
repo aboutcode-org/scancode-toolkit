@@ -9,6 +9,8 @@
 
 import logging
 import os
+import posixpath
+from urllib.parse import urlparse
 
 import requests
 from requests.exceptions import ConnectionError
@@ -31,7 +33,17 @@ def download_url(url, file_name=None, verify=True, timeout=10):
     `timeout` is the timeout in seconds.
     """
     requests_args = dict(timeout=timeout, verify=verify)
-    file_name = file_name or fileutils.file_name(url)
+    if not file_name:
+        parsed_path = urlparse(url).path
+        file_name = posixpath.basename(parsed_path)
+    if (
+        not file_name
+        or file_name in (".", "..")
+        or os.path.basename(file_name) != file_name
+        or "/" in file_name
+        or "\\" in file_name
+    ):
+        raise ValueError("Invalid download file_name: %(file_name)r" % locals())
 
     try:
         response = requests.get(url, **requests_args)
@@ -47,6 +59,8 @@ def download_url(url, file_name=None, verify=True, timeout=10):
 
     tmp_dir = fileutils.get_temp_dir(prefix="fetch-")
     output_file = os.path.join(tmp_dir, file_name)
+    if os.path.dirname(os.path.abspath(output_file)) != os.path.abspath(tmp_dir):
+        raise ValueError("Invalid download file_name: %(file_name)r" % locals())
     with open(output_file, "wb") as out:
         out.write(response.content)
 
