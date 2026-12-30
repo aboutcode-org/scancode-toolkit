@@ -9,6 +9,7 @@
 
 import attr
 import os
+from unittest.mock import patch
 
 from commoncode.resource import Codebase
 
@@ -170,3 +171,21 @@ class TestConda(PackageTester):
         check_json_scan(
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
+
+    def test_parse_conda_yaml_reads_utf8(self):
+        test_file = self.get_temp_file('environment.yaml')
+        with open(test_file, 'w', encoding='utf-8') as out:
+            out.write('# \u3081\nname: utf8-env\ndependencies:\n  - python=3.12\n')
+
+        real_open = open
+
+        def open_with_cp1252_default(file, mode='r', *args, **kwargs):
+            if 'b' not in mode and 'encoding' not in kwargs:
+                kwargs['encoding'] = 'cp1252'
+            return real_open(file, mode, *args, **kwargs)
+
+        with patch('io.open', side_effect=open_with_cp1252_default):
+            packages = list(conda.CondaYamlHandler.parse(test_file))
+
+        assert len(packages) == 1
+        assert packages[0].name == 'utf8-env'

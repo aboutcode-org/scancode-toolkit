@@ -8,6 +8,7 @@
 #
 
 import os.path
+from unittest.mock import patch
 
 from packagedcode import pubspec
 from packages_test_utils  import build_tests
@@ -33,6 +34,50 @@ class TestPubspecDatadriven(PackageTester):
         expected_loc = self.get_test_loc('pubspec/mini-pubspec.lock-expected.json')
         package_data = pubspec.DartPubspecLockHandler.parse(test_loc)
         self.check_packages_data(package_data, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_pubspec_yaml_reads_utf8(self):
+        test_file = self.get_temp_file('pubspec.yaml')
+        description = 'It\u2019s \u65e5\u672c\u8a9e'
+        with open(test_file, 'w', encoding='utf-8') as out:
+            out.write(f'name: utf8_demo\ndescription: "{description}"\n')
+
+        real_open = open
+
+        def open_with_cp1252_default(file, mode='r', *args, **kwargs):
+            if 'b' not in mode and 'encoding' not in kwargs:
+                kwargs['encoding'] = 'cp1252'
+            return real_open(file, mode, *args, **kwargs)
+
+        with patch('builtins.open', side_effect=open_with_cp1252_default):
+            packages = list(pubspec.DartPubspecYamlHandler.parse(test_file))
+
+        assert len(packages) == 1
+        assert packages[0].description == description
+
+    def test_parse_pubspec_lock_reads_utf8(self):
+        test_file = self.get_temp_file('pubspec.lock')
+        content = (
+            '# \u3081\n'
+            'packages:\n'
+            '  demo:\n'
+            '    dependency: "direct main"\n'
+            '    source: hosted\n'
+            '    version: "1.0.0"\n'
+        )
+        with open(test_file, 'w', encoding='utf-8') as out:
+            out.write(content)
+
+        real_open = open
+
+        def open_with_cp1252_default(file, mode='r', *args, **kwargs):
+            if 'b' not in mode and 'encoding' not in kwargs:
+                kwargs['encoding'] = 'cp1252'
+            return real_open(file, mode, *args, **kwargs)
+
+        with patch('builtins.open', side_effect=open_with_cp1252_default):
+            packages = list(pubspec.DartPubspecLockHandler.parse(test_file))
+
+        assert len(packages) == 1
 
 
 def pub_tester(location,):

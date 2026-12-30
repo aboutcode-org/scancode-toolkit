@@ -61,7 +61,7 @@ class DartPubspecYamlHandler(BaseDartPubspecHandler):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location) as inp:
+        with open(location, encoding='utf-8') as inp:
             pubspec_data = saneyaml.load(inp.read())
 
         package_data = build_package(pubspec_data, package_only)
@@ -79,7 +79,7 @@ class DartPubspecLockHandler(BaseDartPubspecHandler):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location) as inp:
+        with open(location, encoding='utf-8') as inp:
             locks_data = saneyaml.load(inp.read())
 
         dependencies = list(collect_locks(locks_data))

@@ -362,7 +362,7 @@ class CondaYamlHandler(BaseDependencyFileHandler):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location) as fi:
+        with io.open(location, encoding='utf-8') as fi:
             conda_data = saneyaml.load(fi.read())
         dependencies = get_conda_yaml_dependencies(conda_data=conda_data)
         name = conda_data.get('name')
