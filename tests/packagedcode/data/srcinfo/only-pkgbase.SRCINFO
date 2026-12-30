@@ -1,0 +1,6 @@
+pkgbase = only-base
+	pkgdesc = A .SRCINFO without pkgname sections
+	pkgver = 2.0
+	pkgrel = 1
+	arch = any
+	license = GPL-3.0-only
