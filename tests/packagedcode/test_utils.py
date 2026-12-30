@@ -10,6 +10,7 @@
 from unittest import TestCase
 
 from packagedcode.utils import normalize_vcs_url
+from packagedcode.utils import parse_maintainer_name_email
 
 
 class TestPackageUtils(TestCase):
@@ -128,3 +129,19 @@ class TestPackageUtils(TestCase):
         assert normalize_vcs_url(None) == None
         assert normalize_vcs_url('') == None
         assert normalize_vcs_url(' ') == None
+
+    def test_parse_maintainer_name_email(self):
+        assert parse_maintainer_name_email('John Doe john@example.com') == (
+            'John Doe john@example.com',
+            None,
+        )
+        assert parse_maintainer_name_email('John Doe <john@example.com') == (
+            'John Doe <john@example.com',
+            None,
+        )
+        assert parse_maintainer_name_email(
+            'Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>'
+        ) == (
+            'Debian systemd Maintainers',
+            'pkg-systemd-maintainers@lists.alioth.debian.org',
+        )
