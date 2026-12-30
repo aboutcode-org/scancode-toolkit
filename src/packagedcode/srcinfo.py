@@ -54,6 +54,10 @@ ARCH_SUFFIX = re.compile(r"^(?P<field>[a-z]+)_[a-z0-9_]+$")
 
 KEY_VALUE = re.compile(r"^\s*(?P<key>[A-Za-z0-9_]+)\s*=\s*(?P<value>.*?)\s*$")
 
+# A dependency value is a package name, optionally followed by a version
+# constraint such as "glibc>=2.28" or "python=3.12".
+DEPENDENCY_CONSTRAINT = re.compile(r"^(?P<name>[^<>=]*)(?P<requirement>[<>=].*)?$")
+
 
 class ArchSrcinfoHandler(models.DatafileHandler):
     datasource_id = "arch_srcinfo"
@@ -230,16 +234,22 @@ def build_dependency(value, scope):
     Return a DependentPackage built from a dependency ``value`` and ``scope``.
     """
     # An optdepends value is "name: description".
-    name, _, _description = value.partition(":")
-    name = name.strip()
+    name_and_requirement, _, _description = value.partition(":")
+    match = DEPENDENCY_CONSTRAINT.match(name_and_requirement.strip())
+    if not match:
+        return
+
+    name = match.group("name").strip()
+    requirement = (match.group("requirement") or "").strip()
     if not name:
         return
 
     is_optional = scope == "optional"
     return models.DependentPackage(
         purl=PackageURL(type=ArchSrcinfoHandler.default_package_type, name=name).to_string(),
-        extracted_requirement=name,
+        extracted_requirement=requirement or name,
         scope=scope,
         is_runtime=scope in ("dependencies", "optional"),
         is_optional=is_optional,
+        is_pinned=requirement.startswith("="),
     )
