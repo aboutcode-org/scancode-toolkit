@@ -1,0 +1,13 @@
+pkgbase = versioned
+	pkgdesc = A package with version constraints
+	pkgver = 2.1.6
+	pkgrel = 1
+	arch = x86_64
+	license = Zlib
+	depends = glibc>=2.28
+	depends = bash
+	depends = libfoo=1.2
+	makedepends = cmake>=3.20
+	optdepends = python: python bindings
+
+pkgname = versioned
