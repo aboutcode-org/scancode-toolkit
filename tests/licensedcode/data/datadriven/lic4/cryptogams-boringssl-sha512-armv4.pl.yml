@@ -1,0 +1,3 @@
+license_expressions:
+  - openssl-ssleay
+  - openssl-ssleay OR bsd-3-clause-cryptogams OR gpl-1.0-plus

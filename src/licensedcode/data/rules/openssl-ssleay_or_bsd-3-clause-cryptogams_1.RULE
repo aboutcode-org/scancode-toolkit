@@ -1,5 +1,5 @@
 ---
-license_expression: openssl-ssleay OR bsd-new
+license_expression: openssl-ssleay OR bsd-3-clause-cryptogams
 is_license_notice: yes
 minimum_coverage: 90
 ignorable_urls:

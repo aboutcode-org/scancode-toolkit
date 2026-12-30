@@ -1,0 +1,2 @@
+license_expressions:
+  - openssl-ssleay OR bsd-3-clause-cryptogams
