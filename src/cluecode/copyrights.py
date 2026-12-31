@@ -1262,6 +1262,12 @@ PATTERNS = [
     # by PaX Team
     (r"PaX$", 'NN'),
 
+    # Copyright (c) 2004, Mikael Grev, MiG InfoCom AB.
+    (r"MiG$", 'NN'),
+
+    # short mixed caps with trailing cap: ZoY
+    (r"[A-Z][a-z][A-Z]$", 'JUNK'),
+
     (r'^Tokenizers?$', 'JUNK'),
     (r'^Analyzers?$', 'JUNK'),
     (r'^PostingsFormats?$', 'JUNK'),
