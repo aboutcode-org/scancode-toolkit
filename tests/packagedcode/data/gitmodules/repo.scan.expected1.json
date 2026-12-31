@@ -192,6 +192,83 @@
       ],
       "for_packages": [],
       "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/dset",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/dset/__init__.py",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/nanogui",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/nanogui/__init__.py",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/pcg32",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/pcg32/__init__.py",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/pss",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/pss/__init__.py",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/tbb",
+      "type": "directory",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
+    },
+    {
+      "path": "instant-meshes/ext/tbb/__init__.py",
+      "type": "file",
+      "package_data": [],
+      "for_packages": [],
+      "scan_errors": []
     }
   ]
 }
