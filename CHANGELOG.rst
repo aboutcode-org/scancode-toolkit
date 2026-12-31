@@ -13,6 +13,11 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Fix copyright and holder detection cut off when a holder list has a name
+  followed by a company such as "Mikael Grev, MiG InfoCom AB." and an
+  obfuscated email like "(foo (at) bar (dot) com)".
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5574
+
 
 v33.0.0 - 2026-10-30
 ------------------------
