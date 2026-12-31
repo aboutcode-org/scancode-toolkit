@@ -4,6 +4,14 @@ Changelog
 Next release
 --------------
 
+- Fix package data detection for ``package.json``, ``package-lock.json``,
+  ``yarn.lock``, ``composer.json``, ``composer.lock``,
+  ``bower.json``, ``setup.cfg`` and TOML files such as ``pyproject.toml`` and ``Cargo.toml``
+  that start with a UTF-8 BOM. These files are now decoded with
+  ``utf-8-sig`` so the BOM is stripped instead of silently dropping package
+  and dependency data.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5727
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 

@@ -35,6 +35,12 @@ class TestCargo(PackageTester):
         test_file = self.get_test_loc('cargo/lowercase/cargo.lock')
         assert cargo.CargoLockHandler.is_datafile(test_file)
 
+    def test_parse_cargo_toml_with_utf8_bom(self):
+        test_file = self.get_test_loc('cargo/cargo_toml/bom/Cargo.toml')
+        expected_loc = self.get_test_loc('cargo/cargo_toml/bom/Cargo.toml.expected')
+        packages_data = cargo.CargoTomlHandler.parse(test_file)
+        self.check_packages_data(packages_data, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_cargo_toml_clap(self):
         test_file = self.get_test_loc('cargo/cargo_toml/clap/Cargo.toml')
         expected_loc = self.get_test_loc('cargo/cargo_toml/clap/Cargo.toml.expected')

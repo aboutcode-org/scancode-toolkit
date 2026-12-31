@@ -44,15 +44,8 @@ from packagedcode.utils import parse_maintainer_name_email
 from packagedcode.utils import yield_dependencies_from_package_data
 from packagedcode.utils import yield_dependencies_from_package_resource
 from packagedcode.utils import get_base_purl
+from packagedcode.utils import load_toml
 
-# tomli was added to the stdlib as tomllib in Python 3.11.
-# It's the same code.
-# Still, prefer tomli if it's installed, as on newer Python versions, it is
-# compiled with mypyc and is more performant.
-try:
-    import tomli as tomllib
-except ImportError:
-    import tomllib
 
 try:
     from zipfile import Path as ZipPath
@@ -472,8 +465,7 @@ class PyprojectTomlHandler(BaseExtractedPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            package_data = tomllib.load(fp)
+        package_data = load_toml(location)
         project_data = package_data.get("project")
         if not project_data:
             return
@@ -657,8 +649,7 @@ class PoetryPyprojectTomlHandler(BasePoetryPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         tool_data = toml_data.get('tool')
         if not tool_data:
@@ -736,8 +727,7 @@ class PoetryLockHandler(BasePoetryPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         packages = toml_data.get('package')
         if not packages:
@@ -948,8 +938,7 @@ class UvPyprojectTomlHandler(BaseUvPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         project_data = toml_data.get("project")
         if not project_data:
@@ -1015,8 +1004,7 @@ class UvLockHandler(BaseUvPythonLayout):
 
     @classmethod
     def parse(cls, location, package_only=False):
-        with open(location, "rb") as fp:
-            toml_data = tomllib.load(fp)
+        toml_data = load_toml(location)
 
         packages = toml_data.get('package')
         if not packages:
@@ -1541,7 +1529,7 @@ class SetupCfgHandler(BaseExtractedPythonLayout):
         metadata = {}
         parser = ConfigParser()
         dependent_packages = []
-        with open(location) as f:
+        with open(location, encoding='utf-8-sig') as f:
             parser.read_file(f)
 
         extra_data = {}

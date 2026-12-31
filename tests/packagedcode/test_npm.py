@@ -102,6 +102,12 @@ class TestNpm(PackageTester):
         packages = npm.NpmPackageJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_package_json_with_utf8_bom(self):
+        test_file = self.get_test_loc('npm/bom/package.json')
+        expected_loc = self.get_test_loc('npm/bom/package.json.expected')
+        packages = npm.NpmPackageJsonHandler.parse(test_file)
+        self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_bundleddeps(self):
         test_file = self.get_test_loc('npm/bundledDeps/package.json')
         expected_loc = self.get_test_loc('npm/bundledDeps/package.json.expected')

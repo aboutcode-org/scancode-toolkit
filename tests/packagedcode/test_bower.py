@@ -29,6 +29,12 @@ class TestBower(PackageTester):
         expected_loc = self.get_test_loc('bower/basic/expected.json')
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_bower_json_with_utf8_bom(self):
+        test_file = self.get_test_loc('bower/bom/bower.json')
+        package = bower.BowerJsonHandler.parse(test_file)
+        expected_loc = self.get_test_loc('bower/bom/expected.json')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_bower_json_list_of_licenses(self):
         test_file = self.get_test_loc('bower/list-of-licenses/bower.json')
         package = bower.BowerJsonHandler.parse(test_file)
