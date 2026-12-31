@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+	<SPDXID>SPDXRef-DOCUMENT</SPDXID>
+	<comment>Generated with ScanCode and provided on an "AS IS" BASIS, WITHOUT WARRANTIES
+OR CONDITIONS OF ANY KIND, either express or implied. No content created from
+ScanCode should be considered or used as legal advice. Consult an Attorney
+for any legal advice.
+ScanCode is a free software code scanning tool from nexB Inc. and others.
+Visit https://github.com/nexB/scancode-toolkit/ for support and download.
+SPDX License List: 3.28</comment>
+	<creationInfo>
+		<created>2026-12-03T09:53:06Z</created>
+		<creators>Tool: scancode-toolkit 33.0.0</creators>
+		<licenseListVersion>3.28</licenseListVersion>
+	</creationInfo>
+	<dataLicense>CC0-1.0</dataLicense>
+	<hasExtractedLicensingInfos>
+		<comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+</comment>
+		<extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/scancode-acknowledgment.LICENSE
+</extractedText>
+		<licenseId>LicenseRef-scancode-scancode-acknowledgment</licenseId>
+		<name>ScanCode acknowledgment</name>
+	</hasExtractedLicensingInfos>
+	<hasExtractedLicensingInfos>
+		<comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
+</comment>
+		<extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-permissive.LICENSE
+</extractedText>
+		<licenseId>LicenseRef-scancode-other-permissive</licenseId>
+		<name>Other Permissive Licenses</name>
+	</hasExtractedLicensingInfos>
+	<hasExtractedLicensingInfos>
+		<comment>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+</comment>
+		<extractedText>See details at https://github.com/nexB/scancode-toolkit/blob/develop/src/licensedcode/data/licenses/other-copyleft.LICENSE
+</extractedText>
+		<licenseId>LicenseRef-scancode-other-copyleft</licenseId>
+		<name>Other Copyleft Licenses</name>
+	</hasExtractedLicensingInfos>
+	<name>SPDX Document created by ScanCode Toolkit</name>
+	<spdxVersion>SPDX-2.2</spdxVersion>
+	<documentNamespace>http://spdx.org/spdxdocs/scan-343235b6-61e0-44c1-bbed-cbf9168a1ee9</documentNamespace>
+	<packages>
+		<SPDXID>SPDXRef-001</SPDXID>
+		<copyrightText>Copyright (c) 2017 nexB Inc. and others
+</copyrightText>
+		<downloadLocation>NOASSERTION</downloadLocation>
+		<filesAnalyzed>true</filesAnalyzed>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseDeclared>NOASSERTION</licenseDeclared>
+		<licenseInfoFromFiles>Apache-2.0</licenseInfoFromFiles>
+		<licenseInfoFromFiles>CC0-1.0</licenseInfoFromFiles>
+		<licenseInfoFromFiles>LicenseRef-scancode-other-copyleft</licenseInfoFromFiles>
+		<licenseInfoFromFiles>LicenseRef-scancode-other-permissive</licenseInfoFromFiles>
+		<licenseInfoFromFiles>LicenseRef-scancode-scancode-acknowledgment</licenseInfoFromFiles>
+		<name>scan</name>
+		<packageVerificationCode>
+			<packageVerificationCodeValue>b49eeefd776fb76555378d07fd05d986a249a2b3</packageVerificationCodeValue>
+		</packageVerificationCode>
+	</packages>
+	<files>
+		<SPDXID>SPDXRef-2</SPDXID>
+		<checksums>
+			<algorithm>SHA1</algorithm>
+			<checksumValue>f9c28fa2714ad0c2e36d3e5561afb0031fa76831</checksumValue>
+		</checksums>
+		<copyrightText>Copyright (c) 2017 nexB Inc. and others
+</copyrightText>
+		<fileName>./scan/NOTICE</fileName>
+		<licenseConcluded>NOASSERTION</licenseConcluded>
+		<licenseInfoInFiles>Apache-2.0</licenseInfoInFiles>
+		<licenseInfoInFiles>LicenseRef-scancode-scancode-acknowledgment</licenseInfoInFiles>
+		<licenseInfoInFiles>CC0-1.0</licenseInfoInFiles>
+		<licenseInfoInFiles>LicenseRef-scancode-other-permissive</licenseInfoInFiles>
+		<licenseInfoInFiles>LicenseRef-scancode-other-copyleft</licenseInfoInFiles>
+	</files>
+	<relationships>
+		<spdxElementId>SPDXRef-001</spdxElementId>
+		<relatedSpdxElement>SPDXRef-2</relatedSpdxElement>
+		<relationshipType>CONTAINS</relationshipType>
+	</relationships>
+</Document>

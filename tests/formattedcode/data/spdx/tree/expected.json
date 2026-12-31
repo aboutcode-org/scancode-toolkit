@@ -1,0 +1,176 @@
+{
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "comment": "Generated with ScanCode and provided on an \"AS IS\" BASIS, WITHOUT WARRANTIES\nOR CONDITIONS OF ANY KIND, either express or implied. No content created from\nScanCode should be considered or used as legal advice. Consult an Attorney\nfor any legal advice.\nScanCode is a free software code scanning tool from nexB Inc. and others.\nVisit https://github.com/nexB/scancode-toolkit/ for support and download.\nSPDX License List: 3.28",
+    "creationInfo": {
+        "created": "2026-12-03T09:53:12Z",
+        "creators": [
+            "Tool: scancode-toolkit 33.0.0"
+        ],
+        "licenseListVersion": "3.28"
+    },
+    "dataLicense": "CC0-1.0",
+    "name": "SPDX Document created by ScanCode Toolkit",
+    "spdxVersion": "SPDX-2.2",
+    "documentNamespace": "http://spdx.org/spdxdocs/scan-da3d394e-bbdf-48b6-b016-01e6e7673a8c",
+    "packages": [
+        {
+            "SPDXID": "SPDXRef-001",
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "downloadLocation": "NOASSERTION",
+            "filesAnalyzed": true,
+            "licenseConcluded": "NOASSERTION",
+            "licenseDeclared": "NOASSERTION",
+            "licenseInfoFromFiles": [
+                "NONE"
+            ],
+            "name": "scan",
+            "packageVerificationCode": {
+                "packageVerificationCodeValue": "ed7a0c42e0411fe584d7c6d04105416593624be3"
+            }
+        }
+    ],
+    "files": [
+        {
+            "SPDXID": "SPDXRef-2",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "3922760d8492eb8f853c10a627f5a73f9eaec6ff"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/copy1.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-3",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "3922760d8492eb8f853c10a627f5a73f9eaec6ff"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/copy2.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-4",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "c91811eb5fdc7ab440355f9f8d1580e1518b0c2f"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/copy3.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-6",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "3922760d8492eb8f853c10a627f5a73f9eaec6ff"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/subdir/copy1.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-7",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "3922760d8492eb8f853c10a627f5a73f9eaec6ff"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/subdir/copy2.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-8",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "389af7e629a9853056e42b262d5e30bf4579a74f"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/subdir/copy3.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        },
+        {
+            "SPDXID": "SPDXRef-9",
+            "checksums": [
+                {
+                    "algorithm": "SHA1",
+                    "checksumValue": "58748872d25374160692f1ed7075d0fe80a544b1"
+                }
+            ],
+            "copyrightText": "Copyright (c) 2000 ACME, Inc.\n",
+            "fileName": "./scan/subdir/copy4.c",
+            "licenseConcluded": "NOASSERTION",
+            "licenseInfoInFiles": [
+                "NONE"
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-2",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-3",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-4",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-6",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-7",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-8",
+            "relationshipType": "CONTAINS"
+        },
+        {
+            "spdxElementId": "SPDXRef-001",
+            "relatedSpdxElement": "SPDXRef-9",
+            "relationshipType": "CONTAINS"
+        }
+    ]
+}

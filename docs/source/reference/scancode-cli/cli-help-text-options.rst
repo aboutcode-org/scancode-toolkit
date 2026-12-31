@@ -107,8 +107,11 @@ The following help text is displayed for ScanCode version 32.0.0:
       --custom-template FILE  Use this Jinja template FILE as a custom template.
       --cyclonedx FILE        Write scan output in CycloneDX JSON format to FILE.
       --cyclonedx-xml FILE    Write scan output in CycloneDX XML format to FILE.
+      --spdx-json FILE        Write scan output as SPDX JSON to FILE.
       --spdx-rdf FILE         Write scan output as SPDX RDF to FILE.
       --spdx-tv FILE          Write scan output as SPDX Tag/Value to FILE.
+      --spdx-xml FILE         Write scan output as SPDX XML to FILE.
+      --spdx-yaml FILE        Write scan output as SPDX YAML to FILE.
 
     output filters:
       --ignore-author <pattern>       Ignore a file (and all its findings) if an
@@ -473,6 +476,39 @@ for ScanCode Version 32.0.0.
     options:
       help_group: output formats, name: spdx_tv: --spdx-tv
         help: Write scan output as SPDX Tag/Value to FILE.
+    doc: None
+
+  --------------------------------------------
+  Plugin: scancode_output:spdx-rdf  class: formattedcode.output_spdx:SpdxJsonOutput
+    codebase_attributes:
+    resource_attributes:
+    sort_order: 100
+    required_plugins:
+    options:
+      help_group: output formats, name: spdx_json: --spdx-json
+        help: Write scan output as SPDX JSON to FILE.
+    doc: None
+
+  --------------------------------------------
+  Plugin: scancode_output:spdx-tv  class: formattedcode.output_spdx:SpdxXmlOutput
+    codebase_attributes:
+    resource_attributes:
+    sort_order: 100
+    required_plugins:
+    options:
+      help_group: output formats, name: spdx_xml: --spdx-xml
+        help: Write scan output as SPDX XML to FILE.
+    doc: None
+
+  --------------------------------------------
+  Plugin: scancode_output:spdx-rdf  class: formattedcode.output_spdx:SpdxYamlOutput
+    codebase_attributes:
+    resource_attributes:
+    sort_order: 100
+    required_plugins:
+    options:
+      help_group: output formats, name: spdx_yaml: --spdx-yaml
+        help: Write scan output as SPDX YAML to FILE.
     doc: None
 
   --------------------------------------------
