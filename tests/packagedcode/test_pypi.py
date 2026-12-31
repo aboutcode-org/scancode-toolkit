@@ -729,6 +729,13 @@ class TestPyPiSetupCfg(PackageTester):
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
 
 
+    def test_parse_setup_cfg_with_utf8_bom(self):
+        test_file = self.get_test_loc('pypi/setup.cfg/bom/setup.cfg')
+        package = pypi.SetupCfgHandler.parse(test_file)
+        expected_loc = self.get_test_loc('pypi/setup.cfg/wheel-0.34.2/setup.cfg-expected.json')
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+
 class TestPyPiSetupPyNames(PackageTester):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
 

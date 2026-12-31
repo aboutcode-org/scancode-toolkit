@@ -47,6 +47,12 @@ class TestPHPcomposer(PackageTester):
         packages = phpcomposer.PhpComposerJsonHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_composer_json_with_utf8_bom(self):
+        test_file = self.get_test_loc('phpcomposer/bom/composer.json')
+        expected_loc = self.get_test_loc('phpcomposer/bom/composer.json.expected')
+        packages = phpcomposer.PhpComposerJsonHandler.parse(test_file)
+        self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
+
     def test_parse_framework(self):
         test_file = self.get_test_loc('phpcomposer/framework/composer.json')
         expected_loc = self.get_test_loc('phpcomposer/framework/composer.json.expected')

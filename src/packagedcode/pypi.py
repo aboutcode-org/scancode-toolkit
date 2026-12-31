@@ -1529,7 +1529,7 @@ class SetupCfgHandler(BaseExtractedPythonLayout):
         metadata = {}
         parser = ConfigParser()
         dependent_packages = []
-        with open(location) as f:
+        with open(location, encoding='utf-8-sig') as f:
             parser.read_file(f)
 
         extra_data = {}
