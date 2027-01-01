@@ -139,11 +139,10 @@ def remove_quotes(string):
 
     If ``string`` has no starting or ending quotes, return ``string``.
     """
-    quoted = lambda x: (
-        (x.startswith('"') and x.endswith('"'))
-        or (x.startswith("'") and x.endswith("'"))
-    )
-    if quoted:
+    if len(string) >= 2 and (
+        (string.startswith('"') and string.endswith('"'))
+        or (string.startswith("'") and string.endswith("'"))
+    ):
         return string[1:-1]
     else:
         return string
