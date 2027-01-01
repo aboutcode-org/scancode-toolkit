@@ -4,6 +4,11 @@ Changelog
 Next release
 --------------
 
+- Load additional license location provider plugins with ``importlib.metadata``
+  entry points instead of ``pluggy``. ``pluggy`` 1.7 no longer accepts the
+  class-based hook specs used there and raised an error at import time.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5367
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
