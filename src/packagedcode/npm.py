@@ -1216,7 +1216,9 @@ class BasePnpmLockHandler(BaseNpmHandler):
             if major_v == "6":
                 clean_purl_fields = purl_fields.split("(")[0]
             elif major_v == "5" or is_shrinkwrap:
-                clean_purl_fields = purl_fields.split("_")[0]
+                # Package names may contain "_": strip the peers suffix from the
+                # version segment only, once the key is split below.
+                clean_purl_fields = purl_fields
             elif major_v == "9":
                 clean_purl_fields = purl_fields
             else:
@@ -1247,6 +1249,8 @@ class BasePnpmLockHandler(BaseNpmHandler):
                     _, name, version = sections
                 elif len(sections) == 4:
                     _, namespace, name, version = sections
+
+                version = version.split("_")[0]
 
             purl = PackageURL(
                 type=cls.default_package_type,

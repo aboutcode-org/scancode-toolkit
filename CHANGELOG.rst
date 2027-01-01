@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Fix pnpm v5 and shrinkwrap lockfile parsing of package names containing
+  underscores, which failed or dropped dependencies.
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 
