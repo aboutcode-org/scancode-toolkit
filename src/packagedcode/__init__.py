@@ -114,6 +114,7 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     maven.JavaOSGiManifestHandler,
 
     misc.AndroidAppArchiveHandler,
+    misc.AndroidAppBundleHandler,
     misc.AndroidLibraryHandler,
     misc.AppleDmgHandler,
     misc.Axis2MarArchiveHandler ,
