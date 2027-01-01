@@ -9,6 +9,16 @@ Next release
   class-based hook specs used there and raised an error at import time.
   https://github.com/aboutcode-org/scancode-toolkit/issues/5367
 
+- Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
+  resolution issues.
+
+- Add new licenses, license rules and license data updates
+  https://github.com/aboutcode-org/scancode-toolkit/issues/4885
+
+- Add support for SPDX JSON, XML, and YAML output formats
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3698
+
+
 v33.0.0 - 2026-10-30
 ------------------------
 
@@ -37,8 +47,6 @@ v33.0.0 - 2026-10-30
 - Add a new CLI option for a compact JSON output with ``--compact-json``
   https://github.com/aboutcode-org/scancode-toolkit/issues/4555
 
-- Add support for SPDX JSON, XML, and YAML output formats
-  https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
 v33.0.0rc1 - 2026-05-14
 ------------------------
