@@ -1,0 +1,97 @@
+[tool.uv]
+package = false
+default-groups = ["dev", "docs", "bench"]
+required-version = ">=0.8.6"
+exclude-newer = "7 days"
+exclude-newer-package = { certifi = "2026-10-21T00:00:00Z" }
+
+[tool.uv.workspace]
+members = ["src/httpx2", "src/httpcore2"]
+
+[tool.uv.sources]
+# Needed until the release after 4.16.0: https://github.com/agronholm/anyio/issues/1480
+anyio = { git = "https://github.com/agronholm/anyio", rev = "5e317947a367ddfedb774b40f4a0069b64b309f7" }
+httpcore2 = { workspace = true }
+httpx2 = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "httpx2[brotli,cli,http2,socks,ws,zstd]",
+  "httpcore2[asyncio,trio,http2,socks]",
+  # Tests
+  "chardet>=7.6.0",
+  "coverage[toml]>=7.15.4",
+  "cryptography>=50.0.1",
+  "flaky>=3.8",
+  "pytest>=9.1.0",
+  "pytest-codspeed>=5.0.3",
+  "pytest-httpbin>=2.1.0",
+  "pytest-trio>=0.8.0",
+  "starlette>=1.6.0",
+  "trio>=0.34.0",
+  "trio-typing>=0.10.0",
+  "trustme>=1.2.1",
+  "uvicorn>=0.52.4",
+  "websockets>=16.1.1",
+  "werkzeug>=3.1.9",
+  # Linting
+  "mypy>=2.3.1",
+  "ruff>=0.16.4",
+  # Packaging
+  "twine>=7.0.0",
+]
+docs = ["zensical>=0.0.57", "mkdocstrings[python]>=1.0.6"]
+bench = [
+  "aiohttp>=3.14.3",
+  "pyinstrument>=5.1.3",
+  "zuvloop>=0.0.8; python_version >= '3.14' and implementation_name == 'cpython'",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["src/httpcore2/httpcore2/_sync", "tests/httpcore2/_sync"]
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PERF", "PIE", "UP", "W", "PYI", "RUF"]
+ignore = ["B904", "B028", "C401", "PERF203"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+known-first-party = ["httpx2", "httpcore2"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F403", "F405"]
+"tests/**.py" = ["RUF001", "RUF043"]
+
+[tool.mypy]
+ignore_missing_imports = true
+strict = true
+
+[tool.pytest.ini_options]
+addopts = "-rxXs --import-mode=importlib"
+testpaths = ["tests"]
+filterwarnings = [
+  "error",
+  "ignore: You seem to already have a custom sys.excepthook handler installed. I'll skip installing Trio's custom handler, but this means MultiErrors will not show full tracebacks.:RuntimeWarning",
+  # See: https://github.com/agronholm/anyio/issues/508
+  "ignore: trio.MultiError is deprecated since Trio 0.22.0:trio.TrioDeprecationWarning",
+]
+markers = [
+  "copied_from(source, changes=None): mark test as copied from somewhere else, along with a description of changes made to accommodate e.g. our test setup",
+  "network: marks tests which require network connection. Used in 3rd-party build environments that have network disabled.",
+  "benchmark: marks CodSpeed benchmark tests under tests/test_benchmark*.py.",
+]
+
+[tool.coverage.run]
+source_pkgs = ["httpx2", "httpcore2", "tests"]
+omit = ["src/httpcore2/httpcore2/_sync/*", "tests/test_benchmark*.py"]
+
+[tool.coverage.report]
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if (typing|_typing).TYPE_CHECKING:",
+  "raise NotImplementedError",
+  "@(typing\\.)?overload",
+]

@@ -835,11 +835,103 @@ class PoetryLockHandler(BasePoetryPythonLayout):
 
 def is_uv_pyproject_toml(location):
     """
-    Return True if the pyproject.toml file at ``location`` is for a UV
-    project (it contains a ``[tool.uv]`` table).
+    Return True if the pyproject.toml file at ``location`` is managed by UV
+    (it contains a ``[tool.uv]`` table, including its ``[tool.uv.workspace]``
+    and ``[tool.uv.sources]`` sub-tables).
     """
-    with open(location, 'r') as fp:
-        if "[tool.uv]" in fp.read():
+    try:
+        with open(location, 'rb') as fp:
+            toml_data = tomllib.load(fp)
+    except Exception:
+        return False
+    tool_data = toml_data.get('tool')
+    return isinstance(tool_data, dict) and 'uv' in tool_data
+
+
+def get_uv_workspace_data(toml_data):
+    """
+    Return a two-tuple of (workspace_members, workspace_excludes) lists from
+    ``[tool.uv.workspace]`` in ``toml_data``, or ([], []) if absent.
+    """
+    tool_data = toml_data.get('tool')
+    if not isinstance(tool_data, dict):
+        return [], []
+
+    uv_data = tool_data.get('uv')
+    if not isinstance(uv_data, dict):
+        return [], []
+
+    workspace_data = uv_data.get('workspace')
+    if not isinstance(workspace_data, dict):
+        return [], []
+
+    members = workspace_data.get('members') or []
+    excludes = workspace_data.get('exclude') or []
+    if not isinstance(members, list):
+        members = []
+
+    if not isinstance(excludes, list):
+        excludes = []
+
+    return (
+        [m for m in members if isinstance(m, str) and m],
+        [e for e in excludes if isinstance(e, str) and e],
+    )
+
+
+def match_uv_workspace_pattern(path, pattern):
+    """
+    Return True if relative POSIX ``path`` matches a UV workspace member or
+    exclude ``pattern`` (plain path or glob).
+    """
+    path = posixpath.normpath((path or '').replace('\\', '/'))
+    pattern = posixpath.normpath((pattern or '').replace('\\', '/'))
+    if path == '.' or pattern == '.':
+        return False
+
+    path_parts = path.split('/')
+    pattern_parts = pattern.split('/')
+    if '**' in pattern_parts:
+        return (
+            fnmatchcase(path, pattern)
+            or fnmatchcase(path, pattern.replace('/**/', '/'))
+            or fnmatchcase(path, pattern.removeprefix('**/'))
+        )
+
+    return len(path_parts) == len(pattern_parts) and all(
+        fnmatchcase(p, pat) for p, pat in zip(path_parts, pattern_parts)
+    )
+
+
+def get_uv_lock_source_local_path(source):
+    """
+    Return the local path string from a ``uv.lock`` ``[[package]].source``
+    table if it points to a local workspace/editable/directory/virtual package,
+    otherwise return None.
+    """
+    if not isinstance(source, dict):
+        return None
+
+    for key in ('editable', 'directory', 'path', 'virtual'):
+        val = source.get(key)
+
+        if isinstance(val, str) and val:
+            return val
+    return None
+
+
+def is_uv_lock_root_source(source):
+    """
+    Return True if a ``uv.lock`` ``[[package]].source`` table refers to the
+    workspace root itself (e.g. ``{ editable = "." }`` or ``{ virtual = "." }``).
+    """
+    if not isinstance(source, dict):
+        return False
+
+    for key in ('editable', 'virtual'):
+        val = source.get(key)
+
+        if isinstance(val, str) and posixpath.normpath(val.replace('\\', '/')) == '.':
             return True
     return False
 
@@ -891,13 +983,39 @@ class BaseUvPythonLayout(BaseExtractedPythonLayout):
                 if pyprojects:
                     package_resource = pyprojects[0]
 
-        if not package_resource:
+        if not package_resource or not package_resource.package_data:
             yield from yield_dependencies_from_package_resource(resource)
             return
 
         assert len(package_resource.package_data) == 1, f'Invalid pyproject.toml for {package_resource.path}'
         pkg_data = package_resource.package_data[0]
         pkg_data = models.PackageData.from_dict(pkg_data)
+
+        extra_data = pkg_data.extra_data or {}
+        workspace_members_patterns = extra_data.get('workspace_members') or []
+        workspace_excludes = extra_data.get('workspace_exclude') or []
+        root = package_resource.parent(codebase)
+        workspace_root_path = root.path if root else None
+
+        workspace_members = cls.get_uv_workspace_members(
+            workspace_members=workspace_members_patterns,
+            workspace_excludes=workspace_excludes,
+            codebase=codebase,
+            workspace_root_path=workspace_root_path,
+        )
+
+        member_package_uids = []
+        if workspace_members:
+            for item in cls.assemble_workspace_members(
+                    workspace_members=workspace_members,
+                    workspace_excludes=workspace_excludes,
+                    workspace_root_path=workspace_root_path,
+                    codebase=codebase,
+                    package_adder=package_adder,
+            ):
+                if isinstance(item, models.Package):
+                    member_package_uids.append(item.package_uid)
+                yield item
 
         package_uid = None
         if pkg_data.purl:
@@ -909,14 +1027,37 @@ class BaseUvPythonLayout(BaseExtractedPythonLayout):
             package.populate_license_fields()
             yield package
 
-            root = package_resource.parent(codebase)
             if root:
                 for pypi_res in cls.walk_pypi(resource=root, codebase=codebase):
+                    if pypi_res.for_packages:
+                        continue
+
+                    if workspace_excludes and cls.is_uv_workspace_excluded_path(
+                            rel_path=posixpath.relpath(pypi_res.path, workspace_root_path),
+                            workspace_excludes=workspace_excludes,
+                    ):
+                        continue
+
                     if package_uid and package_uid not in pypi_res.for_packages:
                         package_adder(package_uid, pypi_res, codebase)
                     yield pypi_res
 
-            yield package_resource
+        elif workspace_members and member_package_uids and root:
+            # Virtual workspace root without a [project] table: assign root-level
+            # shared files (outside member subtrees and excluded paths) to the
+            # workspace member packages.
+            for pypi_res in cls.walk_pypi(resource=root, codebase=codebase):
+                if pypi_res.for_packages:
+                    continue
+                if workspace_excludes and cls.is_uv_workspace_excluded_path(
+                        rel_path=posixpath.relpath(pypi_res.path, workspace_root_path),
+                        workspace_excludes=workspace_excludes,
+                ):
+                    continue
+                for member_package_uid in member_package_uids:
+                    if member_package_uid and member_package_uid not in pypi_res.for_packages:
+                        package_adder(member_package_uid, pypi_res, codebase)
+                yield pypi_res
 
         yield from yield_dependencies_from_package_data(pkg_data, package_resource.path, package_uid)
 
@@ -929,6 +1070,128 @@ class BaseUvPythonLayout(BaseExtractedPythonLayout):
                 if package_uid and package_uid not in lock_file.for_packages:
                     package_adder(package_uid, lock_file, codebase)
                 yield lock_file
+
+    @classmethod
+    def get_uv_workspace_members(cls, workspace_members, workspace_excludes, codebase, workspace_root_path):
+        """
+        Return a list of workspace member pyproject.toml Resources for a UV
+        workspace given ``workspace_members`` and ``workspace_excludes`` from
+        ``[tool.uv.workspace]``, the ``codebase``, and ``workspace_root_path``.
+        """
+        if not workspace_members or not workspace_root_path:
+            return []
+
+        workspace_root = codebase.get_resource(path=workspace_root_path)
+        if not workspace_root:
+            return []
+
+        workspace_root_manifest_path = posixpath.join(workspace_root_path, 'pyproject.toml')
+        member_resources = []
+        seen_member_paths = {workspace_root_manifest_path}
+
+        for resource in workspace_root.walk(codebase):
+            if resource.name != 'pyproject.toml':
+                continue
+            if not resource.package_data:
+                continue
+            if resource.path in seen_member_paths:
+                continue
+
+            resource_path = posixpath.relpath(resource.path, workspace_root_path)
+            resource_dir_path = posixpath.dirname(resource_path)
+            if not any(
+                    match_uv_workspace_pattern(resource_path, pattern)
+                    or match_uv_workspace_pattern(resource_dir_path, pattern)
+                    for pattern in workspace_members
+            ):
+                continue
+
+            if workspace_excludes and cls.is_uv_workspace_excluded_path(
+                    rel_path=resource_path,
+                    workspace_excludes=workspace_excludes,
+            ):
+                continue
+
+            member_resources.append(resource)
+            seen_member_paths.add(resource.path)
+
+        return member_resources
+
+    @classmethod
+    def is_uv_workspace_excluded_path(cls, rel_path, workspace_excludes):
+        """
+        Return True if ``rel_path`` (relative to the workspace root) or any
+        of its parent directories matches any entry in ``workspace_excludes``.
+        """
+        if not workspace_excludes or not rel_path or rel_path == '.':
+            return False
+        current = posixpath.normpath(rel_path.replace('\\', '/'))
+        while current and current != '.':
+            if any(
+                    match_uv_workspace_pattern(current, exclude)
+                    for exclude in workspace_excludes
+            ):
+                return True
+            parent = posixpath.dirname(current)
+            if parent == current:
+                break
+            current = parent
+        return False
+
+    @classmethod
+    def assemble_workspace_members(
+        cls,
+        workspace_members,
+        workspace_excludes,
+        workspace_root_path,
+        codebase,
+        package_adder,
+    ):
+        """
+        Assemble each workspace member pyproject.toml Resource in
+        ``workspace_members`` (deepest paths first so nested members claim
+        their own resources before any enclosing member) and yield its Package,
+        Dependencies, and assigned Resources.
+        """
+        sorted_members = sorted(
+            workspace_members,
+            key=lambda r: r.path.count('/'),
+            reverse=True,
+        )
+        for member_resource in sorted_members:
+            if not member_resource.package_data:
+                continue
+            member_pkg_data = models.PackageData.from_dict(member_resource.package_data[0])
+            member_package_uid = None
+            if member_pkg_data.purl:
+                member_package = models.Package.from_package_data(
+                    package_data=member_pkg_data,
+                    datafile_path=member_resource.path,
+                )
+                member_package_uid = member_package.package_uid
+                member_package.populate_license_fields()
+                yield member_package
+
+                member_root = member_resource.parent(codebase)
+                if member_root:
+                    for member_res in cls.walk_pypi(resource=member_root, codebase=codebase):
+                        if member_res.for_packages:
+                            continue
+                        if workspace_excludes and workspace_root_path and cls.is_uv_workspace_excluded_path(
+                                rel_path=posixpath.relpath(member_res.path, workspace_root_path),
+                                workspace_excludes=workspace_excludes,
+                        ):
+                            continue
+                        if member_package_uid and member_package_uid not in member_res.for_packages:
+                            package_adder(member_package_uid, member_res, codebase)
+                        yield member_res
+
+            yield from yield_dependencies_from_package_data(
+                member_pkg_data,
+                member_resource.path,
+                member_package_uid,
+            )
+            yield member_resource
 
 
 class UvPyprojectTomlHandler(BaseUvPythonLayout):
@@ -952,41 +1215,67 @@ class UvPyprojectTomlHandler(BaseUvPythonLayout):
             toml_data = tomllib.load(fp)
 
         project_data = toml_data.get("project")
-        if not project_data:
+        workspace_members, workspace_excludes = get_uv_workspace_data(toml_data)
+        if not project_data and not workspace_members:
             return
 
-        name = project_data.get('name')
-        version = project_data.get('version')
-        description = project_data.get('description') or ''
-        description = description.strip()
-
-        urls, extra_data = get_urls(metainfo=project_data, name=name, version=version)
-
-        extracted_license_statement, license_file = get_declared_license(project_data)
-        if license_file:
-            extra_data['license_file'] = license_file
-
-        requires_python = project_data.get('requires-python')
-        if requires_python:
-            extra_data['python_requires'] = requires_python
-
+        name = None
+        version = None
+        description = ''
+        urls = {}
+        extra_data = {}
+        extracted_license_statement = None
+        keywords = []
+        parties = []
         dependencies = []
-        dependencies.extend(
-            get_requires_dependencies(requires=project_data.get("dependencies", []))
-        )
 
-        for dep_type, deps in project_data.get("optional-dependencies", {}).items():
+        if project_data:
+            name = project_data.get('name')
+            version = project_data.get('version')
+            description = (project_data.get('description') or '').strip()
+
+            urls, extra_data = get_urls(metainfo=project_data, name=name, version=version)
+
+            extracted_license_statement, license_file = get_declared_license(project_data)
+            if license_file:
+                extra_data['license_file'] = license_file
+
+            requires_python = project_data.get('requires-python')
+            if requires_python:
+                extra_data['python_requires'] = requires_python
+
             dependencies.extend(
-                get_requires_dependencies(
-                    requires=deps,
-                    default_scope=dep_type,
-                    is_optional=True,
-                )
+                get_requires_dependencies(requires=project_data.get("dependencies", []))
             )
+
+            for dep_type, deps in project_data.get("optional-dependencies", {}).items():
+                dependencies.extend(
+                    get_requires_dependencies(
+                        requires=deps,
+                        default_scope=dep_type,
+                        is_optional=True,
+                    )
+                )
+
+            keywords = get_keywords(project_data)
+            parties = get_pyproject_toml_parties(project_data)
 
         dependencies.extend(
             get_dependency_group_dependencies(toml_data.get("dependency-groups", {}))
         )
+
+        if workspace_members:
+            extra_data['workspace_members'] = workspace_members
+
+        if workspace_excludes:
+            extra_data['workspace_exclude'] = workspace_excludes
+
+        tool_data = toml_data.get('tool') or {}
+        uv_data = tool_data.get('uv') or {}
+        uv_sources = uv_data.get('sources') or {}
+
+        if uv_sources:
+            extra_data['uv_sources'] = uv_sources
 
         package_data = dict(
             datasource_id=cls.datasource_id,
@@ -996,8 +1285,8 @@ class UvPyprojectTomlHandler(BaseUvPythonLayout):
             version=version,
             extracted_license_statement=extracted_license_statement,
             description=description,
-            keywords=get_keywords(project_data),
-            parties=get_pyproject_toml_parties(project_data),
+            keywords=keywords,
+            parties=parties,
             dependencies=dependencies,
             extra_data=extra_data,
             **urls,
@@ -1025,16 +1314,19 @@ class UvLockHandler(BaseUvPythonLayout):
         dependencies = []
         for package in packages:
             source = package.get('source') or {}
-            # skip the editable root project entry: the local pyproject.toml is
-            # parsed independently and the resolved transitive dependencies are
+            # skip the root project entry: the root pyproject.toml is parsed
+            # independently, while workspace member and transitive entries are
             # surfaced as their own ``[[package]]`` entries.
-            if 'editable' in source or 'virtual' in source:
+            if is_uv_lock_root_source(source):
                 continue
 
             name = package.get('name')
             version = package.get('version')
             if not name:
                 continue
+
+            local_source_path = get_uv_lock_source_local_path(source)
+            is_local_package = bool(local_source_path)
 
             dependencies_for_resolved = []
             for dep in (package.get('dependencies') or []):
@@ -1066,7 +1358,7 @@ class UvLockHandler(BaseUvPythonLayout):
                 if download_url:
                     file_name = posixpath.basename(download_url) or None
 
-            urls = get_pypi_urls(name, version)
+            urls = {} if is_local_package else get_pypi_urls(name, version)
             if download_url:
                 # prefer the exact sdist URL recorded in the lock file
                 urls['repository_download_url'] = download_url
@@ -1078,6 +1370,10 @@ class UvLockHandler(BaseUvPythonLayout):
                 # specific sdist recorded in the lock file.
                 qualifiers['file_name'] = file_name
 
+            resolved_extra_data = {}
+            if local_source_path:
+                resolved_extra_data['source'] = local_source_path
+
             resolved_package_data = dict(
                 datasource_id=cls.datasource_id,
                 type=cls.default_package_type,
@@ -1088,6 +1384,7 @@ class UvLockHandler(BaseUvPythonLayout):
                 sha256=sha256,
                 is_virtual=True,
                 dependencies=dependencies_for_resolved,
+                extra_data=resolved_extra_data,
                 **urls,
             )
             resolved_package = models.PackageData.from_data(resolved_package_data, package_only)
@@ -1096,11 +1393,11 @@ class UvLockHandler(BaseUvPythonLayout):
                 models.DependentPackage(
                     purl=resolved_package.purl,
                     extracted_requirement=None,
-                    scope=None,
+                    scope='workspace' if is_local_package else None,
                     is_runtime=True,
                     is_optional=False,
-                    is_direct=False,
-                    is_pinned=True,
+                    is_direct=is_local_package,
+                    is_pinned=bool(version),
                     resolved_package=resolved_package.to_dict(),
                 ).to_dict()
             )
@@ -1115,6 +1412,12 @@ class UvLockHandler(BaseUvPythonLayout):
         revision = toml_data.get('revision')
         if revision is not None:
             extra_data['revision'] = revision
+
+        manifest = toml_data.get('manifest')
+        if isinstance(manifest, dict):
+            manifest_members = manifest.get('members')
+            if isinstance(manifest_members, list) and manifest_members:
+                extra_data['manifest_members'] = manifest_members
 
         package_data = dict(
             datasource_id=cls.datasource_id,

@@ -458,6 +458,116 @@ class TestUvHandler(PackageTester):
         check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
 
 
+class TestUvWorkspaceHandler(PackageTester):
+    test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+    def test_is_pyproject_toml_uv_workspace(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        assert pypi.UvPyprojectTomlHandler.is_datafile(test_file)
+
+    def test_uv_workspace_pyproject_excluded_from_standard_pyproject_handler(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        assert not pypi.PyprojectTomlHandler.is_datafile(test_file)
+
+    def test_uv_workspace_member_pyproject_is_not_uv(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/src/httpx2/pyproject.toml')
+        assert pypi.PyprojectTomlHandler.is_datafile(test_file)
+        assert not pypi.UvPyprojectTomlHandler.is_datafile(test_file)
+
+    def test_parse_pyproject_toml_uv_workspace_root(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/pyproject.toml')
+        package = pypi.UvPyprojectTomlHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/httpx2-pyproject.toml-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_is_uv_lock(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/uv.lock')
+        assert pypi.UvLockHandler.is_datafile(test_file)
+
+    def test_parse_uv_lock_httpx2_workspace(self):
+        test_file = self.get_test_loc('pypi/uv/httpx2/uv.lock')
+        package = pypi.UvLockHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/httpx2-uv.lock-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_package_scan_uv_workspace_end_to_end(self):
+        test_dir = self.get_test_loc('pypi/uv/httpx2/')
+        result_file = self.get_temp_file('json')
+        expected_file = self.get_test_loc(
+            'pypi/uv/httpx2-package-assembly-expected.json',
+            must_exist=False,
+        )
+        run_scan_click(['--package', '--processes', '-1', test_dir, '--json-pp', result_file])
+        check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_pyproject_toml_uv_rua(self):
+        test_file = self.get_test_loc('pypi/uv/rua/pyproject.toml')
+        package = pypi.UvPyprojectTomlHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/rua-pyproject.toml-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_parse_uv_lock_rua(self):
+        test_file = self.get_test_loc('pypi/uv/rua/uv.lock')
+        package = pypi.UvLockHandler.parse(test_file)
+        expected_loc = self.get_test_loc(
+            'pypi/uv/rua-uv.lock-expected.json',
+            must_exist=False,
+        )
+        self.check_packages_data(
+            package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
+        )
+
+    def test_package_scan_uv_rua(self):
+        test_dir = self.get_test_loc('pypi/uv/rua/')
+        result_file = self.get_temp_file('json')
+        expected_file = self.get_test_loc(
+            'pypi/uv/rua-assembly-expected.json',
+            must_exist=False,
+        )
+        run_scan_click(['--package', '--processes', '-1', test_dir, '--json-pp', result_file])
+        check_json_scan(expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES)
+
+    def test_match_uv_workspace_pattern(self):
+        cases = [
+            # "*" and "?" match within a single segment (no "/" crossing)
+            ('birds/owl', 'birds/*', True),
+            ('birds/owl/pyproject.toml', 'birds/*', False),
+            ('birds/owl', 'birds/?wl', True),
+            ('birds/owlx', 'birds/?wl', False),
+            ('configs/pkg.toml', 'configs/*.toml', True),
+            ('configs/httpx2/pyproject.toml', 'configs/*.toml', False),
+            # Character classes
+            ('birds/owl', 'birds/[oa]wl', True),
+            ('birds/owl', 'birds/[!o]wl', False),
+            ('birds/awl', 'birds/[!o]wl', True),
+            # "**" matches across segments
+            ('birds/deep/nested', 'birds/**', True),
+            ('packages/pkg', 'packages/**/pkg', True),
+            ('packages/a/b/pkg', 'packages/**/pkg', True),
+            # Plain normalized paths
+            ('birds/owl', 'birds/owl', True),
+            ('birds/owl', './birds/owl/', True),
+            ('birds/penguin', 'birds/owl', False),
+        ]
+        for path, pattern, expected in cases:
+            assert pypi.match_uv_workspace_pattern(path, pattern) is expected
+
+
 class TestPipInspectDeplockHandler(PackageTester):
     test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
 
