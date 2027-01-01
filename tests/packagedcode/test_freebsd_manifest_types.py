@@ -91,3 +91,31 @@ def test_invalid_origin_and_arch_do_not_generate_urls(tmp_path):
 
     assert not package.code_view_url
     assert not package.download_url
+
+
+@pytest.mark.parametrize('name, version', [
+    (None, '1.0'),
+    ('example', None),
+    (['example'], '1.0'),
+    ('example', 1),
+    ('   ', '1.0'),
+])
+def test_incomplete_package_identity_does_not_generate_download_url(tmp_path, name, version):
+    [package] = parse_manifest(tmp_path, json.dumps({
+        'name': name,
+        'version': version,
+        'arch': 'freebsd:10:x86:64',
+    }))
+
+    assert not package.download_url
+    assert package.qualifiers['arch'] == 'freebsd:10:x86:64'
+
+
+def test_complete_package_identity_generates_download_url(tmp_path):
+    [package] = parse_manifest(tmp_path, json.dumps({
+        'name': 'example',
+        'version': '1.0',
+        'arch': 'freebsd:10:x86:64',
+    }))
+
+    assert package.download_url == 'https://pkg.freebsd.org/freebsd:10:x86:64/latest/All/example-1.0.txz'
