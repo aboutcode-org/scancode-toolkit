@@ -61,6 +61,7 @@ class TestAPI(FileBasedTesting):
             ('file_type', 'empty'),
             ('programming_language', None),
             ('is_binary', False),
+            ('is_binary_data', False),
             ('is_text', True),
             ('is_archive', False),
             ('is_media', False),
@@ -68,6 +69,15 @@ class TestAPI(FileBasedTesting):
             ('is_script', False)
         ]
         assert [(k, v) for k, v in info.items() if k != 'date'] == expected
+
+    def test_get_file_info_flags_intel_hex_file_as_binary_data(self):
+        # https://github.com/aboutcode-org/scancode-toolkit/issues/602
+        test_file = self.get_test_loc('api/info/sample.ihex')
+        info = api.get_file_info(test_file)
+        assert info['is_binary_data'] is True
+        # flagged files are still text and still scanned: this is
+        # detection only, not a scan skip
+        assert info['is_text'] is True
 
     def test_get_copyrights_include_copyrights_and_authors(self):
         test_file = self.get_test_loc('api/copyright/iproute.c')
