@@ -1,0 +1,19 @@
+{
+  "name": "vector",
+  "abstract": "Open-source vector similarity search for Postgres",
+  "version": "1.0.0",
+  "maintainer": [
+    "Andrew Kane <andrew@ankane.org>"
+  ],
+  "license": "postgresql",
+  "provides": {
+    "vector": {
+      "file": "sql/vector.sql",
+      "version": "1.0.0"
+    }
+  },
+  "meta-spec": {
+    "version": "1.0.0",
+    "url": "https://pgxn.org/meta/spec.txt"
+  }
+}

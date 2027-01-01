@@ -1,0 +1,51 @@
+{
+  "name": "pgTAP",
+  "abstract": "Unit testing for PostgreSQL",
+  "description": "pgTAP is a suite of database functions that make it easy to write TAP-emitting unit tests.",
+  "version": "1.3.3",
+  "maintainer": "David E. Wheeler <david@justatheory.com>",
+  "license": "postgresql",
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "plpgsql": "0",
+        "PostgreSQL": "8.1.0"
+      },
+      "recommends": {
+        "PostgreSQL": "9.1.0"
+      }
+    },
+    "test": {
+      "requires": {
+        "perl": ">= 5.8.0"
+      }
+    }
+  },
+  "provides": {
+    "pgtap": {
+      "file": "sql/pgtap.sql",
+      "version": "1.3.3",
+      "abstract": "Unit testing for PostgreSQL"
+    }
+  },
+  "release_status": "stable",
+  "resources": {
+    "homepage": "https://pgtap.org/",
+    "bugtracker": {
+      "mailto": "pgtap-users@googlegroups.com"
+    },
+    "repository": {
+      "url": "git://github.com/theory/pgtap.git",
+      "web": "https://github.com/theory/pgtap/",
+      "type": "git"
+    }
+  },
+  "meta-spec": {
+    "version": "1.0.0",
+    "url": "https://pgxn.org/meta/spec.txt"
+  },
+  "tags": [
+    "testing",
+    "tap"
+  ]
+}

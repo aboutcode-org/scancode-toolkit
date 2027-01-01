@@ -1,0 +1,108 @@
+[
+  {
+    "type": "pgxn",
+    "namespace": null,
+    "name": "vector",
+    "version": "1.0.0",
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "SQL",
+    "description": "Open-source vector similarity search for Postgres\nSupports L2 distance, inner product, and cosine distance",
+    "release_date": null,
+    "parties": [
+      {
+        "type": "person",
+        "role": "maintainer",
+        "name": "Andrew Kane",
+        "email": "andrew@ankane.org",
+        "url": null
+      }
+    ],
+    "keywords": [
+      "vectors",
+      "datatype",
+      "nearest neighbor search",
+      "approximate nearest neighbors"
+    ],
+    "homepage_url": "https://github.com/pgvector/pgvector",
+    "download_url": "https://api.pgxn.org/dist/vector/1.0.0/vector-1.0.0.zip",
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": "https://github.com/pgvector/pgvector/issues",
+    "code_view_url": "https://github.com/pgvector/pgvector",
+    "vcs_url": "git+https://github.com/pgvector/pgvector.git",
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": "postgresql",
+    "declared_license_expression_spdx": "PostgreSQL",
+    "license_detections": [
+      {
+        "license_expression": "postgresql",
+        "license_expression_spdx": "PostgreSQL",
+        "matches": [
+          {
+            "license_expression": "postgresql",
+            "license_expression_spdx": "PostgreSQL",
+            "from_file": null,
+            "start_line": 1,
+            "end_line": 1,
+            "matcher": "1-spdx-id",
+            "score": 100.0,
+            "matched_length": 1,
+            "match_coverage": 100.0,
+            "rule_relevance": 100,
+            "rule_identifier": "spdx-license-identifier-postgresql-a627fcca9b7ca7ca0e7f1e3cd5eb1a1b3be8d9fe",
+            "rule_url": null,
+            "matched_text": "postgresql"
+          }
+        ],
+        "identifier": "postgresql-5c5d8b6c-4dff-d94a-ee05-d7f0a0ce4cba"
+      }
+    ],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": "{'PostgreSQL': 'https://www.postgresql.org/about/licence'}",
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "provides": {
+        "vector": {
+          "file": "sql/vector.sql",
+          "docfile": "README.md",
+          "version": "1.0.0",
+          "abstract": "Open-source vector similarity search for Postgres"
+        }
+      },
+      "generated_by": "Andrew Kane",
+      "meta-spec": {
+        "version": "1.0.0",
+        "url": "https://pgxn.org/meta/spec.txt"
+      }
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:pgxn/PostgreSQL@15.0.0",
+        "extracted_requirement": "15.0.0",
+        "scope": "runtime:requires",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": "https://pgxn.org/dist/vector/",
+    "repository_download_url": "https://api.pgxn.org/dist/vector/1.0.0/vector-1.0.0.zip",
+    "api_data_url": "https://api.pgxn.org/dist/vector/1.0.0/META.json",
+    "datasource_id": "pgxn_meta_json",
+    "purl": "pkg:pgxn/vector@1.0.0"
+  }
+]

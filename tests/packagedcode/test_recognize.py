@@ -149,6 +149,14 @@ class TestRecognize(FileBasedTesting):
         assert packages
         assert isinstance(packages[0], models.PackageData)
 
+    def test_recognize_pgxn(self):
+        test_file = self.get_test_loc('recon/pgxn/META.json')
+        packages = recognize_package_data(test_file)
+        assert packages
+        assert isinstance(packages[0], models.PackageData)
+        assert packages[0].type == 'pgxn'
+        assert packages[0].datasource_id == 'pgxn_meta_json'
+
     def test_recognize_python2(self):
         test_file = self.get_test_loc('recon/pypi/atomicwrites/atomicwrites-1.2.1-py2.py3-none-any.whl')
         packages = recognize_package_data(test_file)
