@@ -447,6 +447,41 @@ class TestUvHandler(PackageTester):
             package, expected_loc, must_exist=False, regen=REGEN_TEST_FIXTURES,
         )
 
+    def test_parse_uv_lock_marker_is_not_extracted_requirement(self):
+        """
+        A dependency entry in a uv.lock file can carry an environment
+        marker (e.g. ``python_version >= '3.9'``). The marker is an
+        environment condition, not a version requirement: it must not
+        be stored as the ``extracted_requirement`` of the dependency.
+        The resolved version is the requirement (``==<version>``) and
+        the marker is kept in ``extra_data``.
+        """
+        test_file = self.get_test_loc('pypi/uv/marker/uv.lock')
+        package = list(pypi.UvLockHandler.parse(test_file))
+        assert len(package) == 1
+        dependencies = package[0].to_dict()['dependencies']
+        by_purl = {dep['purl']: dep for dep in dependencies}
+
+        # certifi depends on charset-normalizer with a marker
+        certifi = by_purl['pkg:pypi/certifi@2024.8.30']
+        charset_dep = certifi['resolved_package']['dependencies'][0]
+        assert charset_dep['purl'] == 'pkg:pypi/charset-normalizer'
+        assert charset_dep['extracted_requirement'] == '==3.3.2'
+        assert charset_dep['extra_data'] == {'marker': "python_version >= '3.9'"}
+
+        # requests depends on certifi (with a marker) and urllib3 (without)
+        requests = by_purl['pkg:pypi/requests@2.32.3']
+        requests_deps = {
+            dep['purl']: dep
+            for dep in requests['resolved_package']['dependencies']
+        }
+        certifi_dep = requests_deps['pkg:pypi/certifi']
+        assert certifi_dep['extracted_requirement'] == '==2024.8.30'
+        assert certifi_dep['extra_data'] == {'marker': "python_version >= '3.7'"}
+        urllib3_dep = requests_deps['pkg:pypi/urllib3']
+        assert urllib3_dep['extracted_requirement'] == '==2.2.3'
+        assert urllib3_dep['extra_data'] == {}
+
     def test_package_scan_uv_end_to_end(self):
         test_dir = self.get_test_loc('pypi/uv/attrs/')
         result_file = self.get_temp_file('json')

@@ -147,22 +147,22 @@
           "dependencies": [
             {
               "purl": "pkg:pypi/soupsieve",
-              "extracted_requirement": null,
+              "extracted_requirement": "==2.6",
               "scope": "dependencies",
               "is_runtime": true,
               "is_optional": false,
-              "is_pinned": false,
+              "is_pinned": true,
               "is_direct": true,
               "resolved_package": {},
               "extra_data": {}
             },
             {
               "purl": "pkg:pypi/typing-extensions",
-              "extracted_requirement": null,
+              "extracted_requirement": "==4.12.2",
               "scope": "dependencies",
               "is_runtime": true,
               "is_optional": false,
-              "is_pinned": false,
+              "is_pinned": true,
               "is_direct": true,
               "resolved_package": {},
               "extra_data": {}
