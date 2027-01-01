@@ -728,6 +728,13 @@ parsers in scancode-toolkit during documentation builds.
      - ``java_osgi_manifest``
      - Java
      - https://docs.oracle.com/javase/tutorial/deployment/jar/manifestindex.html
+   * - PostgreSQL extension PGXN META.json
+     - ``*/META.json``
+     - ``pgxn``
+     - ``linux``, ``win``, ``mac``
+     - ``pgxn_meta_json``
+     - SQL
+     - https://pgxn.org/meta/spec.txt
    * - Dart pubspec lockfile
      - ``*pubspec.lock``
      - ``pubspec``

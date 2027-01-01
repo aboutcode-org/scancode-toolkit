@@ -32,6 +32,7 @@ from packagedcode import misc
 from packagedcode import npm
 from packagedcode import nuget
 from packagedcode import opam
+from packagedcode import pgxn
 from packagedcode import phpcomposer
 from packagedcode import pubspec
 from packagedcode import pypi
@@ -120,6 +121,7 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
     misc.Axis2MarModuleXmlHandler ,
     misc.CabArchiveHandler,
     misc.ChromeExtensionHandler,
+    pgxn.PgxnMetaJsonHandler,
     misc.CpanDistIniHandler ,
     misc.CpanMakefilePlHandler,
     misc.CpanManifestHandler,

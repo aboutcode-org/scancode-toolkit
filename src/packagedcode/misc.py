@@ -7,6 +7,7 @@
 # See https://aboutcode.org for more information about nexB OSS projects.
 #
 
+from commoncode import filetype
 from packagedcode import models
 
 """
@@ -162,6 +163,17 @@ class CpanMetaJsonHandler(models.NonAssemblableDatafileHandler):
     default_primary_language = 'Perl'
     description = 'CPAN Perl META.json'
     documentation_url = 'https://metacpan.org/pod/Parse::CPAN::Meta'
+
+    @classmethod
+    def is_datafile(cls, location, filetypes=tuple(), _bare_filename=False):
+        if not super().is_datafile(location, filetypes=filetypes, _bare_filename=_bare_filename):
+            return False
+        if filetype.is_file(location):
+            from packagedcode.pgxn import is_pgxn_meta_json
+
+            if is_pgxn_meta_json(location):
+                return False
+        return True
 
 
 class CpanDistIniHandler(models.NonAssemblableDatafileHandler):

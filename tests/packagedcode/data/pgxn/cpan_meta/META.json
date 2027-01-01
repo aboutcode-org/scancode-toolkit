@@ -1,0 +1,24 @@
+{
+  "name": "Sample-Perl-Dist",
+  "abstract": "Sample Perl distribution manifest",
+  "version": "1.23",
+  "author": ["Jane Doe <jane@example.com>"],
+  "license": ["perl_5"],
+  "prereqs": {
+    "runtime": {
+      "requires": {
+        "perl": "5.008"
+      }
+    }
+  },
+  "provides": {
+    "Sample::Perl::Dist": {
+      "file": "lib/Sample/Perl/Dist.pm",
+      "version": "1.23"
+    }
+  },
+  "meta-spec": {
+    "version": 2,
+    "url": "https://metacpan.org/pod/CPAN::Meta::Spec"
+  }
+}
