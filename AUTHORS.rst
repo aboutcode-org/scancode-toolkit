@@ -103,6 +103,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Viktor Tiulpin @tiulpin
 - Vinay Kumar Singh @Vinay0001
 - Virag Umathe @viragumathe5
+- Vishwanath Archak M R @VishwanathArchakMR
 - Yash D. Saraf @yashdsaraf
 - Yash Nisar @yash-nisar
 - Yash Sharma @yasharmaster
