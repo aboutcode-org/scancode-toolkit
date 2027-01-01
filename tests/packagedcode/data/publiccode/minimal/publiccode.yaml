@@ -1,0 +1,28 @@
+publiccodeYmlVersion: "0.2"
+name: Firefax
+url: "https://example.com/firefax.git"
+platforms:
+  - linux
+  - windows
+  - mac
+developmentStatus: stable
+softwareType: "standalone/desktop"
+description:
+  en:
+    shortDescription: Send and receive faxes from the desktop
+    longDescription: >
+      Firefax lets you send and receive faxes from a desktop computer
+      without a fax machine. You can search received faxes in an archive,
+      schedule outgoing faxes and track their delivery.
+legal:
+  license: AGPL-3.0-or-later
+maintenance:
+  type: "community"
+  contacts:
+    - name: Jane Doe
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - it
+    - fr

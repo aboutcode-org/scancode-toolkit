@@ -1,0 +1,83 @@
+publiccodeYmlVersion: "0.2"
+name: Permit Tracker
+applicationSuite: City Services Suite
+url: "https://example.com/permit-tracker.git"
+landingURL: "https://example.com/permit-tracker"
+isBasedOn:
+  - "https://example.com/permit-core.git"
+softwareVersion: "2.1.0"
+releaseDate: "2026-03-15"
+logo: img/logo.svg
+platforms:
+  - web
+categories:
+  - document-management
+  - workflow-management
+roadmap: "https://example.com/permit-tracker/roadmap"
+developmentStatus: stable
+softwareType: "standalone/web"
+intendedAudience:
+  scope:
+    - local-authorities
+  countries:
+    - GB
+description:
+  en:
+    localisedName: Permit Tracker
+    genericName: Permit Management System
+    shortDescription: >
+      Tracks building permit applications through review stages.
+    longDescription: >
+      A web application for tracking building permit applications from
+      submission through final approval. It supports multiple reviewer
+      roles and automated status notifications.
+    documentation: "https://example.com/permit-tracker/docs"
+    apiDocumentation: "https://example.com/permit-tracker/api"
+    features:
+      - Submit permit applications online
+      - Track review stages and decisions
+    screenshots:
+      - img/screenshots/dashboard.png
+    awards:
+      - Public Sector Software Award 2025
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Example City Council
+  repoOwner: Example City Council
+  authorsFile: AUTHORS
+maintenance:
+  type: "contract"
+  contractors:
+    - name: "Example Software Ltd"
+      email: "jane.doe@supplier.example.com"
+      website: "https://supplier.example.com"
+      until: "2027-12-31"
+  contacts:
+    - name: Jane Doe
+      email: "jane.doe@supplier.example.com"
+      affiliation: Example Software Ltd
+      phone: "+441234567890"
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - fr
+dependsOn:
+  proprietary:
+    - name: Oracle Database
+      versionMin: "19"
+      versionMax: "23"
+      optional: true
+    - name: Proprietary PDF Renderer
+      version: "3"
+  hardware:
+    - name: Smart card reader
+      optional: true
+supports:
+  - id: alias:gdpr
+organisation:
+  uri: "https://example.com/organisations/example-city-council"
+  name: Example City Council
+fundedBy:
+  - name: Example City Council
+    uri: "https://example.com/organisations/example-city-council"
