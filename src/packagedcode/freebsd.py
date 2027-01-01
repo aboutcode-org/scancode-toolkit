@@ -12,6 +12,7 @@ import os
 import logging
 
 import saneyaml
+from packageurl import PackageURL
 
 from packagedcode import models
 
@@ -86,6 +87,7 @@ class CompactManifestHandler(models.DatafileHandler):
             ('maintainer', maintainer_mapper),
             ('origin', origin_mapper),
             ('arch', arch_mapper),
+            ('deps', dependencies_mapper),
         ]
 
         for source, func in field_mappers:
@@ -203,6 +205,49 @@ def origin_mapper(origin, package):
     # TODO: the origin may need to be the namespace??
     package.qualifiers['origin'] = origin
     package.code_view_url = f'https://svnweb.freebsd.org/ports/head/{origin}'
+    return package
+
+
+def dependencies_mapper(deps, package):
+    """
+    Update package dependencies using the ``deps`` mapping of a FreeBSD
+    manifest and return package. ``deps`` is an associative array keyed on
+    the dependency name with ``version`` and ``origin`` values, as in::
+
+        "deps": {
+            "pstree": {"version": "2.36", "origin": "sysutils/pstree"},
+            "cdiff": {"version": "0.9.6.20140711,1", "origin": "textproc/cdiff"},
+        }
+    """
+    if not isinstance(deps, dict):
+        return package
+
+    for dep_name, dep_details in deps.items():
+        if not dep_name:
+            continue
+        if not isinstance(dep_details, dict):
+            dep_details = {}
+        dep_version = dep_details.get('version') or None
+        dep_origin = dep_details.get('origin') or None
+        qualifiers = {}
+        if dep_origin:
+            qualifiers['origin'] = dep_origin
+        purl = PackageURL(
+            type=CompactManifestHandler.default_package_type,
+            name=dep_name,
+            version=dep_version,
+            qualifiers=qualifiers or None,
+        )
+        package.dependencies.append(
+            models.DependentPackage(
+                purl=purl.to_string(),
+                extracted_requirement=dep_version,
+                scope='dependencies',
+                is_runtime=True,
+                is_optional=False,
+                is_pinned=bool(dep_version),
+            )
+        )
     return package
 
 

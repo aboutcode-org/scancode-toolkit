@@ -64,6 +64,33 @@ class TestFreeBSD(PackageTester):
         package = freebsd.CompactManifestHandler.parse(location=test_file, package_only=True)
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES, package_only=True)
 
+    def test_parse_with_dependencies(self):
+        test_file = self.get_test_loc('freebsd/with_deps/+COMPACT_MANIFEST')
+        expected_loc = self.get_test_loc('freebsd/with_deps/+COMPACT_MANIFEST.expected')
+        package = freebsd.CompactManifestHandler.parse(test_file)
+        self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+    def test_parse_dependencies_from_deps(self):
+        test_file = self.get_test_loc('freebsd/with_deps/+COMPACT_MANIFEST')
+        packages = list(
+            freebsd.CompactManifestHandler.parse(
+                location=test_file, package_only=True
+            )
+        )
+        assert len(packages) == 1
+        dependencies = packages[0].dependencies
+        assert [dep.purl for dep in dependencies] == [
+            'pkg:freebsd/pstree@2.36?origin=sysutils/pstree',
+            'pkg:freebsd/cdiff@0.9.6.20140711%2C1?origin=textproc/cdiff',
+        ]
+        assert [dep.extracted_requirement for dep in dependencies] == [
+            '2.36',
+            '0.9.6.20140711,1',
+        ]
+        assert all(dep.scope == 'dependencies' for dep in dependencies)
+        assert all(dep.is_runtime for dep in dependencies)
+        assert all(dep.is_pinned for dep in dependencies)
+
     def test_parse_not_yaml(self):
         test_file = self.get_test_loc('freebsd/not_yaml/+COMPACT_MANIFEST')
         try:

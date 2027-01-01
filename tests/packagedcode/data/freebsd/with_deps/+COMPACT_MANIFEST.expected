@@ -1,0 +1,105 @@
+[
+  {
+    "type": "freebsd",
+    "namespace": null,
+    "name": "demo",
+    "version": "1.0",
+    "qualifiers": {
+      "arch": "FreeBSD:14:amd64",
+      "origin": "devel/demo"
+    },
+    "subpath": null,
+    "primary_language": null,
+    "description": "Demo package description.",
+    "release_date": null,
+    "parties": [
+      {
+        "type": "person",
+        "role": "maintainer",
+        "name": null,
+        "email": "demo@FreeBSD.org",
+        "url": null
+      }
+    ],
+    "keywords": [
+      "devel"
+    ],
+    "homepage_url": "https://example.com/demo/",
+    "download_url": "https://pkg.freebsd.org/FreeBSD:14:amd64/latest/All/demo-1.0.txz",
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": "https://svnweb.freebsd.org/ports/head/devel/demo",
+    "vcs_url": null,
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": "mit",
+    "declared_license_expression_spdx": "MIT",
+    "license_detections": [
+      {
+        "license_expression": "mit",
+        "license_expression_spdx": "MIT",
+        "matches": [
+          {
+            "license_expression": "mit",
+            "license_expression_spdx": "MIT",
+            "from_file": null,
+            "start_line": 1,
+            "end_line": 1,
+            "matcher": "1-spdx-id",
+            "score": 100.0,
+            "matched_length": 1,
+            "match_coverage": 100.0,
+            "rule_relevance": 100,
+            "rule_identifier": "spdx-license-identifier-mit-5da48780aba670b0860c46d899ed42a0f243ff06",
+            "rule_url": null,
+            "matched_text": "MIT"
+          }
+        ],
+        "identifier": "mit-a822f434-d61f-f2b1-c792-8b8cb9e7b9bf"
+      }
+    ],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": "{'licenses': ['MIT'], 'licenselogic': 'single'}",
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {},
+    "dependencies": [
+      {
+        "purl": "pkg:freebsd/pstree@2.36?origin=sysutils/pstree",
+        "extracted_requirement": "2.36",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:freebsd/cdiff@0.9.6.20140711%2C1?origin=textproc/cdiff",
+        "extracted_requirement": "0.9.6.20140711,1",
+        "scope": "dependencies",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": true,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": null,
+    "repository_download_url": null,
+    "api_data_url": null,
+    "datasource_id": "freebsd_compact_manifest",
+    "purl": "pkg:freebsd/demo@1.0?arch=FreeBSD:14:amd64&origin=devel/demo"
+  }
+]
