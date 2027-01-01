@@ -1,0 +1,25 @@
+[project]
+name = "rua-dev"
+# This workspace-only package has no independent releases.
+version = "0.0.0"
+description = "Development and release commands for the RUA source checkout"
+requires-python = ">=3.12"
+dependencies = [
+    "cyclopts>=5.10.0",
+    "hebbian-rua",
+    "packaging>=26.4",
+    "pydantic>=2.14.4",
+    "wheel>=0.48.0",
+    "tomli-w>=1.2,<2",
+]
+
+[project.scripts]
+rua-dev = "rua_dev.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "rua_dev"

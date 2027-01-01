@@ -1,0 +1,361 @@
+[
+  {
+    "type": "pypi",
+    "namespace": null,
+    "name": "hebbian-rua",
+    "version": "0.3.1",
+    "qualifiers": {},
+    "subpath": null,
+    "primary_language": "Python",
+    "description": "Build robot-use agents with your own model and loop",
+    "release_date": null,
+    "parties": [
+      {
+        "type": "person",
+        "role": "author",
+        "name": "Hebbian Robotics",
+        "email": null,
+        "url": null
+      }
+    ],
+    "keywords": [],
+    "homepage_url": null,
+    "download_url": null,
+    "size": null,
+    "sha1": null,
+    "md5": null,
+    "sha256": null,
+    "sha512": null,
+    "bug_tracking_url": null,
+    "code_view_url": null,
+    "vcs_url": "https://github.com/Hebbian-Robotics/rua",
+    "copyright": null,
+    "holder": null,
+    "declared_license_expression": "mit",
+    "declared_license_expression_spdx": "MIT",
+    "license_detections": [
+      {
+        "license_expression": "mit",
+        "license_expression_spdx": "MIT",
+        "matches": [
+          {
+            "license_expression": "mit",
+            "license_expression_spdx": "MIT",
+            "from_file": null,
+            "start_line": 1,
+            "end_line": 1,
+            "matcher": "1-spdx-id",
+            "score": 100.0,
+            "matched_length": 1,
+            "match_coverage": 100.0,
+            "rule_relevance": 100,
+            "rule_identifier": "spdx-license-identifier-mit-5da48780aba670b0860c46d899ed42a0f243ff06",
+            "rule_url": null,
+            "matched_text": "MIT"
+          }
+        ],
+        "identifier": "mit-a822f434-d61f-f2b1-c792-8b8cb9e7b9bf"
+      }
+    ],
+    "other_license_expression": null,
+    "other_license_expression_spdx": null,
+    "other_license_detections": [],
+    "extracted_license_statement": "license: MIT\n",
+    "notice_text": null,
+    "source_packages": [],
+    "file_references": [],
+    "is_private": false,
+    "is_virtual": false,
+    "extra_data": {
+      "Documentation": "https://github.com/Hebbian-Robotics/rua#readme",
+      "python_requires": ">=3.12",
+      "workspace_members": [
+        "tooling"
+      ],
+      "workspace_exclude": [
+        "examples/external_observation",
+        "examples/python",
+        "examples/mujoco_sim"
+      ],
+      "uv_sources": {
+        "hebbian-rua": {
+          "workspace": true
+        },
+        "rua-dev": {
+          "workspace": true
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "purl": "pkg:pypi/opentelemetry-api",
+        "extracted_requirement": ">=1.46.2",
+        "scope": "install",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/pydantic",
+        "extracted_requirement": ">=2.14.4",
+        "scope": "install",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/python-dotenv",
+        "extracted_requirement": ">=1.2.5",
+        "scope": "install",
+        "is_runtime": true,
+        "is_optional": false,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/openai",
+        "extracted_requirement": ">=3.76.1",
+        "scope": "openai",
+        "is_runtime": true,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/anthropic",
+        "extracted_requirement": ">=2.25.0",
+        "scope": "anthropic",
+        "is_runtime": true,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/google-genai",
+        "extracted_requirement": ">=3.12.0",
+        "scope": "gemini",
+        "is_runtime": true,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/httpx2",
+        "extracted_requirement": ">=2.18.3",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/rua-dev",
+        "extracted_requirement": null,
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/openai",
+        "extracted_requirement": ">=3.76.1",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/anthropic",
+        "extracted_requirement": ">=2.25.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/google-genai",
+        "extracted_requirement": ">=3.12.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/datamodel-code-generator",
+        "extracted_requirement": ">=0.118.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/mujoco",
+        "extracted_requirement": ">=4.2.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/pillow",
+        "extracted_requirement": ">=13.0.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/import-linter",
+        "extracted_requirement": ">=2.18",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/numpy",
+        "extracted_requirement": ">=2.5.5",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/pytest",
+        "extracted_requirement": ">=9.2.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/opentelemetry-api",
+        "extracted_requirement": ">=1.46.2",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/opentelemetry-sdk",
+        "extracted_requirement": ">=1.46.2",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http",
+        "extracted_requirement": ">=1.46.2",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/ruff",
+        "extracted_requirement": ">=0.17.8",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/ty",
+        "extracted_requirement": ">=1.5.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/psutil",
+        "extracted_requirement": ">=7.2.2",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      },
+      {
+        "purl": "pkg:pypi/pytest-xdist",
+        "extracted_requirement": ">=3.9.0",
+        "scope": "dev",
+        "is_runtime": false,
+        "is_optional": true,
+        "is_pinned": false,
+        "is_direct": true,
+        "resolved_package": {},
+        "extra_data": {}
+      }
+    ],
+    "repository_homepage_url": "https://pypi.org/project/hebbian-rua",
+    "repository_download_url": "https://pypi.org/packages/source/h/hebbian-rua/hebbian-rua-0.3.1.tar.gz",
+    "api_data_url": "https://pypi.org/pypi/hebbian-rua/0.3.1/json",
+    "datasource_id": "pypi_uv_pyproject_toml",
+    "purl": "pkg:pypi/hebbian-rua@0.3.1"
+  }
+]
