@@ -9,6 +9,8 @@
 
 import os
 
+import pytest
+
 from packagedcode import build_gradle
 from packages_test_utils import build_tests
 from packages_test_utils import PackageTester
@@ -18,6 +20,25 @@ from scancode.cli_test_utils import run_scan_click
 from scancode_config import REGEN_TEST_FIXTURES
 
 test_data_dir = os.path.join(os.path.dirname(__file__), 'data')
+
+
+@pytest.mark.parametrize(
+    'string, expected',
+    [
+        ('"double quoted"', 'double quoted'),
+        ("'single quoted'", 'single quoted'),
+        ('unquoted', 'unquoted'),
+        ('"mismatched\'', '"mismatched\''),
+        ('\'mismatched"', '\'mismatched"'),
+        ('', ''),
+        ('"', '"'),
+        ("'", "'"),
+        ('""', ''),
+        ("''", ''),
+    ],
+)
+def test_remove_quotes(string, expected):
+    assert build_gradle.remove_quotes(string) == expected
 
 
 class TestBuildGradle(PackageTester):
