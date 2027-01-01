@@ -240,6 +240,11 @@ parsers in scancode-toolkit during documentation builds.
      - ``*conda*.yaml``
        ``*env*.yaml``
        ``*environment*.yaml``
+       ``*environment.yml``
+       ``*environment_*.yml``
+       ``*environment-*.yml``
+       ``*/env.yml``
+       ``*/conda.yml``
      - ``conda``
      - ``linux``, ``win``, ``mac``
      - ``conda_yaml``

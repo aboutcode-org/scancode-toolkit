@@ -13,6 +13,10 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Recognize conda environment files with a ``.yml`` extension, such as
+  ``environment.yml``, during package scans.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/5763
+
 
 v33.0.0 - 2026-10-30
 ------------------------

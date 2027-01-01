@@ -10,10 +10,12 @@
 import attr
 import os
 
+import pytest
 from commoncode.resource import Codebase
 
 from packages_test_utils import PackageTester
 from packagedcode import conda
+from packagedcode.recognize import recognize_package_data
 from scancode_config import REGEN_TEST_FIXTURES
 from scancode.cli_test_utils import run_scan_click
 from scancode.cli_test_utils import check_json_scan
@@ -170,3 +172,43 @@ class TestConda(PackageTester):
         check_json_scan(
             expected_file, result_file, remove_uuid=True, regen=REGEN_TEST_FIXTURES
         )
+
+
+def recognize_yaml(base_dir, path, content):
+    """
+    Return the PackageData found by the recognizer for a file at ``path``.
+    """
+    location = base_dir.joinpath(*path.split('/'))
+    location.parent.mkdir(parents=True, exist_ok=True)
+    location.write_text(content)
+    return list(recognize_package_data(str(location)))
+
+
+@pytest.mark.parametrize('path', [
+    'environment.yml',
+    'env.yml',
+    'conda.yml',
+    'environment_gpu.yml',
+    'environment-dev.yml',
+    'ci-environment.yml',
+    'environment_configs/environment.yml',
+])
+def test_recognize_conda_environment_with_yml_extension(tmp_path, path):
+    content = 'name: demo\ndependencies:\n  - numpy==1.26.0\n'
+    packages = recognize_yaml(tmp_path, path, content)
+
+    assert [package.datasource_id for package in packages] == ['conda_yaml']
+    assert packages[0].purl == 'pkg:conda/demo'
+    assert [dep['purl'] for dep in packages[0].dependencies] == ['pkg:pypi/numpy@1.26.0']
+
+
+@pytest.mark.parametrize('path', [
+    'environments/ci.yml',
+    'env/prod-values.yml',
+    'seleniumenv.yml',
+    'meta.yml',
+    'environment-modules/.github/workflows/ci.yml',
+    'environment_configs/values.yml',
+])
+def test_recognize_ignores_other_yml_files_as_conda(tmp_path, path):
+    assert recognize_yaml(tmp_path, path, 'name: demo\nversion: 1\n') == []

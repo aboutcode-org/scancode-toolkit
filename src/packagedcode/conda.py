@@ -9,8 +9,10 @@
 
 import io
 import json
+from fnmatch import fnmatchcase
 
 import saneyaml
+from commoncode.fileutils import as_posixpath
 from packageurl import PackageURL
 
 from packagedcode import models
@@ -354,11 +356,42 @@ class CondaMetaJsonHandler(CondaBaseHandler):
 
 class CondaYamlHandler(BaseDependencyFileHandler):
     datasource_id = 'conda_yaml'
-    path_patterns = ('*conda*.yaml', '*env*.yaml', '*environment*.yaml')
+    # The .yml patterns are deliberately narrower than the .yaml ones and are
+    # matched against the file name only, see is_datafile().
+    path_patterns = (
+        '*conda*.yaml',
+        '*env*.yaml',
+        '*environment*.yaml',
+        '*environment.yml',
+        '*environment_*.yml',
+        '*environment-*.yml',
+        '*/env.yml',
+        '*/conda.yml',
+    )
     default_package_type = 'conda'
     default_primary_language = 'Python'
     description = 'Conda yaml manifest'
     documentation_url = 'https://docs.conda.io/'
+
+    @classmethod
+    def is_datafile(cls, location, filetypes=tuple(), _bare_filename=False):
+        if not super().is_datafile(
+            location, filetypes=filetypes, _bare_filename=_bare_filename
+        ):
+            return False
+
+        location = as_posixpath(location)
+        if not location.endswith('.yml'):
+            return True
+
+        # "*" in a path pattern also matches "/": without this, any .yml file
+        # below a directory such as "environment-modules" would be accepted.
+        file_name = '/' + location.rpartition('/')[-1]
+        return any(
+            fnmatchcase(file_name, pattern)
+            for pattern in cls.path_patterns
+            if pattern.endswith('.yml')
+        )
 
     @classmethod
     def parse(cls, location, package_only=False):
