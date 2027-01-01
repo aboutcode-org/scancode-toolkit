@@ -13,6 +13,10 @@ Next release
 - Add support for SPDX JSON, XML, and YAML output formats
   https://github.com/aboutcode-org/scancode-toolkit/issues/3698
 
+- Add support for collecting package-like data from Frictionless
+  ``datapackage.json`` manifests.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/2689
+
 
 v33.0.0 - 2026-10-30
 ------------------------

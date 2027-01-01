@@ -1,0 +1,9 @@
+{
+  "name": "minimal-dataset",
+  "resources": [
+    {
+      "name": "data",
+      "path": "data.csv"
+    }
+  ]
+}
