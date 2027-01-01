@@ -395,6 +395,15 @@ class TestNpm(PackageTester):
         packages = npm.PnpmLockYamlHandler.parse(test_file)
         self.check_packages_data(packages, expected_loc, regen=REGEN_TEST_FIXTURES)
 
+    def test_parse_pnpm_lock_yaml_v5_package_names_with_underscores(self):
+        test_file = self.get_test_loc('npm/pnpm/pnpm-lock/v5/underscore/pnpm-lock.yaml')
+        packages = list(npm.PnpmLockYamlHandler.parse(test_file))
+        assert [dep['purl'] for dep in packages[0].dependencies] == [
+            'pkg:npm/string_decoder@1.3.0',
+            'pkg:npm/%40types/babel__core@7.20.5',
+            'pkg:npm/react-dom@17.0.2',
+        ]
+
     def test_parse_pnpm_lock_yaml_v6(self):
         test_file = self.get_test_loc('npm/pnpm/pnpm-lock/v6/tabler/pnpm-lock.yaml')
         expected_loc = self.get_test_loc('npm/pnpm/pnpm-lock/v6/tabler-pnpm-lock.yaml-expected')
