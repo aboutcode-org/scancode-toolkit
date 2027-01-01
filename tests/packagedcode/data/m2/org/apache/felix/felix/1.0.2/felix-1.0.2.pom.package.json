@@ -22,13 +22,36 @@
   "vcs_url": "svn+https://svn.apache.org/repos/asf/felix/releases/felix-1.0.2",
   "copyright": null,
   "holder": null,
-  "declared_license_expression": null,
-  "declared_license_expression_spdx": null,
-  "license_detections": [],
+  "declared_license_expression": "apache-2.0",
+  "declared_license_expression_spdx": "Apache-2.0",
+  "license_detections": [
+    {
+      "license_expression": "apache-2.0",
+      "license_expression_spdx": "Apache-2.0",
+      "matches": [
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": null,
+          "start_line": 1,
+          "end_line": 9,
+          "matcher": "3-seq",
+          "score": 88.81,
+          "matched_length": 119,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "apache-2.0_2.RULE",
+          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_2.RULE",
+          "matched_text": "comments: \"Licensed to the Apache Software Foundation (ASF) under one\\n or more contributor\\\n  \\ license agreements.  See the NOTICE file\\n distributed with this work for additional information\\n\\\n  \\ regarding copyright ownership.  The ASF licenses this file\\n to you under the Apache License,\\\n  \\ Version 2.0 (the\\n \\\"License\\\"); you may not use this file except in compliance\\n with the\\\n  \\ License.  You may obtain a copy of the License at\\n \\n    http://www.apache.org/licenses/LICENSE-2.0\\n\\\n  \\ \\n Unless required by applicable law or agreed to in writing,\\n software distributed under\\\n  \\ the License is distributed on an\\n \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF\\\n  \\ ANY\\n KIND, either express or implied.  See the License for the\\n specific language governing\\\n  \\ permissions and limitations\\n under the License.\""
+        }
+      ],
+      "identifier": "apache_2_0-dc722f19-5f40-b7b5-3af8-c0bccf12d761"
+    }
+  ],
   "other_license_expression": null,
   "other_license_expression_spdx": null,
   "other_license_detections": [],
-  "extracted_license_statement": null,
+  "extracted_license_statement": "- license:\n    comments: \"Licensed to the Apache Software Foundation (ASF) under one\\n or more contributor\\\n      \\ license agreements.  See the NOTICE file\\n distributed with this work for additional\\\n      \\ information\\n regarding copyright ownership.  The ASF licenses this file\\n to you under\\\n      \\ the Apache License, Version 2.0 (the\\n \\\"License\\\"); you may not use this file except\\\n      \\ in compliance\\n with the License.  You may obtain a copy of the License at\\n \\n    http://www.apache.org/licenses/LICENSE-2.0\\n\\\n      \\ \\n Unless required by applicable law or agreed to in writing,\\n software distributed\\\n      \\ under the License is distributed on an\\n \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES OR CONDITIONS\\\n      \\ OF ANY\\n KIND, either express or implied.  See the License for the\\n specific language\\\n      \\ governing permissions and limitations\\n under the License.\"\n",
   "notice_text": null,
   "source_packages": [
     "pkg:maven/org.apache.felix/felix@1.0.2?classifier=sources"

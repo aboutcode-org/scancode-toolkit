@@ -310,13 +310,36 @@
   "vcs_url": "svn+http://svn.apache.org/repos/asf/shale/maven/trunk/master-pom",
   "copyright": null,
   "holder": null,
-  "declared_license_expression": null,
-  "declared_license_expression_spdx": null,
-  "license_detections": [],
+  "declared_license_expression": "apache-2.0",
+  "declared_license_expression_spdx": "Apache-2.0",
+  "license_detections": [
+    {
+      "license_expression": "apache-2.0",
+      "license_expression_spdx": "Apache-2.0",
+      "matches": [
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": null,
+          "start_line": 2,
+          "end_line": 15,
+          "matcher": "2-aho",
+          "score": 100.0,
+          "matched_length": 119,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "apache-2.0_2.RULE",
+          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_2.RULE",
+          "matched_text": "  * Licensed to the Apache Software Foundation (ASF) under one or more\n   * contributor license agreements.  See the NOTICE file distributed with\n   * this work for additional information regarding copyright ownership.\n   * The ASF licenses this file to you under the Apache License, Version 2.0\n   * (the \"License\"); you may not use this file except in compliance with\n   * the License.  You may obtain a copy of the License at\n   *\n   *      http://www.apache.org/licenses/LICENSE-2.0\n   *\n   * Unless required by applicable law or agreed to in writing, software\n   * distributed under the License is distributed on an \"AS IS\" BASIS,\n   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   * See the License for the specific language governing permissions and\n   * limitations under the License."
+        }
+      ],
+      "identifier": "apache_2_0-4bde3f57-78aa-4201-96bf-531cba09e7de"
+    }
+  ],
   "other_license_expression": null,
   "other_license_expression_spdx": null,
   "other_license_detections": [],
-  "extracted_license_statement": null,
+  "extracted_license_statement": "- license:\n    comments: |\n      * Licensed to the Apache Software Foundation (ASF) under one or more\n       * contributor license agreements.  See the NOTICE file distributed with\n       * this work for additional information regarding copyright ownership.\n       * The ASF licenses this file to you under the Apache License, Version 2.0\n       * (the \"License\"); you may not use this file except in compliance with\n       * the License.  You may obtain a copy of the License at\n       *\n       *      http://www.apache.org/licenses/LICENSE-2.0\n       *\n       * Unless required by applicable law or agreed to in writing, software\n       * distributed under the License is distributed on an \"AS IS\" BASIS,\n       * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n       * See the License for the specific language governing permissions and\n       * limitations under the License.\n       *\n       * $Id: pom.xml 489681 2006-12-22 16:22:05Z rahul $\n",
   "notice_text": null,
   "source_packages": [
     "pkg:maven/org.apache.shale/shale-master@2?classifier=sources"

@@ -46,12 +46,34 @@
         }
       ],
       "identifier": "apache_2_0-bfa9e97a-62d3-0076-c881-8443e5e95192"
+    },
+    {
+      "license_expression": "apache-2.0",
+      "license_expression_spdx": "Apache-2.0",
+      "matches": [
+        {
+          "license_expression": "apache-2.0",
+          "license_expression_spdx": "Apache-2.0",
+          "from_file": null,
+          "start_line": 4,
+          "end_line": 14,
+          "matcher": "2-aho",
+          "score": 100.0,
+          "matched_length": 89,
+          "match_coverage": 100.0,
+          "rule_relevance": 100,
+          "rule_identifier": "apache-2.0_36.RULE",
+          "rule_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/rules/apache-2.0_36.RULE",
+          "matched_text": "    ~ The OSGL HTTP Project licenses this file to you under the Apache License,\n    ~ version 2.0 (the \"License\"); you may not use this file except in compliance\n    ~ with the License. You may obtain a copy of the License at:\n    ~\n    ~   http://www.apache.org/licenses/LICENSE-2.0\n    ~\n    ~ Unless required by applicable law or agreed to in writing, software\n    ~ distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n    ~ WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n    ~ License for the specific language governing permissions and limitations\n    ~ under the License."
+        }
+      ],
+      "identifier": "apache_2_0-1ebd6390-020f-a5e0-a13c-9e8de5d8ac3a"
     }
   ],
   "other_license_expression": null,
   "other_license_expression_spdx": null,
   "other_license_detections": [],
-  "extracted_license_statement": "- license:\n    name: The Apache Software License, Version 2.0\n    url: http://www.apache.org/licenses/LICENSE-2.0.txt\n",
+  "extracted_license_statement": "- license:\n    name: The Apache Software License, Version 2.0\n    url: http://www.apache.org/licenses/LICENSE-2.0.txt\n- license:\n    comments: |\n      ~ Copyright 2013 The OSGL HTTP Project\n        ~\n        ~ The OSGL HTTP Project licenses this file to you under the Apache License,\n        ~ version 2.0 (the \"License\"); you may not use this file except in compliance\n        ~ with the License. You may obtain a copy of the License at:\n        ~\n        ~   http://www.apache.org/licenses/LICENSE-2.0\n        ~\n        ~ Unless required by applicable law or agreed to in writing, software\n        ~ distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n        ~ WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n        ~ License for the specific language governing permissions and limitations\n        ~ under the License.\n",
   "notice_text": null,
   "source_packages": [
     "pkg:maven/org.osgl/osgl-http@1.1.2?classifier=sources"
