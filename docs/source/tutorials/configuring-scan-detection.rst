@@ -47,6 +47,13 @@ Scan for emails and URLs:
 Scan for package information:
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+A package scan can read metadata from supported manifests and lockfiles without
+installing dependencies. ScanCode does not run a package manager to fetch them.
+To scan the files of the dependencies themselves, install them first with the
+project's package manager (for example, ``npm install``) and include their
+installation directory in the scan target. Some package managers install
+dependencies outside the project directory.
+
 .. code-block:: shell
 
    scancode -p --json-pp output.json samples
