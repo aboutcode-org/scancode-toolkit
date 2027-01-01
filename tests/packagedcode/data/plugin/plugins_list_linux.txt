@@ -214,7 +214,7 @@ Package type:  conda
   documentation URL: https://docs.conda.io/
   primary language:  Python
   description:       Conda yaml manifest
-  path_patterns:    '*conda*.yaml', '*env*.yaml', '*environment*.yaml'
+  path_patterns:    '*conda*.yaml', '*env*.yaml', '*environment*.yaml', '*environment.yml', '*environment_*.yml', '*environment-*.yml', '*/env.yml', '*/conda.yml'
 --------------------------------------------
 Package type:  cpan
   datasource_id:     cpan_dist_ini
