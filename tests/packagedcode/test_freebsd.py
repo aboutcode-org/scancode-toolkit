@@ -70,3 +70,22 @@ class TestFreeBSD(PackageTester):
             freebsd.CompactManifestHandler.parse(test_file)
         except saneyaml.YAMLError as e:
             assert 'while parsing a block node' in str(e)
+
+    def test_arch_mapper_skips_download_url_when_name_or_version_missing(self):
+        pkg_missing_both = freebsd.CompactManifestHandler._parse(
+            {'arch': 'freebsd:12:x86:64'},
+            package_only=True,
+        )
+        assert pkg_missing_both.download_url is None
+
+        pkg_missing_version = freebsd.CompactManifestHandler._parse(
+            {'name': 'curl', 'arch': 'freebsd:12:x86:64'},
+            package_only=True,
+        )
+        assert pkg_missing_version.download_url is None
+
+        pkg_missing_name = freebsd.CompactManifestHandler._parse(
+            {'version': '7.64.0', 'arch': 'freebsd:12:x86:64'},
+            package_only=True,
+        )
+        assert pkg_missing_name.download_url is None
