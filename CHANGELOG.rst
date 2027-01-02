@@ -4,6 +4,9 @@ Changelog
 Next release
 --------------
 
+- Mark Go requirements annotated with ``// indirect`` in ``go.mod`` as indirect dependencies.
+  https://github.com/aboutcode-org/scancode-toolkit/issues/3806
+
 - Bump spdx-tools to v0.8.5 and un-pin spdx-tools to fix dependency
   resolution issues.
 

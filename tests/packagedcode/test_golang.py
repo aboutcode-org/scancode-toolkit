@@ -99,3 +99,41 @@ class TestGolang(PackageTester):
         expected_loc = self.get_test_loc('golang/gosum/sample6/output.expected.json')
         package = golang.GoSumHandler.parse(test_file)
         self.check_packages_data(package, expected_loc, regen=REGEN_TEST_FIXTURES)
+
+
+def test_gomod_indirect_requirements(tmp_path):
+    manifest = tmp_path / 'go.mod'
+    manifest.write_text(
+        'module example.org/app\n'
+        'require example.org/one v1.0.0 // indirect\n'
+        'require (\n'
+        '    example.org/two v1.0.0 // indirect; kept for compatibility\n'
+        '    example.org/three v1.0.0 //indirect\n'
+        '    example.org/four v1.0.0 //\t indirect \t\n'
+        '    example.org/five v1.0.0 // indirect;\n'
+        '    example.org/six v1.0.0 // indirect ; kept for compatibility\n'
+        '    example.org/seven v1.0.0 // indirect;kept\n'
+        '    example.org/eight v1.0.0 // indirect extra\n'
+        '    example.org/nine v1.0.0 // not indirect\n'
+        '    example.org/ten v1.0.0 // indirectly related\n'
+        '    example.org/eleven v1.0.0\n'
+        ')\n'
+        'exclude example.org/twelve v1.0.0 // indirect\n',
+        encoding='utf-8',
+    )
+
+    package, = golang.GoModHandler.parse(str(manifest))
+    assert [(dep.purl, dep.is_direct) for dep in package.dependencies] == [
+        ('pkg:golang/example.org/one@v1.0.0', False),
+        ('pkg:golang/example.org/two@v1.0.0', False),
+        ('pkg:golang/example.org/three@v1.0.0', False),
+        ('pkg:golang/example.org/four@v1.0.0', False),
+        ('pkg:golang/example.org/five@v1.0.0', True),
+        ('pkg:golang/example.org/six@v1.0.0', True),
+        ('pkg:golang/example.org/seven@v1.0.0', True),
+        ('pkg:golang/example.org/eight@v1.0.0', True),
+        ('pkg:golang/example.org/nine@v1.0.0', True),
+        ('pkg:golang/example.org/ten@v1.0.0', True),
+        ('pkg:golang/example.org/eleven@v1.0.0', True),
+        ('pkg:golang/example.org/twelve@v1.0.0', True),
+    ]

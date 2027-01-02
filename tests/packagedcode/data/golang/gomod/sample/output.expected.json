@@ -44,7 +44,7 @@
         "is_runtime": true,
         "is_optional": false,
         "is_pinned": false,
-        "is_direct": true,
+        "is_direct": false,
         "resolved_package": {},
         "extra_data": {}
       },
