@@ -21,6 +21,7 @@ class GoModule(object):
     module = attr.ib(default=None)
     require = attr.ib(default=None)
     exclude = attr.ib(default=None)
+    is_indirect = attr.ib(default=False)
 
     def purl(self, include_version=True):
         version = None
@@ -59,6 +60,15 @@ def preprocess(line):
         line = line[:line.index('//')]
     line = line.strip()
     return line
+
+
+def is_indirect(line):
+    """
+    Follow Go's modfile.isIndirect for a trailing // indirect marker,
+    optionally followed by a semicolon and an explanation.
+    """
+    fields = line.partition('//')[2].split()
+    return fields == ['indirect'] or (len(fields) > 1 and fields[0] == 'indirect;')
 
 
 def parse_gomod(location):
@@ -121,12 +131,12 @@ def parse_gomod(location):
     require = []
     exclude = []
 
-    for i, line in enumerate(lines):
-        line = preprocess(line)
+    for i, raw_line in enumerate(lines):
+        line = preprocess(raw_line)
 
         if 'require' in line and '(' in line:
-            for req in lines[i + 1:]:
-                req = preprocess(req)
+            for raw_req in lines[i + 1:]:
+                req = preprocess(raw_req)
                 if ')' in req:
                     break
                 parsed_dep_link = parse_dep_link(req)
@@ -136,7 +146,8 @@ def parse_gomod(location):
                     require.append(GoModule(
                             namespace=namespace,
                             name=name,
-                            version=parsed_dep_link.group('version')
+                            version=parsed_dep_link.group('version'),
+                            is_indirect=is_indirect(raw_req),
                         )
                     )
             continue
@@ -172,7 +183,8 @@ def parse_gomod(location):
             require.append(GoModule(
                     namespace=namespace,
                     name=name,
-                    version=parsed_module_name.group('version')
+                    version=parsed_module_name.group('version'),
+                    is_indirect=is_indirect(raw_line),
                 )
             )
             continue

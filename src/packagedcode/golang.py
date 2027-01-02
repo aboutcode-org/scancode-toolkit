@@ -60,6 +60,7 @@ class GoModHandler(BaseGoModuleHandler):
                     purl=gomod.purl(include_version=True),
                     extracted_requirement=gomod.version,
                     scope='require',
+                    is_direct=not gomod.is_indirect,
                     is_runtime=True,
                     is_optional=False,
                     is_pinned=False,

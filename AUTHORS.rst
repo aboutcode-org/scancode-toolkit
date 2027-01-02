@@ -72,6 +72,7 @@ The following organizations or individuals have contributed to ScanCode:
 - Rakesh Balusa @balusarakesh
 - Ranvir Singh @singh1114
 - Ravi Jain @JRavi2
+- Rehan Rahim @rehanrahim7
 - Richard Fontana @richardfontana
 - Richard Menzies @WizardOhio24
 - Ritiek Malhotra @ritiek
