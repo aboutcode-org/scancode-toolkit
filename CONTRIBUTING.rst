@@ -241,3 +241,32 @@ To run tests verbosely, displaying all print statements to terminal::
 
     py.test  -vvs
 
+
+Optional pre-commit hooks
+-------------------------
+
+ScanCode provides an optional ``.pre-commit-config.yaml`` configuration to run
+Ruff lint and formatting checks on applicable staged Python files before
+committing. Using ``pre-commit`` is completely optional: existing development
+workflows and the ``make check`` and ``make valid`` commands remain unchanged,
+and contributors can continue using them directly.
+
+To install ``pre-commit`` and enable the git hooks locally (inside your
+activated virtual environment or local Python environment)::
+
+    pip install pre-commit
+    pre-commit install
+
+Once installed, the configured Ruff checks run automatically on applicable
+staged Python files (``.py`` and ``.pyi``) whenever you run ``git commit``,
+using the Ruff settings and exclusions defined in ``pyproject.toml``.
+
+To run the hooks manually against all files in the repository::
+
+    pre-commit run --all-files
+
+To skip pre-commit hooks for a specific commit when necessary, pass
+``--no-verify`` to ``git commit``::
+
+    git commit --no-verify -m "Your commit message" --signoff
+

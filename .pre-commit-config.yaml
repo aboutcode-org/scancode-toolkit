@@ -1,0 +1,11 @@
+# Optional pre-commit hooks for Ruff lint and formatting checks.
+# See https://pre-commit.com for more information.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        types_or: [python, pyi]
+      - id: ruff-format
+        args: [--check]
+        types_or: [python, pyi]
