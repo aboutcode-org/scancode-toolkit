@@ -222,6 +222,56 @@ Comparing progress message options
 
 ----
 
+.. _cli-cache-and-temp-directories:
+
+Cache and temporary directories
+-------------------------------
+
+    ScanCode stores cached data and temporary files on disk. Use these environment variables to
+    change where they are stored, for example when the home directory must not be used. Each
+    value is the path to a directory, which is created if it does not exist.
+
+    - ``SCANCODE_CACHE`` - Base directory for cached data that is kept across runs.
+      Default: ``.cache/scancode-tk/<version>`` in the user home directory.
+
+    - ``SCANCODE_RESULTS_CACHE`` - Directory for the scan results cached with the
+      :ref:`cli-use-cached-results-option` option.
+      Default: the ``results`` directory in the base cache directory.
+
+    - ``SCANCODE_LICENSE_INDEX_CACHE`` - Directory for the license detection index.
+      Default: a directory inside the ScanCode installation.
+
+    - ``SCANCODE_PACKAGE_INDEX_CACHE`` - Directory for the package patterns index.
+      Default: a directory inside the ScanCode installation.
+
+    - ``SCANCODE_TEMP`` - Base directory for temporary files. Each run creates its own
+      sub-directory there.
+      Default: the system temporary directory.
+
+    **Example**
+
+    On Linux and macOS:
+
+    .. code-block:: shell
+
+        export SCANCODE_CACHE=/path/to/cache
+        export SCANCODE_TEMP=/path/to/temp
+        scancode --license --json-pp results.json samples
+
+    On Windows, in a Command Prompt:
+
+    .. code-block:: bat
+
+        set "SCANCODE_CACHE=C:\path\to\cache"
+        set "SCANCODE_TEMP=C:\path\to\temp"
+        scancode --license --json-pp results.json samples
+
+    When running from a git clone (development mode), ``SCANCODE_CACHE`` is ignored and the
+    ``.cache`` directory of the clone is always used. Temporary files go to the ``tmp`` directory
+    of the clone unless ``SCANCODE_TEMP`` is set.
+
+----
+
 .. _glob-pattern-matching:
 
 Glob Pattern Matching

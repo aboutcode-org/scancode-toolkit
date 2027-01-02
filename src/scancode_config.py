@@ -207,8 +207,8 @@ _create_dir(results_cache_dir)
 
 """
 We set the path to an existing directory where ScanCode can create temporary
-files from the value of the `SCANCODE_TMP` environment variable if available. If
-`SCANCODE_TMP` is not set, a default sub-directory in the system temp directory
+files from the value of the `SCANCODE_TEMP` environment variable if available. If
+`SCANCODE_TEMP` is not set, a default sub-directory in the system temp directory
 is used instead. Each scan run creates its own tempfile subdirectory.
 """
 __scancode_temp_base_dir = os.getenv('SCANCODE_TEMP')
