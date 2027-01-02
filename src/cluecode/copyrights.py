@@ -285,6 +285,9 @@ class CopyrightDetector(object):
         # first, POS tag each token using token regexes
         lexed_text = list(self.lexer.lex_tokens(tokens, trace=TRACE_TOK))
 
+        # then relabel a dotted name in an author statement, see #4229
+        lexed_text = list(relabel_dotted_names_in_authors(lexed_text))
+
         if TRACE or TRACE_DEEP:
             logger_debug(f'CopyrightDetector: lexed tokens:')
             for l in lexed_text:
@@ -447,6 +450,46 @@ def get_tokens(numbered_lines, splitter=re.compile(r'[\t =;]+').split):
             if tok and tok not in ':.':
                 yield Token(value=tok, start_line=start_line, pos=pos)
                 pos += 1
+
+
+# a dotted name such as "Frankie.Chu" as found in some C and C++ file headers,
+# see https://github.com/aboutcode-org/scancode-toolkit/issues/4229
+# A dotted name with a space, such as "J. Smith", is lexed as two NNP tokens
+# and does not need this: only a name with a dot and no space is a single token
+DOTTED_NAME = re.compile(r'^[A-Z][A-Za-z\'-]*(?:\.[A-Z][A-Za-z\'-]*)+,?$').match
+
+# token labels for an author statement tag such as "Author:"
+AUTHOR_TAG_LABELS = frozenset([
+    'AUTH', 'AUTHS', 'AUTHDOT', 'AUTH2', 'CONTRIBUTORS',
+])
+
+
+def relabel_dotted_names_in_authors(tokens):
+    """
+    Yield ``tokens``, relabeling as DOTNAME a single dotted name token that
+    follows an author tag on the same line.
+
+    A dotted name such as "Frankie.Chu" is lexed as a plain noun by the default
+    lexer rule. It is a name only in an author statement: relabeling it there
+    lets the author grammar rules match it without changing how a dotted name
+    is parsed in a copyright statement.
+    """
+    in_author_statement = False
+    for tok in tokens:
+        label = tok.label
+        if label in AUTHOR_TAG_LABELS:
+            in_author_statement = True
+        elif label in ('COPY', 'EMPTY_LINE'):
+            in_author_statement = False
+
+        if (
+            in_author_statement
+            and label == 'NN'
+            and DOTTED_NAME(tok.value)
+        ):
+            tok.label = 'DOTNAME'
+
+        yield tok
 
 
 class Detection:
@@ -3535,6 +3578,9 @@ GRAMMAR = """
 
     # developed by Atkinson, et al.
     AUTHOR: {<AUTH> <NNP>+ <CC> <AUTHDOT> } #Atkinson, et al.
+
+    # Author: Frankie.Chu with a dotted name as a single token, see #4229
+    AUTHOR: {<AUTH> <DOTNAME>}
 
 
 #######################################
