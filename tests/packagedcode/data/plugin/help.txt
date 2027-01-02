@@ -111,6 +111,20 @@ Package type:  cargo
   description:       Rust Cargo.toml package manifest
   path_patterns:    '*/Cargo.toml', '*/cargo.toml'
 --------------------------------------------
+Package type:  carthage
+  datasource_id:     carthage_cartfile
+  documentation URL: https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#cartfile
+  primary language:  Swift
+  description:       Carthage Cartfile
+  path_patterns:    '*/Cartfile'
+--------------------------------------------
+Package type:  carthage
+  datasource_id:     carthage_cartfile_resolved
+  documentation URL: https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#cartfileresolved
+  primary language:  Swift
+  description:       Carthage Cartfile.resolved
+  path_patterns:    '*/Cartfile.resolved'
+--------------------------------------------
 Package type:  chef
   datasource_id:     chef_cookbook_metadata_json
   documentation URL: https://docs.chef.io/config_rb_metadata/

@@ -15,6 +15,7 @@ from packagedcode import build
 from packagedcode import buildpack
 from packagedcode import build_gradle
 from packagedcode import cargo
+from packagedcode import carthage
 from packagedcode import chef
 from packagedcode import debian
 from packagedcode import debian_copyright
@@ -67,6 +68,9 @@ APPLICATION_PACKAGE_DATAFILE_HANDLERS = [
 
     cargo.CargoLockHandler,
     cargo.CargoTomlHandler,
+
+    carthage.CartfileHandler,
+    carthage.CartfileResolvedHandler,
 
     chef.ChefMetadataJsonHandler,
     chef.ChefMetadataRbHandler,

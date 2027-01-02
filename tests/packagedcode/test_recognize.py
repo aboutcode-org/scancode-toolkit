@@ -119,6 +119,18 @@ class TestRecognize(FileBasedTesting):
         assert packages
         assert isinstance(packages[0], models.PackageData)
 
+    def test_recognize_carthage_cartfile(self):
+        test_file = self.get_test_loc('recon/carthage/Cartfile')
+        packages = recognize_package_data(test_file)
+        assert packages
+        assert packages[0].datasource_id == 'carthage_cartfile'
+
+    def test_recognize_carthage_cartfile_resolved(self):
+        test_file = self.get_test_loc('recon/carthage/Cartfile.resolved')
+        packages = recognize_package_data(test_file)
+        assert packages
+        assert packages[0].datasource_id == 'carthage_cartfile_resolved'
+
     def test_recognize_freebsd(self):
         test_file = self.get_test_loc('freebsd/multi_license/+COMPACT_MANIFEST')
         packages = recognize_package_data(test_file)
