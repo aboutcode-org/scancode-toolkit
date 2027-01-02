@@ -1,0 +1,9 @@
+# Sample Carthage Cartfile
+github "Alamofire/Alamofire" ~> 5.0 # inline comment
+github "ReactiveX/RxSwift" == 6.5.0
+github "https://git.example.com/org/InternalKit" "main"
+git "https://github.com/SnapKit/SnapKit.git" >= 5.6.0
+git "https://bitbucket.org/owner/SomeRepo.git#frag" "release-1"
+git "git@github.com:realm/realm-swift.git" "master"
+binary "https://sparkle-project.org/Carthage/Sparkle.json" ~> 2.6
+github "Quick/Quick"

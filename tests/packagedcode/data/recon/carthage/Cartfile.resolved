@@ -1,0 +1,3 @@
+github "MacPass/KeePassKit" "3.3.2"
+github "MacPass/KissXML" "503fc012b73a4507965019720cbf1c157e849657"
+binary "https://sparkle-project.org/Carthage/Sparkle.json" "2.6.4"

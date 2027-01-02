@@ -145,6 +145,20 @@ parsers in scancode-toolkit during documentation builds.
      - ``rust_binary``
      - Rust
      - https://github.com/rust-secure-code/cargo-auditable/blob/master/PARSING.md
+   * - Carthage Cartfile
+     - ``*/Cartfile``
+     - ``carthage``
+     - ``linux``, ``win``, ``mac``
+     - ``carthage_cartfile``
+     - Swift
+     - https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#cartfile
+   * - Carthage Cartfile.resolved
+     - ``*/Cartfile.resolved``
+     - ``carthage``
+     - ``linux``, ``win``, ``mac``
+     - ``carthage_cartfile_resolved``
+     - Swift
+     - https://github.com/Carthage/Carthage/blob/master/Documentation/Artifacts.md#cartfileresolved
    * - Chef cookbook metadata.json
      - ``*/metadata.json``
      - ``chef``
