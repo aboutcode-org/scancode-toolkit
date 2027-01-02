@@ -1,0 +1,6 @@
+---
+is_false_positive: yes
+notes: Seen in older BeanShell releases
+---
+
+previously licensed under the terms of the GNU Lesser General Public License (the LGPL) and the Sun Public License (SPL).
